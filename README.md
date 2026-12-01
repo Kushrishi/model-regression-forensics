@@ -2,7 +2,7 @@
 
 Compare classification releases, inspect changed predictions and check proposed repairs against declared requirements. MRF produces a local HTML report from saved predictions or explicit model callbacks.
 
-**Status:** maintained comparison utility; the accompanying localization study is complete. Further comparative research is deferred.
+**Status:** comparison utility in maintenance for now; the accompanying localization study is complete. Further comparative research is deferred. A concrete user requirement or suitable new research evidence can justify a scoped continuation; see the [maintenance decision](research/ROADMAP.md#maintenance-decision).
 
 [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Architecture](docs/architecture.md) · [Research report](research/M4_TECHNICAL_REPORT.md)
 
