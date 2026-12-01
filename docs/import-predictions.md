@@ -105,6 +105,14 @@ The importer does not add input previews. The report still supports prediction
 search, outcome filtering and exact case-ID export. Optional previews follow the
 existing [investigation workflow](investigation-workflow.md); do not put confidential inputs in a public report.
 
+Case IDs and labels appear as quoted JSON strings. For example, `"payment_card"`
+and `"payment card"` remain visibly distinct; `"line\rbreak"` and `"line\nbreak"`
+show different control characters. Leading, trailing and repeated spaces are
+preserved. The export button decodes these strings, so downloaded IDs retain
+their original characters rather than the visible quotes or escape sequences.
+Search accepts either original text or its displayed escaped form. These display
+rules do not change label comparisons or policy results.
+
 ## Verification on retained real-text records
 
 On 2026-10-09 the importer was checked against the existing Banking77 development
