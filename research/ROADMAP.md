@@ -1,6 +1,6 @@
 # Model Regression Forensics roadmap
 
-Updated 2 November 2026. [Current evidence](STATE.md) · [Start with saved predictions](../docs/import-predictions.md)
+Updated 1 December 2026 (scope clarification). [Current evidence](STATE.md) · [Start with saved predictions](../docs/import-predictions.md)
 
 ## Deliverable
 
@@ -26,8 +26,9 @@ on a demonstrated contribution beyond ordinary comparison and rollback.
 ## Maintenance decision
 
 The supported saved-prediction importer and HTML investigation utility are complete
-on the retained examples. Preserve the completed localization study and its negative
-results. No new training, benchmarks, scorer variants or viewer expansion are active.
+on the retained examples and are in maintenance for now. Preserve the completed
+localization study and its negative results. No new training, benchmarks, scorer
+variants or viewer expansion are active.
 
 The documented quickstart remains supported. Usability for independent users has not been evaluated;
 the existing decision packets can support a separately approved evaluation, without
@@ -35,9 +36,10 @@ training. The older incremental-intent archive gap remains explicit and does not
 invalidate the retained deployment example. Original software is available under the
 [MIT License](../LICENSE); third-party materials retain their own terms.
 
-Only a demonstrated supported-workflow defect or new substantive research evidence
-justifies reopening development. The conditional milestone table records limitations,
-not a commitment to keep the project continuously active.
+A demonstrated supported-workflow defect, a concrete new user requirement or
+suitable new research evidence can justify a scoped continuation. The conditional
+milestone table records limitations, not a commitment to keep the project
+continuously active.
 
 ## Study requirements before new comparative claims
 
