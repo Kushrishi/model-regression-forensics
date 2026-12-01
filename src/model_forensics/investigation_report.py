@@ -98,7 +98,7 @@ def render(directory: Path, output: Path) -> None:
             for row in comparison["slices"]
         )
         sections.append(
-            f"<details><summary>{esc(name.replace(chr(95), chr(32)))}: slice results</summary>"
+            f"<details><summary>{esc(name)}: slice results</summary>"
             "<table><thead><tr>"
             "<th>Slice</th><th>Cases</th><th>Baseline accuracy</th>"
             "<th>Release accuracy</th><th>Observed drop</th><th>Maximum drop</th>"
@@ -130,17 +130,17 @@ def render(directory: Path, output: Path) -> None:
         rows.append(
             f'<tr data-state="{state}"><td>{inputs.get(key, "Not supplied")}</td>'
             + "".join(
-                f'<td><span class="case-id" title="{esc(v)}">{esc(v)}</span></td>'
-                if index == 0
-                else f'<td title="{esc(v)}">{esc(v.replace(chr(95), chr(32)))}</td>'
+                '<td><span class="exact-value'
+                + (" case-id" if index == 0 else "")
+                + f'" title="{esc(json.dumps(v, ensure_ascii=False))}">'
+                + f"{esc(json.dumps(v, ensure_ascii=False))}</span></td>"
                 for index, v in enumerate(values)
             )
             + "</tr>"
         )
     case_rows = "".join(rows)
     headers = "".join(
-        f"<th>{esc(v.replace(chr(95), chr(32)))}</th>"
-        for v in ("Input", "Case", "Expected", *plan["execution_order"])
+        f"<th>{esc(v)}</th>" for v in ("Input", "Case", "Expected", *plan["execution_order"])
     )
     costs = [
         {
@@ -176,8 +176,8 @@ label{display:inline-flex;flex-direction:column;margin-right:12px}
 #cases th:first-child{width:24%}
 #cases th:nth-child(2){width:9%}
 #cases td,#cases th{overflow-wrap:anywhere}
-.case-id{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-font:12px ui-monospace,monospace}
+.exact-value{white-space:pre-wrap;font-family:ui-monospace,monospace}
+.case-id{display:block;white-space:pre;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 summary{cursor:pointer;font-weight:600}
 h1,h2{line-height:1.2}
 </style>
@@ -264,6 +264,9 @@ historical cause. Slice results may overlap and are not statistical significance
         "<p>Outcome filters compare the candidate with the baseline. "
         "Supplied repair predictions appear alongside them. "
         "Previews are caller-supplied inputs.</p>"
+        '<p id="exact-value-hint">Case IDs and labels are shown as quoted JSON strings: '
+        "underscores and spaces remain distinct, and control characters are escaped. "
+        "Exported IDs retain their original values.</p>"
         '<label>Search cases or labels <input id="case-search" type="search"></label> '
         '<label>Candidate outcome <select id="case-state"><option value="all">All cases</option>'
         '<option value="different" selected>Changed prediction</option>'
@@ -311,6 +314,9 @@ historical cause. Slice results may overlap and are not statistical significance
         + """
 <script>
 const rows = [...document.querySelectorAll('#cases tbody tr')];
+// Decode the escaped display once; HTML parsing must never rewrite original IDs.
+const values = new Map(rows.map(row => [row,
+  [...row.cells].slice(1).map(cell => JSON.parse(cell.textContent))]));
 const search = document.getElementById('case-search');
 const state = document.getElementById('case-state');
 function filterCases() {
@@ -318,7 +324,8 @@ function filterCases() {
   for (const row of rows) {
     const match = state.value === 'all' || row.dataset.state === state.value ||
       (state.value === 'different' && row.dataset.state !== 'unchanged');
-    row.hidden = !match || !row.textContent.toLowerCase().replaceAll('_', ' ').includes(query);
+    const text = [row.textContent, ...values.get(row)].join(' ');
+    row.hidden = !match || !text.toLowerCase().replaceAll('_', ' ').includes(query);
   }
   document.getElementById('case-count').textContent =
     `${rows.filter(row => !row.hidden).length} of ${rows.length} cases`;
@@ -327,7 +334,7 @@ search.addEventListener('input', filterCases);
 state.addEventListener('change', filterCases);
 filterCases();
 document.getElementById('export-cases').addEventListener('click', () => {
-  const ids = rows.filter(row => !row.hidden).map(row => row.cells[1].textContent);
+  const ids = rows.filter(row => !row.hidden).map(row => values.get(row)[0]);
   const url = URL.createObjectURL(new Blob([JSON.stringify(ids, null, 2)],
     {type: 'application/json'}));
   const link = document.createElement('a');

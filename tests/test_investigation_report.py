@@ -1,4 +1,5 @@
 import json
+from html.parser import HTMLParser
 
 import pytest
 
@@ -112,3 +113,59 @@ def test_case_inspection_precedes_expandable_interpretation(tmp_path):
     assert page.index(details) < page.index("Repair assessment")
     assert page.index(details) < page.index("slice results")
     assert "not statistical significance tests" in page
+
+
+def test_case_values_preserve_exact_strings_without_literal_html_controls(tmp_path):
+    class Values(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.items = []
+            self.current = None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "span" and "exact-value" in dict(attrs).get("class", "").split():
+                self.current = []
+
+        def handle_data(self, data):
+            if self.current is not None:
+                self.current.append(data)
+
+        def handle_endtag(self, tag):
+            if tag == "span" and self.current is not None:
+                self.items.append(json.loads("".join(self.current)))
+                self.current = None
+
+    ids = ("carriage\rreturn", "carriage\nreturn", "nul\0id", 'quote"\\测量-é-🛰')
+    expected = ("payment_card", " two  spaces ", "line\rbreak", "<script>alert(1)</script>")
+    observed = ("payment card", "two spaces", "line\nbreak", "safe")
+    cases = tuple(
+        Case(case_id=key, expected=value) for key, value in zip(ids, expected, strict=True)
+    )
+    good = tuple(
+        Prediction(case_id=key, observed=value) for key, value in zip(ids, expected, strict=True)
+    )
+    bad = tuple(
+        Prediction(case_id=key, observed=value) for key, value in zip(ids, observed, strict=True)
+    )
+    run_investigation(
+        tmp_path / "run",
+        cases=cases,
+        slices=(Slice(name="all", case_ids=ids),),
+        baseline=lambda: good,
+        candidate=lambda: bad,
+        repairs={"restore_exact": lambda: good},
+        changes={},
+    )
+    render(tmp_path / "run", tmp_path / "report.html")
+    page = (tmp_path / "report.html").read_text()
+    parser = Values()
+    parser.feed(page)
+    assert parser.items == [
+        value
+        for key, before, after in zip(ids, expected, observed, strict=True)
+        for value in (key, before, before, after, before)
+    ]
+    assert "\r" not in page and "\0" not in page
+    assert "<script>alert(1)</script>" not in page
+    assert "<th>restore_exact</th>" in page
+    assert "restore_exact: slice results" in page

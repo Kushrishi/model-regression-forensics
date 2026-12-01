@@ -28,6 +28,8 @@ jobs:
       - run: python -m model_forensics.investigation_report examples/investigations/digits examples/investigations/digits/current.html
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium --only-shell
+      - name: Check exact record display and exported IDs
+        run: node tests/browser/record_identity.cjs
       - name: Check retained digit HTML
         run: node tests/browser/investigation.cjs
         env:
