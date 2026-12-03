@@ -129,7 +129,12 @@ def _label_scores(summary: dict[str, Any]) -> dict[str, float]:
     for split, payload in raw_scores.items():
         if not isinstance(payload, dict) or "score" not in payload:
             raise ValueError(f"label-accuracy split {split!r} lacks a score")
-        scores[str(split)] = float(payload["score"])
+        value = payload["score"]
+        if type(value) not in (int, float) or not 0 <= value <= 1:
+            raise ValueError(
+                f"label-accuracy split {split!r} must be a finite number between 0 and 1"
+            )
+        scores[str(split)] = float(value)
     return scores
 
 

@@ -127,6 +127,75 @@ def test_exp005_candidate_gate_requires_all_frozen_splits() -> None:
         )
 
 
+@pytest.mark.parametrize(
+    "invalid_score",
+    [
+        -0.01,
+        1.01,
+        float("nan"),
+        float("inf"),
+        -float("inf"),
+        True,
+        None,
+        "0.75",
+        10**400,
+    ],
+)
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
+def test_candidate_gate_rejects_invalid_accuracy(side, invalid_score) -> None:
+    baseline, candidate = _clean_scores(), _candidate_scores()
+    (baseline if side == "baseline" else candidate)["triangle_large"] = invalid_score
+    with pytest.raises(ValueError, match="finite number between 0 and 1"):
+        evaluate_exp005_candidate_gate(
+            baseline_summary=_summary(baseline),
+            candidate_summary=_summary(candidate),
+            minimum_baseline_score=0.95,
+            minimum_regression_delta=0.15,
+            maximum_unrelated_delta=0.05,
+        )
+
+
+def test_impossible_accuracies_cannot_produce_successful_certification() -> None:
+    baseline = dict.fromkeys(_clean_scores(), 2.0)
+    candidate = {**baseline, "triangle_large": 1.5}
+    with pytest.raises(ValueError, match="finite number between 0 and 1"):
+        evaluate_exp005_candidate_gate(
+            baseline_summary=_summary(baseline),
+            candidate_summary=_summary(candidate),
+            minimum_baseline_score=0.95,
+            minimum_regression_delta=0.15,
+            maximum_unrelated_delta=0.05,
+        )
+
+
+def test_restoration_gate_rejects_invalid_accuracy() -> None:
+    restorations = {name: _summary(_candidate_scores()) for name in CANDIDATES}
+    restorations[CANDIDATES[0]] = _summary({**_clean_scores(), "triangle_large": 2.0})
+    with pytest.raises(ValueError, match="finite number between 0 and 1"):
+        evaluate_exp005_causal_certification(
+            baseline_summary=_summary(_clean_scores()),
+            candidate_summary=_summary(_candidate_scores()),
+            restoration_summaries=restorations,
+            planted_candidate_id=CANDIDATES[0],
+            candidate_ids=CANDIDATES,
+            minimum_recovery_delta=0.15,
+            maximum_unrelated_delta=0.05,
+        )
+
+
+def test_order_control_rejects_invalid_accuracy() -> None:
+    with pytest.raises(ValueError, match="finite number between 0 and 1"):
+        evaluate_exp005_order_control(
+            baseline_summary=_summary(_clean_scores()),
+            candidate_summary=_summary(_candidate_scores()),
+            planted_restoration_summary=_summary({**_clean_scores(), "all": float("nan")}),
+            minimum_baseline_score=0.95,
+            minimum_regression_delta=0.15,
+            minimum_recovery_delta=0.15,
+            maximum_unrelated_delta=0.05,
+        )
+
+
 def test_exp005_causal_certification_requires_unique_planted_recovery() -> None:
     planted = CANDIDATES[2]
     restorations: dict[str, dict[str, object]] = {}
