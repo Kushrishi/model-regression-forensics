@@ -68,7 +68,7 @@ def test_epoch_capture_accepts_zero_warmup_and_keeps_final_producing_lr(tmp_path
         partition,
         release_slots=build_clean_release_slots(partition.development_train),
         trajectory_id=0,
-        config=Exp009ClassifierPilotConfig(epochs=7, batch_size=32),
+        config=Exp009ClassifierPilotConfig(epochs=7, batch_size=32, warmup_ratio=0.0),
         target_labels=("intent_00", "intent_01"),
         run_id="toy",
         output_root=tmp_path / "runs",
@@ -92,6 +92,7 @@ def test_epoch_capture_accepts_zero_warmup_and_keeps_final_producing_lr(tmp_path
         )
     )
     assert [r["optimizer_step_count"] for r in rows] == [3, 6, 9, 12, 15, 18, 21]
+    assert summary["optimization"]["warmup_steps"] == 0
     assert summary["optimization"]["final_learning_rate"] == 0.0
     assert rows[-1]["producing_learning_rate"] > 0.0
     for row in rows:
