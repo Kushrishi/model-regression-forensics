@@ -10,6 +10,14 @@ build/
 *.egg-info/
 .DS_Store
 artifacts/
+# Local inputs and reports created by the documented walkthroughs.
+/deployment-investigation/
+/digits-investigation/
+/investigation/
+/initial-review/
+/reopened.html
+/banking77-train.csv
+/clinc150-training-only.json
 checkpoints/
 runs/
 wandb/
