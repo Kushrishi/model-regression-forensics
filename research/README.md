@@ -16,6 +16,10 @@ localization study. For the application, start with
 | [Banking77 application development](CLASSIFICATION_WORKFLOW_DEVELOPMENT_2026_10_09.md) | A prospectively specified integration example with actual fitted models |
 | [Incremental-intent development](INCREMENTAL_INTENT_DEVELOPMENT_2026_10_09.md) | Constructed release requirements for which ordinary full retraining won |
 
+## Historical workflow recipes
+
+The seven completed Exp009 GitHub Actions recipes are preserved in [workflows/](workflows/). Their bytes are unchanged from `f29780a6813436c1c8bffb02acd2fbfb3018a5ce`; they do not run from this directory. The active Actions directory retains software CI, numerical regression checks and the investigation browser check. Reproduction of a dated experiment uses its recorded source revision and data permissions.
+
 ## Reading historical names
 
 `Exp000`–`Exp008` name successive constructed shape-task experiments.
