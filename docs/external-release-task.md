@@ -19,13 +19,16 @@ of generalization from Banking77. No model weights or digit images are redistrib
 
 ```sh
 # Requires scikit-learn and NumPy in the example environment, plus the comparator.
-python examples/digits_release_task.py
-python -m model_forensics.release_compare examples/digits_release_task/input.json
+python examples/digits_release_task.py digits-release-attempt
+python -m model_forensics.release_compare digits-release-attempt/input.json
 ```
 
-The second command intentionally returns 1. The input, report and provenance are
-retained under `examples/digits_release_task/`. Scikit-learn 1.8.0 and NumPy 2.3.5
-produced this record. Dataset and test-index hashes are recorded; the comparator
+Use a new output directory for each attempt. Existing paths are rejected before
+data loading or fitting, and a failed attempt retains its reserved directory.
+The second command intentionally returns 1. The original input, report and
+provenance remain under `examples/digits_release_task/`; rerunning the example
+does not replace them. Scikit-learn 1.8.0 and NumPy 2.3.5
+produced that original record. Dataset and test-index hashes are recorded; the comparator
 also hashes the supplied predictions and tolerance policy. These hashes do not
 authenticate an independently executed training run.
 

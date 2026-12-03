@@ -1,17 +1,10 @@
 """External-data engineering fixture; injected input bug, not causal research."""
 
+import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
-
-import numpy as np
-import sklearn
-from sklearn.datasets import load_digits
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -19,7 +12,17 @@ sys.path.insert(0, str(ROOT / "src"))
 from model_forensics.release_compare import Comparison, compare_releases  # noqa: E402
 
 
-def run():
+def run(output: Path):
+    output.mkdir(parents=True)  # Claim a fresh attempt before loading data or fitting.
+
+    import numpy as np
+    import sklearn
+    from sklearn.datasets import load_digits
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
     data = load_digits()
     train, test = train_test_split(
         np.arange(len(data.target)), test_size=0.30, stratify=data.target, random_state=42
@@ -91,14 +94,13 @@ def run():
         "deepchecks_runtime_comparison": "not_performed",
         "usefulness_or_novelty_established": False,
     }
-    output = ROOT / "examples/digits_release_task"
-    output.mkdir(exist_ok=True)
     for name, payload in (
         ("input.json", record),
         ("report.json", report),
         ("provenance.json", provenance),
     ):
-        (output / name).write_text(json.dumps(payload, sort_keys=True, indent=2) + "\n")
+        with (output / name).open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(payload, sort_keys=True, indent=2) + "\n")
     overall = next(r for r in report["slices"] if r["name"] == "all")
     print(
         json.dumps(
@@ -113,4 +115,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="new directory for this attempt's records")
+    args = parser.parse_args()
+    run(args.output)
