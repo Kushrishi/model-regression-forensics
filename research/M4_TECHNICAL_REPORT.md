@@ -40,6 +40,8 @@ The recorded target-margin regression is the clean mean margin minus the composi
 
 Values above are rounded to three decimals from the six retained scoring records; the original full-precision values remain in the retained-results directory. This table describes the observed behavior change and introduces no new statistical inference.
 
+The retained world 01 records copy `clean_behavior_slice_metrics` from clean-model training on world 00. Those recall fields describe world 00’s target pair and cannot be compared with world 01’s composite recall; the margins reported here were evaluated on each world’s target pair.
+
 The comparison includes a deterministic pseudo-random reference, target-label overlap, changed-text lexical Jaccard, final-checkpoint last-layer Grad-Dot, and last-layer checkpoint TracIn using all seven epoch checkpoints. The lexical baseline uses the maximum token-set Jaccard similarity to target-slice evaluation examples for each changed slot. Grad-Dot and TracIn use the prospectively fixed target/sign/layer conventions; neither is retuned after truth scoring.
 
 | Frozen baseline | Root rank, world 00 | Root rank, world 01 | Worlds with root ranked first |
