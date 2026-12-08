@@ -1,10 +1,10 @@
-# Model Regression Forensics
+# Prediction Diff
 
-Compare classification releases, inspect changed predictions and check proposed repairs against declared requirements. MRF produces a local HTML report from saved predictions or explicit model callbacks.
+Compare classification releases, inspect changed predictions and check proposed repairs against declared requirements. The local report shows which cases changed even when accuracy stays the same. Install the model-regression-forensics package and use the mrf-import command. Historical study records use the original project name.
 
 **Status:** comparison utility in maintenance for now; the accompanying localization study is complete. Further comparative research is deferred. A concrete user requirement or suitable new research evidence can justify a scoped continuation; see the [maintenance decision](research/ROADMAP.md#maintenance-decision).
 
-[Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Architecture](docs/architecture.md) · [Research report](research/M4_TECHNICAL_REPORT.md)
+[Open the working report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Architecture](docs/architecture.md) · [Research report](research/M4_TECHNICAL_REPORT.md)
 
 ## Run the example
 
