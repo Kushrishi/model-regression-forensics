@@ -1,10 +1,6 @@
 # Research evidence guide
 
-The [current status](STATE.md) and [roadmap](ROADMAP.md) govern ongoing work.
-The [technical report](M4_TECHNICAL_REPORT.md) presents the completed matched
-localization study. For the application, start with
-[saved predictions](../docs/import-predictions.md) or the
-[software architecture](../docs/architecture.md).
+The [technical report](M4_TECHNICAL_REPORT.md) compares localization methods on two constructed Banking77 benchmarks. Start with the [reproduction guide](REPRODUCE_M4.md) to replay the saved results. For the comparison software, see [importing saved predictions](../docs/import-predictions.md) and the [architecture](../docs/architecture.md). The [current status](STATE.md) and [roadmap](ROADMAP.md) cover remaining questions.
 
 | Record group | What it establishes |
 | --- | --- |

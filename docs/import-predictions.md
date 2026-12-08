@@ -118,9 +118,7 @@ rules do not change label comparisons or policy results.
 On 2026-10-09 the importer was checked against the existing Banking77 development
 investigation: 1,969 cases, six releases and 11,814 predictions. The complete
 recomputed assessment and every release record matched the original investigation.
-Only restoring both changed components passed its policy. No additional model
-fits were performed. This verifies data interchange on that known example; it
-is not independent first-use validation or evidence of comparative research value.
+Only restoring both changed components passed its policy. The check used the saved outputs without fitting any models. It tested data interchange on that example. New-user setup and its effect on release decisions have not been studied.
 
 For releases that must retain a new capability, slices can also declare
 `minimum_accuracy`. See [release acceptance requirements](release-acceptance.md)

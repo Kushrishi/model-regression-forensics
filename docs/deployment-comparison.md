@@ -16,11 +16,7 @@ python -m pip install .
 mrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
 
-Open `deployment-investigation/index.html`. The candidate passes the policy, but
-its predictions are not identical. The report initially shows all eight changed cases;
-filter to regressions to see three newly incorrect cases. Repairs are explicitly
-unevaluated. A passing candidate is not a uniquely responsible cause or a claim
-that no behavior changed.
+Open `deployment-investigation/index.html`. The candidate meets the declared policy with the same overall accuracy as the baseline. The report opens on the eight changed cases. Filter to regressions to see the three previously correct answers that became wrong. No repair predictions were supplied.
 
 Optional text previews can be added without running a model:
 
