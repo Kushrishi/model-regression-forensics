@@ -14,8 +14,10 @@ duplicated or correlated cases in the evaluation set.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Mapping
-from math import comb, exp, lgamma, log, log1p
+from math import comb, exp, lgamma, log, log1p, sqrt
+from statistics import NormalDist
 
 CONFIDENCE_LEVEL = 0.95
 
@@ -103,6 +105,94 @@ def clopper_pearson(
     return 1.0 - upper_bound(trials - successes), upper_bound(successes)
 
 
+def _tango_statistic(negative: int, positive: int, count: int, delta: float) -> float:
+    """Tango's score statistic for H0: candidate minus baseline accuracy equals delta.
+
+    The accuracy difference is (positive - negative) / count. Under H0 the restricted
+    maximum-likelihood estimate of the negative-flip probability is the larger root of
+    2n p^2 - (b + c - delta (2n + b - c)) p - b delta (1 - delta) = 0, with b negative
+    and c positive flips (Tango, Statistics in Medicine 17:891-908, 1998, eqs. 24-26).
+    """
+    numerator = positive - negative - count * delta
+    linear = -(negative + positive) + delta * (2 * count + negative - positive)
+    constant = -negative * delta * (1.0 - delta)
+    discriminant = max(0.0, linear * linear - 8.0 * count * constant)
+    restricted = (sqrt(discriminant) - linear) / (4.0 * count)
+    variance = count * (2.0 * restricted + delta * (1.0 - delta))
+    if numerator == 0:
+        return 0.0
+    if variance <= 0.0:
+        return float("inf") if numerator > 0 else float("-inf")
+    return numerator / sqrt(variance)
+
+
+def paired_difference_interval(
+    negative: int, positive: int, count: int, confidence: float = CONFIDENCE_LEVEL
+) -> tuple[float, float]:
+    """Tango asymptotic score interval for a paired accuracy difference.
+
+    The difference is candidate accuracy minus baseline accuracy on the same cases,
+    (positive - negative) / count. Fagerland, Lydersen and Laake (Statistics in
+    Medicine 33:2850-2875, 2014) recommend this interval for paired proportions; it
+    stays inside [-1, 1] and has non-zero width when no case flips. Cases are treated
+    as independent draws.
+    """
+    if count <= 0 or negative < 0 or positive < 0 or negative + positive > count:
+        raise ValueError("need non-negative flip counts that sum to at most count > 0")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError("confidence must lie strictly between 0 and 1")
+    critical = NormalDist().inv_cdf(1.0 - (1.0 - confidence) / 2.0)
+    estimate = (positive - negative) / count
+
+    def bound(target: float, low: float, high: float) -> float:
+        # The statistic decreases in delta; bisect for the crossing of `target`.
+        for _ in range(100):
+            middle = (low + high) / 2.0
+            if _tango_statistic(negative, positive, count, middle) > target:
+                low = middle
+            else:
+                high = middle
+        return (low + high) / 2.0
+
+    return bound(critical, -1.0, estimate), bound(-critical, estimate, 1.0)
+
+
+def compatibility_metrics(
+    expected: Mapping[str, str], baseline: Mapping[str, str], candidate: Mapping[str, str]
+) -> dict:
+    """Backward compatibility scores and where new errors went.
+
+    Backward trust compatibility (BTC) is the share of baseline-correct cases the
+    candidate still gets right; backward error compatibility (BEC) is the share of
+    candidate errors the baseline also made (Bansal et al., AAAI 2019; Srivastava,
+    Nushi, Kamar, Shah and Horvitz, KDD 2020). Either is None when its denominator is
+    empty. Transitions count (expected, baseline, candidate) labels for new errors.
+    """
+    baseline_correct = [key for key, label in expected.items() if baseline[key] == label]
+    candidate_errors = [key for key, label in expected.items() if candidate[key] != label]
+    kept = sum(candidate[key] == expected[key] for key in baseline_correct)
+    old_errors = sum(baseline[key] != expected[key] for key in candidate_errors)
+    transitions = Counter(
+        (expected[key], candidate[key])
+        for key in baseline_correct
+        if candidate[key] != expected[key]
+    )
+    by_label = Counter(expected[key] for key in baseline_correct if candidate[key] != expected[key])
+    return {
+        "backward_trust_compatibility": kept / len(baseline_correct) if baseline_correct else None,
+        "backward_error_compatibility": (
+            old_errors / len(candidate_errors) if candidate_errors else None
+        ),
+        "negative_flips_by_expected_label": dict(sorted(by_label.items())),
+        "negative_flip_transitions": [
+            {"expected": label, "candidate": observed, "count": number}
+            for (label, observed), number in sorted(
+                transitions.items(), key=lambda item: (-item[1], item[0])
+            )
+        ],
+    }
+
+
 def flip_metrics(
     expected: Mapping[str, str], baseline: Mapping[str, str], candidate: Mapping[str, str]
 ) -> dict:
@@ -126,4 +216,7 @@ def flip_metrics(
         "confidence_level": CONFIDENCE_LEVEL,
         "negative_flip_rate_interval": list(clopper_pearson(negative, count)),
         "positive_flip_rate_interval": list(clopper_pearson(positive, count)),
+        "accuracy_change": (positive - negative) / count,
+        "accuracy_change_interval": list(paired_difference_interval(negative, positive, count)),
+        **compatibility_metrics(expected, baseline, candidate),
     }

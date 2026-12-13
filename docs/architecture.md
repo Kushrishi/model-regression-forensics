@@ -20,7 +20,7 @@ flowchart TD
 | --- | --- | --- |
 | `import_predictions.py` | Import policy and saved predictions; retain source bytes and hashes | No model loading or inferred execution cost |
 | `investigation.py` | Execute caller-supplied baseline, candidate and repair functions once | Caller controls resource limits; completed records survive later failure |
-| `release_compare.py`, `flip_metrics.py` | Validate identical case sets; measure exact-label slice accuracy, flip rates and an all-case exact McNemar test | Declared thresholds are engineering requirements, not significance tests |
+| `release_compare.py`, `flip_metrics.py` | Validate identical case sets; measure exact-label slice accuracy, flip rates, compatibility scores, an all-case exact McNemar test and simultaneous interval evidence for each declared limit | Intervals assume independent cases; the policy result itself uses observed values |
 | `repair_compare.py`, `specificity.py` | Assess supplied repairs under an identical policy | A passing repair does not identify unique historical cause |
 | `investigation_report.py`, `case_previews.py` | Recompute assessments and render escaped local HTML | Supplied records/previews are not authenticated model executions |
 | `incidents.py`, `artifact_verify.py` | Experimental incident schema and optional local payload verification | Hash verification establishes byte identity, not causal truth |
@@ -34,7 +34,7 @@ investigation is not silently reinterpreted as an initial comparison.
 When repairs are supplied, the existing repair assessment requires a candidate
 that fails at least one declared requirement. Import success and policy success
 are different: inspect the report rather than treating exit zero as a passing
-release. Reopening recomputes either stage from retained predictions.
+release, or pass `--fail-on` to make the exit status a gate. Reopening recomputes either stage from retained predictions.
 
 ## Historical research implementation
 

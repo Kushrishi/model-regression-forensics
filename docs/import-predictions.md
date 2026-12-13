@@ -15,10 +15,16 @@ mrf-import policy.json predictions.csv investigation
 ```
 
 `investigation` must not already exist. Open `investigation/index.html` in your
-browser. No server or network connection is needed to inspect it. The command
-returns zero when import succeeds, even if every repair fails your policy; read
-the assessment in the report or `report.json`. Invalid input returns a nonzero
+browser. No server or network connection is needed to inspect it. By default the
+command returns zero when import succeeds, even if every repair fails your policy;
+read the assessment in the report or `report.json`. Invalid input returns a nonzero
 status before creating the output directory.
+
+To gate a CI job on the candidate, add `--fail-on policy` (any limit fails on
+observed accuracy), `--fail-on violation` (any limit is shown violated by its
+simultaneous confidence interval) or `--fail-on unproven` (any limit is not shown
+met). The report is written first, and the command then exits 1 if the gate fails.
+Repairs do not change the gate.
 
 ## Supply the evaluation policy
 
@@ -47,9 +53,15 @@ another. A drop of `0.01` means one percentage point of accuracy. Slices can
 overlap; they are not independent statistical tests. Across all cases, each
 counted once, the report gives the negative flip rate (correct in the baseline,
 incorrect in the candidate), the positive flip rate, an exact (Clopper-Pearson)
-95% interval for each rate and a two-sided exact McNemar p-value on those
-discordant cases. The intervals treat cases as independent; duplicated or
-correlated cases make them too narrow. This interface evaluates
+95% interval for each rate, a two-sided exact McNemar p-value on those
+discordant cases, the accuracy change with a Tango score interval, and backward
+trust and error compatibility. Each declared limit is also checked against a
+simultaneous confidence interval (Bonferroni over all declared limits, 95%
+familywise) and reported as shown met, shown violated or inconclusive. Small
+slices are usually inconclusive: with 20 cases and no changed prediction, even a
+single 95% interval cannot rule out a 16-point drop. Each maximum drop and each
+minimum accuracy counts as one limit; declaring many limits widens every interval. The intervals
+treat cases as independent; duplicated or correlated cases make them too narrow. This interface evaluates
 exact classification labels, not probability calibration, free-text generation,
 ranking, or regression metrics.
 

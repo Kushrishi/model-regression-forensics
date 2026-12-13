@@ -4,7 +4,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from model_forensics.flip_metrics import clopper_pearson
+from model_forensics.flip_metrics import clopper_pearson, paired_difference_interval
 from model_forensics.release_compare import Comparison, compare_releases
 
 
@@ -45,7 +45,7 @@ def test_slice_regression_is_not_hidden_by_unchanged_overall_accuracy(record):
     assert protected["improved_case_ids"] == ["b"]
     assert target["regressed_case_ids"] == ["a"]
     assert result["causal_attribution"] == "not_assessed"
-    assert result["statistical_significance"] == "all-case exact McNemar only; slices not tested"
+    assert result["statistical_significance"].startswith("all-case exact McNemar;")
     assert result["paired_outcomes"] == {
         "case_count": 2,
         "negative_flips": 1,
@@ -56,7 +56,15 @@ def test_slice_regression_is_not_hidden_by_unchanged_overall_accuracy(record):
         "confidence_level": 0.95,
         "negative_flip_rate_interval": list(clopper_pearson(1, 2)),
         "positive_flip_rate_interval": list(clopper_pearson(1, 2)),
+        "accuracy_change": 0.0,
+        "accuracy_change_interval": list(paired_difference_interval(1, 1, 2)),
+        "backward_trust_compatibility": 0.0,
+        "backward_error_compatibility": 0.0,
+        "negative_flips_by_expected_label": {"yes": 1},
+        "negative_flip_transitions": [{"expected": "yes", "candidate": "no", "count": 1}],
     }
+    # One case per slice cannot separate either observed change from its limit.
+    assert result["limit_evidence"]["inconclusive"] == ["protected", "target"]
 
 
 def test_order_does_not_change_report_or_identity(record):
@@ -111,3 +119,75 @@ def test_overlapping_slices_are_reported_separately(record):
     assert result["slices"][0]["accuracy_drop"] == 0.0
     assert result["slices"][0]["regressed_case_ids"] == ["a"]
     assert result["slices"][0]["improved_case_ids"] == ["b"]
+
+
+def _many(count, baseline_wrong=(), candidate_wrong=()):
+    ids = [f"c{index:04d}" for index in range(count)]
+    return ids, {
+        "cases": [{"case_id": key, "expected": "y"} for key in ids],
+        "baseline": {
+            "release_id": "v1",
+            "predictions": [
+                {"case_id": key, "observed": "n" if key in baseline_wrong else "y"} for key in ids
+            ],
+        },
+        "candidate": {
+            "release_id": "v2",
+            "predictions": [
+                {"case_id": key, "observed": "n" if key in candidate_wrong else "y"} for key in ids
+            ],
+        },
+    }
+
+
+def test_limit_evidence_separates_met_violated_and_inconclusive():
+    ids, value = _many(1000, candidate_wrong={f"c{index:04d}" for index in range(100)})
+    value["slices"] = [
+        # 100 new errors in the first 200 cases: a 50-point drop against a 5-point limit.
+        {"name": "violated", "case_ids": ids[:200], "maximum_accuracy_drop": 0.05},
+        # 800 unchanged cases against a 5-point limit: the interval excludes the limit.
+        {"name": "met", "case_ids": ids[200:], "maximum_accuracy_drop": 0.05},
+        # Five unchanged cases cannot exclude a 1-point drop.
+        {"name": "small", "case_ids": ids[995:], "maximum_accuracy_drop": 0.01},
+    ]
+    result = report(value)
+    evidence = result["limit_evidence"]
+    assert evidence["declared_limits"] == 3
+    assert evidence["per_limit_confidence"] == pytest.approx(1 - 0.05 / 3)
+    assert (evidence["met"], evidence["not_met"], evidence["inconclusive"]) == (
+        ["met"],
+        ["violated"],
+        ["small"],
+    )
+    rows = {row["name"]: row for row in result["slices"]}
+    low, high = rows["violated"]["accuracy_change_interval"]
+    assert (low, high) == pytest.approx(
+        paired_difference_interval(100, 0, 200, 1 - 0.05 / 3), abs=1e-12
+    )
+    assert high < -0.05
+    assert rows["met"]["largest_drop_not_excluded"] < 0.05
+    assert rows["small"]["largest_drop_not_excluded"] > 0.01
+
+
+def test_accuracy_floor_evidence_uses_clopper_pearson_and_counts_as_a_limit():
+    ids, value = _many(400, baseline_wrong=set(), candidate_wrong={"c0000"})
+    value["slices"] = [
+        {
+            "name": "floor",
+            "case_ids": ids,
+            "maximum_accuracy_drop": 0.05,
+            "minimum_accuracy": 0.9,
+        }
+    ]
+    result = report(value)
+    evidence = result["limit_evidence"]
+    assert evidence["declared_limits"] == 2
+    row = result["slices"][0]
+    assert row["candidate_accuracy_interval"] == pytest.approx(
+        clopper_pearson(399, 400, 1 - 0.05 / 2)
+    )
+    assert row["minimum_accuracy_evidence"] == "met"
+    assert row["maximum_accuracy_drop_evidence"] == "met"
+    assert row["evidence"] == "met"
+    value["slices"][0]["minimum_accuracy"] = 0.999
+    assert report(value)["slices"][0]["minimum_accuracy_evidence"] == "inconclusive"

@@ -27,9 +27,12 @@ cases it got right are now wrong. Prediction Diff is a small Python tool that ta
 saved predictions of both versions on the same test cases, together with accuracy limits
 the team declared in advance for named groups of cases, and produces a self-contained HTML
 report. The report lists every changed prediction and labels it as a correction, a new
-error or a change between two wrong labels. It checks each declared limit, and it reports
-the negative flip rate with an exact confidence interval and an exact McNemar test. It runs
-offline, never loads or executes a model, and needs only two small runtime dependencies.
+error or a change between two wrong labels. It checks each declared limit on the observed
+accuracy and again with a simultaneous confidence interval, which says whether the test
+cases suffice to show the limit was met, show it was violated, or cannot decide. It reports
+the negative flip rate with an exact confidence interval, an exact McNemar test and backward
+compatibility scores, and it can serve as a continuous-integration gate. It runs offline,
+never loads or executes a model, and needs only two small runtime dependencies.
 
 # Statement of need
 
@@ -48,26 +51,36 @@ CSV of predictions and a JSON policy, the comparison can be reproduced and audit
 someone without access to the models, the training code or the hardware. The bundled
 example compares a float32 and an INT8 Banking77 intent classifier [@Casanueva2020]: on
 1,969 cases, accuracy is unchanged at 88.07%, but 8 predictions change, including 3 new
-errors (NFR 0.15%, exact 95% interval 0.03% to 0.44%; exact McNemar p = 1.0).
+errors (NFR 0.15%, exact 95% interval 0.03% to 0.44%; exact McNemar p = 1.0). All 78
+declared limits pass on observed accuracy, but only the all-case limit is shown met; with 7
+to 37 cases per intent, none of the 77 per-intent limits can be confirmed.
 
 # State of the field
 
 General monitoring and validation libraries such as Evidently and Deepchecks
 [@Chorev2022] report aggregate classification quality against reference data or a simple
-baseline model. MLflow [@Zaharia2018] can gate a candidate on metric thresholds against a
-baseline. Zeno [@Cabrera2023] is an interactive framework for slicing and comparing the
-behaviour of many models. Research on regression-free updates [@Yan2021; @Xie2021;
-@Srivastava2020] defines flip metrics and training methods to reduce them, but does not
-provide a release-review tool.
+baseline model. MLflow [@Zaharia2018] and TensorFlow Model Analysis gate a candidate on
+metric thresholds against a baseline, the latter per slice, using point estimates. Zeno
+[@Cabrera2023] is an interactive framework for slicing and comparing the behaviour of many
+models. Research on regression-free updates [@Yan2021; @Xie2021; @Srivastava2020] defines
+flip and compatibility metrics and training methods to reduce them; Microsoft's
+BackwardCompatibilityML library implements the compatibility scores and training losses of
+@Srivastava2020. Recent tools for large language models, including NVIDIA NeMo Evaluator's
+run comparison and the rift-eval and FlipCheck packages, list per-sample flips and apply
+McNemar or per-item tests, and some sample each item repeatedly to separate run-to-run
+randomness from real change. They run the models themselves.
 
-Prediction Diff deliberately does less than these systems. It compares exactly two saved
-prediction sets case by case, checks slice limits declared before the comparison, and
-writes a portable report with no server, database or tracking backend. Contributing this
-to an existing platform was considered, but each of the platforms above assumes a running
-service, a model object or a reference-data workflow, whereas the intended use here is an
-offline, dependency-light audit record that can be attached to a release ticket or a
-paper. The tool does not measure drift, calibration, probabilistic metrics or
-non-classification tasks.
+Prediction Diff deliberately does less than these systems in scope and more in one
+place. It compares exactly two saved prediction sets case by case and writes a portable
+report with no server, database or tracking backend. Unlike the tools above, as far as
+their documentation describes, it attaches a simultaneous confidence interval to every
+declared slice limit and reports a limit the data cannot decide as inconclusive instead of
+passing it. Contributing this to an existing platform was considered, but each platform
+above assumes a running service, a model object or a reference-data workflow, whereas the
+intended use here is an offline, dependency-light audit record that can be attached to a
+release ticket or a paper. The tool does not measure drift, calibration, probabilistic
+metrics or non-classification tasks, and with one label per case it cannot separate a
+model's own randomness from a real change.
 
 # Software design
 
@@ -79,17 +92,26 @@ cases, each case counted once even when slices overlap. A renderer recomputes ev
 assessment from the retained records when a report is reopened, so the HTML is never the
 only copy of a result, and it escapes all supplied text.
 
-Several trade-offs follow from the goal of an auditable record. Slice limits are treated
-as engineering requirements, not significance tests, and the report says so; testing many
-overlapping slices would need a multiplicity correction that users rarely specify in
-advance. The all-case McNemar test [@McNemar1947] uses the exact conditional binomial form,
+Several trade-offs follow from the goal of an auditable record. The policy result
+compares observed values with the declared limits, as a release checklist would. Beside
+it, each maximum-drop limit is treated as a paired non-inferiority question about the
+candidate-minus-baseline accuracy, answered with the Tango asymptotic score interval
+[@Tango1998], one of the intervals recommended for paired proportions by
+@Fagerland2014; each minimum-accuracy limit uses a Clopper-Pearson interval. Slices may
+overlap, so the intervals are made simultaneous with a Bonferroni split across all
+declared limits, which needs no independence between slices. A limit is shown met when
+its interval excludes a violation, shown violated when it excludes compliance, and
+inconclusive otherwise. The Tango implementation is checked against Tango's published
+examples, against a brute-force maximisation of the restricted likelihood, and by a
+seeded coverage simulation. The all-case McNemar test [@McNemar1947] uses the exact conditional binomial form,
 computed in integer arithmetic so it remains exact for large counts. That form is known to
 be conservative compared with the mid-p variant [@Fagerland2013]; we chose it because its
 error rate never exceeds the nominal level. Flip-rate intervals use the exact
 Clopper-Pearson construction [@Clopper1934], implemented by bisection on the binomial
 distribution to avoid a SciPy dependency, and checked against SciPy beta quantiles in the
-test suite. Both treat cases as independent, which duplicated or correlated test cases
-would violate. When candidate repairs are supplied, the tool reports every repair that
+test suite. All intervals and tests treat cases as independent, which duplicated or
+correlated test cases would violate. Backward trust and error compatibility follow the
+definitions of @Srivastava2020. When candidate repairs are supplied, the tool reports every repair that
 restores the declared behaviour rather than choosing one, because two different repairs
 can restore identical predictions without identifying a unique historical cause.
 

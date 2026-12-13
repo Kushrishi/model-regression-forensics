@@ -9,7 +9,8 @@ Before submitting:
   was created on 29 August 2026, so it becomes eligible around 1 March 2027.
 - Fill in the `TODO(Kush)` items: affiliation, the AI usage disclosure, funding and
   competing interests.
-- Check every reference against its DOI or publisher page, and check that the numbers in
+- Add DOIs for `Tango1998` and `Fagerland2014` (the publisher's DOI service was not
+  reachable when they were added), check every reference against its DOI or publisher page, and check that the numbers in
   the paper still match the current README and example output.
 - Preview the PDF with the JOSS
   [draft action](https://github.com/openjournals/openjournals-draft-action) or the

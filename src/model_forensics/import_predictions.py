@@ -98,11 +98,40 @@ def import_predictions(policy_path: Path, predictions_path: Path, output: Path) 
     return report
 
 
+GATES = {
+    "never": "always exit 0 after a successful import",
+    "policy": "exit 1 if the candidate fails any declared limit on observed values",
+    "violation": "exit 1 if any declared limit is shown violated by its simultaneous CI",
+    "unproven": "exit 1 unless every declared limit is shown met by its simultaneous CI",
+}
+
+
+def gate_failed(candidate: dict, gate: str) -> bool:
+    """Whether a CI gate blocks the candidate; repairs never change the outcome."""
+    if gate == "never":
+        return False
+    if gate == "policy":
+        return not candidate["passed"]
+    evidence = candidate["limit_evidence"]
+    if gate == "violation":
+        return bool(evidence["not_met"])
+    if gate == "unproven":
+        return bool(evidence["not_met"] or evidence["inconclusive"])
+    raise ValueError(f"unknown gate: {gate}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("policy", type=Path, help="JSON cases, slices and declared_changes")
     parser.add_argument("predictions", type=Path, help="Long-form prediction CSV")
     parser.add_argument("output", type=Path, help="New output directory")
+    parser.add_argument(
+        "--fail-on",
+        choices=list(GATES),
+        default="never",
+        help="CI gate for the exit status: "
+        + "; ".join(f"{name}: {meaning}" for name, meaning in GATES.items()),
+    )
     args = parser.parse_args()
     try:
         report = import_predictions(args.policy, args.predictions, args.output)
@@ -114,13 +143,16 @@ def main() -> int:
             {
                 "report": str(args.output / "index.html"),
                 "paired_outcomes": candidate["paired_outcomes"],
+                "limit_evidence": candidate["limit_evidence"],
                 "assessment": report["assessment"],
+                "gate": {"fail_on": args.fail_on, "failed": gate_failed(candidate, args.fail_on)},
             },
             indent=2,
         )
     )
-    # Successful import is distinct from whether any repair satisfies the policy.
-    return 0
+    # Successful import is distinct from whether any repair satisfies the policy; only
+    # an explicitly requested gate turns the candidate's result into the exit status.
+    return 1 if gate_failed(candidate, args.fail_on) else 0
 
 
 if __name__ == "__main__":

@@ -65,6 +65,74 @@ def _interval(flips: dict, kind: str) -> str:
     return f"; exact {level:.0%} CI {bounds[0]:.2%} to {bounds[1]:.2%}"
 
 
+_EVIDENCE = {"met": "Limit met", "not_met": "Limit violated", "inconclusive": "Inconclusive"}
+
+
+def _points(value: float) -> str:
+    """Percentage-point text with an explicit sign, e.g. +0.31 pp."""
+    return f"{value * 100:+.2f} pp"
+
+
+def _change_interval(row: dict) -> str:
+    bounds = row.get("accuracy_change_interval")
+    return f"{_points(bounds[0])} to {_points(bounds[1])}" if bounds else "Not computed"
+
+
+def _evidence_overview(candidate: dict, esc) -> str:
+    """Interval evidence and compatibility scores; older records without them show nothing."""
+    flips = candidate["paired_outcomes"]
+    evidence = candidate.get("limit_evidence")
+    text = ""
+    if "accuracy_change_interval" in flips:
+        low, high = flips["accuracy_change_interval"]
+        text += (
+            "<p>All-case accuracy change (candidate minus baseline): "
+            f"{_points(flips['accuracy_change'])}, 95% CI {_points(low)} to {_points(high)} "
+            "(Tango score interval for paired proportions).</p>"
+        )
+    if "backward_trust_compatibility" in flips:
+        trust = flips["backward_trust_compatibility"]
+        error = flips["backward_error_compatibility"]
+        text += (
+            "<p>Backward trust compatibility: "
+            + (f"{trust:.2%}" if trust is not None else "undefined (baseline had no correct cases)")
+            + " of the cases the baseline got right are still right. Backward error "
+            "compatibility: "
+            + (f"{error:.2%}" if error is not None else "undefined (candidate made no errors)")
+            + " of the candidate's errors were already baseline errors.</p>"
+        )
+    if evidence:
+        text += (
+            '<p id="limit-evidence">Statistical evidence for the '
+            f"{evidence['declared_limits']} declared limits, with simultaneous "
+            f"{evidence['familywise_confidence']:.0%} intervals (Bonferroni, "
+            f"{evidence['per_limit_confidence']:.4%} each): "
+            f"{len(evidence['met'])} shown met, {len(evidence['not_met'])} shown violated, "
+            f"{len(evidence['inconclusive'])} inconclusive. "
+            f"Shown violated: {esc(', '.join(evidence['not_met']) or 'None')}. "
+            "Inconclusive means the interval for that limit includes both compliance and "
+            "violation, so the cases cannot decide it; the policy result above uses the "
+            "observed values.</p>"
+        )
+    transitions = flips.get("negative_flip_transitions") or []
+    if transitions:
+        rows = "".join(
+            f"<tr><td>{esc(json.dumps(item['expected'], ensure_ascii=False))}</td>"
+            f"<td>{esc(json.dumps(item['candidate'], ensure_ascii=False))}</td>"
+            f"<td>{item['count']}</td></tr>"
+            for item in transitions[:20]
+        )
+        more = len(transitions) - 20
+        text += (
+            "<details><summary>Where new errors went</summary><table><thead><tr>"
+            "<th>Expected label</th><th>Candidate label</th><th>New errors</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>"
+            + (f"<p>{more} further label pairs in report.json.</p>" if more > 0 else "")
+            + "</details>"
+        )
+    return text
+
+
 def render(directory: Path, output: Path) -> None:
     """Render escaped inputs and local filtering without network requests."""
     plan, report, records = reopen(directory)
@@ -100,6 +168,8 @@ def render(directory: Path, output: Path) -> None:
                         else ()
                     ),
                     "Pass" if row["passed"] else "Fail",
+                    _change_interval(row),
+                    _EVIDENCE.get(row.get("evidence"), "Not computed"),
                     len(row["regressed_case_ids"]),
                 )
             )
@@ -112,7 +182,8 @@ def render(directory: Path, output: Path) -> None:
             "<th>Slice</th><th>Cases</th><th>Baseline accuracy</th>"
             "<th>Release accuracy</th><th>Observed drop</th><th>Maximum drop</th>"
             + ("<th>Minimum accuracy</th><th>Minimum met</th>" if has_floors else "")
-            + "<th>Policy result</th>"
+            + "<th>Policy result</th><th>Accuracy change, simultaneous CI</th>"
+            "<th>Statistical evidence</th>"
             f"<th>Regressed cases</th></tr></thead><tbody>{rows}</tbody></table></details>"
         )
     expected = {case["case_id"]: case["expected"] for case in plan["cases"]}
@@ -192,7 +263,9 @@ h1,h2{line-height:1.2}
 </style>
 <h1>Model release investigation</h1>
 <p>Recomputed from saved predictions. Repair success does not identify a unique
-historical cause. Slice results may overlap and are not statistical significance tests.</p>
+historical cause. Slices may overlap. Policy results compare observed values with the
+declared limits; the statistical evidence column uses simultaneous confidence intervals
+that treat cases as independent.</p>
 """
     interpretation = page[page.index("<p>Recomputed from saved predictions.") :]
     page = page[: page.index("<p>Recomputed from saved predictions.")]
@@ -250,7 +323,8 @@ historical cause. Slice results may overlap and are not statistical significance
         f"({correct[0] / len(expected):.2%}); candidate {correct[1]}/{len(expected)} "
         f"({correct[1] / len(expected):.2%}). These counts include every case once. "
         "A policy pass does not mean identical predictions.</p>"
-        "<p>Historical cause: not identified. Supplied predictions and declared "
+        + _evidence_overview(candidate, esc)
+        + "<p>Historical cause: not identified. Supplied predictions and declared "
         "changes do not establish why behavior changed.</p>"
     )
     if report["repairs"]:

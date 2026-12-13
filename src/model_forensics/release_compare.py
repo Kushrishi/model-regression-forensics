@@ -10,7 +10,12 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from model_forensics.flip_metrics import flip_metrics
+from model_forensics.flip_metrics import (
+    CONFIDENCE_LEVEL,
+    clopper_pearson,
+    flip_metrics,
+    paired_difference_interval,
+)
 
 Identifier = Annotated[str, Field(min_length=1, pattern=r".*\S.*")]
 
@@ -69,6 +74,61 @@ class Comparison(StrictRecord):
         return self
 
 
+def _limit_evidence(lower: float, upper: float, threshold: float) -> str:
+    """Classify a requirement `value >= threshold` against a confidence interval."""
+    if lower > threshold:
+        return "met"
+    if upper < threshold:
+        return "not_met"
+    return "inconclusive"
+
+
+def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -> dict:
+    """Attach simultaneous interval evidence for every declared slice limit.
+
+    Each maximum-drop limit is a paired non-inferiority question about the candidate
+    minus baseline accuracy (Tango score interval); each accuracy floor is a question
+    about candidate accuracy (Clopper-Pearson interval). A Bonferroni split of
+    1 - familywise across all declared limits keeps the chance that any interval
+    misses below that level, whether or not slices overlap. "met" means the interval
+    excludes violating the limit, "not_met" that it excludes meeting it.
+    """
+    limits = len(rows) + sum("minimum_accuracy" in row for row in rows)
+    level = 1.0 - (1.0 - familywise) / limits
+    for row in rows:
+        count = row["count"]
+        negative, positive = len(row["regressed_case_ids"]), len(row["improved_case_ids"])
+        low, high = paired_difference_interval(negative, positive, count, level)
+        evidence = {
+            "accuracy_change_interval": [low, high],
+            "largest_drop_not_excluded": max(0.0, -low),
+            "maximum_accuracy_drop_evidence": _limit_evidence(
+                low, high, -row["maximum_accuracy_drop"]
+            ),
+        }
+        if "minimum_accuracy" in row:
+            correct = round(row["candidate_accuracy"] * count)
+            floor_low, floor_high = clopper_pearson(correct, count, level)
+            evidence["candidate_accuracy_interval"] = [floor_low, floor_high]
+            evidence["minimum_accuracy_evidence"] = _limit_evidence(
+                floor_low, floor_high, row["minimum_accuracy"]
+            )
+        states = {value for key, value in evidence.items() if key.endswith("_evidence")}
+        evidence["evidence"] = (
+            "not_met" if "not_met" in states else "met" if states == {"met"} else "inconclusive"
+        )
+        row.update(evidence)
+    return {
+        "method": "Tango score (drop) and Clopper-Pearson (floor), Bonferroni-simultaneous",
+        "familywise_confidence": familywise,
+        "per_limit_confidence": level,
+        "declared_limits": limits,
+        "met": [row["name"] for row in rows if row["evidence"] == "met"],
+        "not_met": [row["name"] for row in rows if row["evidence"] == "not_met"],
+        "inconclusive": [row["name"] for row in rows if row["evidence"] == "inconclusive"],
+    }
+
+
 def compare_releases(spec: Comparison) -> dict:
     """Report exact-label changes on declared slices, with explicit tolerances.
 
@@ -118,6 +178,7 @@ def compare_releases(spec: Comparison) -> dict:
                 minimum_accuracy_passed=floor_passed,
                 maximum_accuracy_drop_passed=drop <= item.maximum_accuracy_drop,
             )
+    limit_evidence = add_limit_evidence(rows)
     return {
         "schema_version": (
             "release-comparison-pilot/0.3"
@@ -132,7 +193,11 @@ def compare_releases(spec: Comparison) -> dict:
         "slices": rows,
         "paired_outcomes": flip_metrics(expected, baseline, candidate),
         "causal_attribution": "not_assessed",
-        "statistical_significance": "all-case exact McNemar only; slices not tested",
+        "limit_evidence": limit_evidence,
+        "statistical_significance": (
+            "all-case exact McNemar; declared slice limits checked with simultaneous "
+            "confidence intervals"
+        ),
     }
 
 
