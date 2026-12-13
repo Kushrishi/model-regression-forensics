@@ -35,7 +35,9 @@ All 1,969 existing training-partition development cases were used. The source
 float64 classifier recovered the original retained labels exactly; float32 export
 also preserved every label. INT8 changed eight predictions: three new errors,
 three corrections and two changes between incorrect labels. All versions had
-1,734 correct predictions (88.07%). No official Banking77 test examples were used.
+1,734 correct predictions (88.07%). The negative flip rate is 3/1,969
+(0.15%) and the exact McNemar test on the six discordant cases gives p = 1.0.
+No official Banking77 test examples were used.
 
 The prospective policy allowed an overall accuracy drop of at most one percentage
 point and a drop of at most five percentage points in each of the 77 classes.
