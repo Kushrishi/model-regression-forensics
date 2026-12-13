@@ -1,6 +1,6 @@
 import pytest
 
-from model_forensics.flip_metrics import flip_metrics, mcnemar_exact_p
+from model_forensics.flip_metrics import clopper_pearson, flip_metrics, mcnemar_exact_p
 
 
 @pytest.mark.parametrize(
@@ -56,6 +56,9 @@ def test_flip_metrics_counts_each_case_once():
         "negative_flip_rate": 0.3,
         "positive_flip_rate": 0.3,
         "mcnemar_exact_p": 1.0,
+        "confidence_level": 0.95,
+        "negative_flip_rate_interval": list(clopper_pearson(3, 10)),
+        "positive_flip_rate_interval": list(clopper_pearson(3, 10)),
     }
 
 
@@ -73,3 +76,45 @@ def test_flip_metrics_rejects_mismatched_cases():
         flip_metrics({"a": "x"}, {"a": "x"}, {"b": "x"})
     with pytest.raises(ValueError):
         flip_metrics({}, {}, {})
+
+
+@pytest.mark.parametrize(
+    ("successes", "trials", "lower", "upper"),
+    [
+        # Reference values from scipy.stats.beta quantiles (Clopper-Pearson).
+        (0, 10, 0.0, 0.30849710781876083),
+        (10, 10, 0.6915028921812392, 1.0),
+        (5, 10, 0.18708602844739955, 0.8129139715526005),
+        (3, 1969, 0.0003143165395493092, 0.004446135827331259),
+        (1, 2, 0.01257911709342505, 0.9874208829065749),
+    ],
+)
+def test_clopper_pearson_matches_beta_quantiles(successes, trials, lower, upper):
+    low, high = clopper_pearson(successes, trials)
+    assert low == pytest.approx(lower, abs=1e-12)
+    assert high == pytest.approx(upper, abs=1e-12)
+
+
+def test_clopper_pearson_contains_estimate_and_narrows_with_more_cases():
+    small = clopper_pearson(3, 100)
+    large = clopper_pearson(300, 10_000)
+    assert small[0] < 0.03 < small[1]
+    assert large[0] < 0.03 < large[1]
+    assert large[1] - large[0] < small[1] - small[0]
+
+
+def test_clopper_pearson_rejects_invalid_input():
+    for args in ((1, 0), (-1, 5), (6, 5)):
+        with pytest.raises(ValueError):
+            clopper_pearson(*args)
+    with pytest.raises(ValueError):
+        clopper_pearson(1, 5, confidence=1.0)
+
+
+def test_flip_metrics_reports_exact_intervals():
+    expected = {f"c{i}": "y" for i in range(10)}
+    candidate = dict(expected, c0="n")
+    result = flip_metrics(expected, dict(expected), candidate)
+    assert result["confidence_level"] == 0.95
+    assert result["negative_flip_rate_interval"] == list(clopper_pearson(1, 10))
+    assert result["positive_flip_rate_interval"] == [0.0, pytest.approx(0.30849710781876083)]
