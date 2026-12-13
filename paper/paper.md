@@ -1,0 +1,125 @@
+---
+title: 'Prediction Diff: case-level comparison of two classifier releases from saved predictions'
+tags:
+  - Python
+  - machine learning
+  - model evaluation
+  - regression testing
+  - classification
+authors:
+  - name: Kush Rishi
+    orcid: 0009-0005-5799-1268
+    affiliation: 1
+affiliations:
+  # TODO(Kush): replace with your affiliation, or "Independent Researcher, <Country>".
+  - name: Independent Researcher
+    index: 1
+date: 13 December 2026
+bibliography: paper.bib
+---
+
+# Summary
+
+When a machine-learning classifier is replaced by a new version, for example after
+retraining, fine-tuning or quantization, its overall accuracy can stay the same while
+individual answers change. Some cases the old model got wrong are now right, and some
+cases it got right are now wrong. Prediction Diff is a small Python tool that takes the
+saved predictions of both versions on the same test cases, together with accuracy limits
+the team declared in advance for named groups of cases, and produces a self-contained HTML
+report. The report lists every changed prediction and labels it as a correction, a new
+error or a change between two wrong labels. It checks each declared limit, and it reports
+the negative flip rate with an exact confidence interval and an exact McNemar test. It runs
+offline, never loads or executes a model, and needs only two small runtime dependencies.
+
+# Statement of need
+
+Release decisions for classifiers are usually made from aggregate metrics. Aggregate
+accuracy hides regressions: a model update can fix and break equal numbers of cases and
+report no change [@Bansal2019; @Srivastava2020]. The negative flip rate (NFR), the share
+of cases the old model classified correctly and the new model does not, was proposed to
+measure this [@Yan2021; @Xie2021], but practitioners still need a way to see which cases
+flipped, whether a protected group of cases lost accuracy, and whether the overall change
+is distinguishable from noise.
+
+Prediction Diff targets engineers and researchers who already have predictions from two
+model versions and must decide whether the candidate is acceptable. Typical inputs come
+from a CI job, an evaluation notebook or a deployment log. Because the tool reads only a
+CSV of predictions and a JSON policy, the comparison can be reproduced and audited by
+someone without access to the models, the training code or the hardware. The bundled
+example compares a float32 and an INT8 Banking77 intent classifier [@Casanueva2020]: on
+1,969 cases, accuracy is unchanged at 88.07%, but 8 predictions change, including 3 new
+errors (NFR 0.15%, exact 95% interval 0.03% to 0.44%; exact McNemar p = 1.0).
+
+# State of the field
+
+General monitoring and validation libraries such as Evidently and Deepchecks
+[@Chorev2022] report aggregate classification quality against reference data or a simple
+baseline model. MLflow [@Zaharia2018] can gate a candidate on metric thresholds against a
+baseline. Zeno [@Cabrera2023] is an interactive framework for slicing and comparing the
+behaviour of many models. Research on regression-free updates [@Yan2021; @Xie2021;
+@Srivastava2020] defines flip metrics and training methods to reduce them, but does not
+provide a release-review tool.
+
+Prediction Diff deliberately does less than these systems. It compares exactly two saved
+prediction sets case by case, checks slice limits declared before the comparison, and
+writes a portable report with no server, database or tracking backend. Contributing this
+to an existing platform was considered, but each of the platforms above assumes a running
+service, a model object or a reference-data workflow, whereas the intended use here is an
+offline, dependency-light audit record that can be attached to a release ticket or a
+paper. The tool does not measure drift, calibration, probabilistic metrics or
+non-classification tasks.
+
+# Software design
+
+The package separates three concerns. An importer validates the policy and the
+predictions, retains the source bytes with their SHA-256 hashes, and rejects inputs where
+the two releases do not cover exactly the same cases. A comparison layer computes
+per-slice accuracy, accuracy drops against declared limits, and paired outcomes across all
+cases, each case counted once even when slices overlap. A renderer recomputes every
+assessment from the retained records when a report is reopened, so the HTML is never the
+only copy of a result, and it escapes all supplied text.
+
+Several trade-offs follow from the goal of an auditable record. Slice limits are treated
+as engineering requirements, not significance tests, and the report says so; testing many
+overlapping slices would need a multiplicity correction that users rarely specify in
+advance. The all-case McNemar test [@McNemar1947] uses the exact conditional binomial form,
+computed in integer arithmetic so it remains exact for large counts. That form is known to
+be conservative compared with the mid-p variant [@Fagerland2013]; we chose it because its
+error rate never exceeds the nominal level. Flip-rate intervals use the exact
+Clopper-Pearson construction [@Clopper1934], implemented by bisection on the binomial
+distribution to avoid a SciPy dependency, and checked against SciPy beta quantiles in the
+test suite. Both treat cases as independent, which duplicated or correlated test cases
+would violate. When candidate repairs are supplied, the tool reports every repair that
+restores the declared behaviour rather than choosing one, because two different repairs
+can restore identical predictions without identifying a unique historical cause.
+
+The runtime depends only on pydantic and PyYAML. The test suite covers the importer,
+metrics, report rendering, browser interaction and the full bundled example, and runs in
+continuous integration on Linux and macOS.
+
+# Research impact statement
+
+The repository also contains a completed research study that used the same comparison
+records: two constructed Banking77 benchmarks with five candidate training changes each,
+in which simple target-label and lexical baselines matched or outperformed gradient-based
+attribution (Grad-Dot and TracIn) at locating the responsible change. All results,
+protocols and failed gates are retained so they can be replayed without retraining. The
+tool's case-level records made it possible to separate ranking a change from repairing
+the behaviour, and to report competing repairs explicitly.
+
+# AI usage disclosure
+
+<!-- TODO(Kush): complete this before submission. JOSS requires the tools and versions,
+where they were used, the nature of the help, and confirmation that humans reviewed and
+validated the outputs and made the core design decisions. -->
+Claude (Anthropic, Claude Opus 5.5) drafted this paper from the repository documentation
+and implemented the flip-rate confidence intervals. [Describe any other AI assistance used
+for the software, documentation and research code.] The author reviewed and validated all
+generated text and code and made the core design decisions.
+
+# Acknowledgements
+
+<!-- TODO(Kush): confirm funding and conflicts of interest. -->
+This work received no specific funding. The author declares no competing interests.
+
+# References
