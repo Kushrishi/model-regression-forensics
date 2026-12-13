@@ -8,7 +8,11 @@ import json
 from pathlib import Path
 
 from model_forensics.investigation_report import render
-from model_forensics.prediction_assessment import assess_predictions
+from model_forensics.prediction_assessment import (
+    assess_predictions,
+    assess_reference,
+    check_policy_fields,
+)
 from model_forensics.prediction_sources import parse_prediction_csv
 from model_forensics.release_compare import Comparison
 
@@ -18,11 +22,8 @@ def assess_prediction_sources(
 ) -> tuple[dict, dict, dict]:
     """Validate and assess immutable source bytes without rendering or publishing."""
     policy = json.loads(policy_bytes)
-    if not isinstance(policy, dict) or set(policy) != {"cases", "slices", "declared_changes"}:
-        raise ValueError("policy requires exactly cases, slices and declared_changes")
-    if not isinstance(policy["declared_changes"], dict):
-        raise ValueError("declared_changes must be an object")
     releases = parse_prediction_csv(prediction_bytes)
+    reference = check_policy_fields(policy, set(releases))
     comparisons = {
         name: Comparison.model_validate_json(
             json.dumps(
@@ -35,10 +36,14 @@ def assess_prediction_sources(
             )
         )
         for name, release in releases.items()
-        if name != "baseline"
+        if name not in ("baseline", reference)
     }
     json.dumps(policy, allow_nan=False)
     report = assess_predictions(comparisons.pop("candidate"), comparisons)
+    if reference is not None:
+        report["reference"] = assess_reference(
+            policy["cases"], releases["baseline"], releases["candidate"], releases[reference]
+        )
     return policy, releases, report
 
 
@@ -52,7 +57,13 @@ def import_predictions(policy_path: Path, predictions_path: Path, output: Path) 
     policy_bytes = policy_path.read_bytes()
     prediction_bytes = predictions_path.read_bytes()
     policy, releases, report = assess_prediction_sources(policy_bytes, prediction_bytes)
-    order = ["baseline", "candidate", *sorted(report["repairs"])]
+    reference = policy.get("reference_release")
+    order = [
+        "baseline",
+        "candidate",
+        *([reference] if reference is not None else []),
+        *sorted(report["repairs"]),
+    ]
     plan = {
         "schema_version": "investigation-plan/0.1",
         "cases": policy["cases"],
@@ -68,6 +79,8 @@ def import_predictions(policy_path: Path, predictions_path: Path, output: Path) 
             "source-predictions.csv": hashlib.sha256(prediction_bytes).hexdigest(),
         },
     }
+    if reference is not None:
+        plan["reference_release"] = reference
     if not report["repairs"]:
         plan["investigation_stage"] = "initial_comparison"
     # Reject non-finite values in declarations before leaving any output.
@@ -144,6 +157,7 @@ def main() -> int:
                 "report": str(args.output / "index.html"),
                 "paired_outcomes": candidate["paired_outcomes"],
                 "limit_evidence": candidate["limit_evidence"],
+                **({"reference": report["reference"]} if "reference" in report else {}),
                 "assessment": report["assessment"],
                 "gate": {"fail_on": args.fail_on, "failed": gate_failed(candidate, args.fail_on)},
             },

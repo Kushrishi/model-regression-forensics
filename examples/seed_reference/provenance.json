@@ -1,0 +1,7 @@
+{
+ "dataset": "scikit-learn load_digits (UCI optical digits test set, 1,797 images)",
+ "split": "train_test_split(test_size=0.5, stratify=target, random_state=42)",
+ "scikit_learn": "1.7.2",
+ "numpy": "2.5.5",
+ "note": "MLP training can differ across library versions and hardware."
+}

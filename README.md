@@ -30,6 +30,16 @@ To use it as a CI gate, add `--fail-on`. The report is still written, and the ex
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [dataset source](https://github.com/PolyAI-LDN/task-specific-datasets). Changes include case selection, predictions and report grouping. [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
 
+## Separate a real change from training randomness
+
+Retraining the same model with a different random seed already changes some predictions; Bhojanapalli et al. measured 7.96% disagreement between ResNet-32 runs on CIFAR-10 ([arXiv:2102.03349](https://arxiv.org/abs/2102.03349)). Add the predictions of such a rerun to the CSV and name it in the policy as `"reference_release"`. The report then compares the candidate's negative flips with the reference's, case by case, with a Tango interval for the difference.
+
+```bash
+mrf-import examples/seed_reference/policy.json examples/seed_reference/predictions.csv seed-investigation
+```
+
+In this example, built by [`examples/seed_reference.py`](examples/seed_reference.py) from scikit-learn's digits data, a 64-unit network is compressed to 16 units. On 899 test cases the candidate passes every declared limit on observed accuracy and the exact McNemar test finds no difference (17 new errors against 9 corrections, p = 0.17). Retraining the 64-unit baseline with seed 1 produces 7 new errors. The candidate's negative flip rate exceeds that reference by 1.11 points (95% CI 0.27 to 2.16), so its new errors are more than this rerun shows. One rerun is one draw of training randomness: the interval reflects the sampled cases, not variation across seeds.
+
 ## Metrics
 
 All rates count each case once across the full input, not per slice.
@@ -45,7 +55,7 @@ All rates count each case once across the full input, not per slice.
 
 Tools that compare two model versions split into three groups. Monitoring and validation suites ([Evidently](https://docs.evidentlyai.com/metrics/preset_classification), [Deepchecks](https://deepchecks.readthedocs.io/en/stable/examples/checks/performance/simple_model_comparison.html), MLflow `MetricThreshold`, [TensorFlow Model Analysis](https://www.tensorflow.org/tfx/model_analysis/model_validations)) gate aggregate or per-slice metrics against a baseline on point estimates. LLM regression tools ([NeMo Evaluator compare](https://docs.nvidia.com/nemo/evaluator/latest/tutorials/compare), [rift-eval](https://pypi.org/project/rift-eval/), [FlipCheck](https://github.com/kinzamalik18/flipcheck)) list per-sample flips and run McNemar or per-item tests, but they run the models themselves. [BackwardCompatibilityML](https://github.com/microsoft/BackwardCompatibilityML) computes BTC and BEC and adds compatibility-aware training losses.
 
-Prediction Diff works from saved class labels, with no model, server or framework. Among the tools above, it is the one we found that checks each declared slice limit with a simultaneous confidence interval and reports a limit the data cannot decide as inconclusive rather than passed. It also retains the source bytes with their hashes and assesses supplied repairs. It does not measure drift, calibration, probabilities, free text or non-classification metrics. It does not sample models repeatedly, so it cannot separate a model's own run-to-run randomness from a real change. [Full comparison with sources](docs/comparison.md).
+Prediction Diff works from saved class labels, with no model, server or framework. Among the tools above, it is the one we found that checks each declared slice limit with a simultaneous confidence interval and reports a limit the data cannot decide as inconclusive rather than passed. It also retains the source bytes with their hashes and assesses supplied repairs. It does not measure drift, calibration, probabilities, free text or non-classification metrics. It does not sample models itself. Instead, you can supply a run-to-run reference, such as the baseline retrained with another seed, and it tests whether the candidate's negative flips exceed that reference's. [Full comparison with sources](docs/comparison.md).
 
 ## What the tool establishes
 
