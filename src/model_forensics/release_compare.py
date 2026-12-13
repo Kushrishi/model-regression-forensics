@@ -10,6 +10,8 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from model_forensics.flip_metrics import flip_metrics
+
 Identifier = Annotated[str, Field(min_length=1, pattern=r".*\S.*")]
 
 
@@ -128,8 +130,9 @@ def compare_releases(spec: Comparison) -> dict:
         "candidate_release_id": spec.candidate.release_id,
         "passed": all(item["passed"] for item in rows),
         "slices": rows,
+        "paired_outcomes": flip_metrics(expected, baseline, candidate),
         "causal_attribution": "not_assessed",
-        "statistical_significance": "not_assessed",
+        "statistical_significance": "all-case exact McNemar only; slices not tested",
     }
 
 

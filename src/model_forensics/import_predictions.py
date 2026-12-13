@@ -108,9 +108,14 @@ def main() -> int:
         report = import_predictions(args.policy, args.predictions, args.output)
     except (OSError, ValueError) as error:
         parser.error(str(error))
+    candidate = report.get("candidate", report.get("regressed"))
     print(
         json.dumps(
-            {"report": str(args.output / "index.html"), "assessment": report["assessment"]},
+            {
+                "report": str(args.output / "index.html"),
+                "paired_outcomes": candidate["paired_outcomes"],
+                "assessment": report["assessment"],
+            },
             indent=2,
         )
     )

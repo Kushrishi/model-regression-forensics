@@ -209,6 +209,10 @@ historical cause. Slice results may overlap and are not statistical significance
     covered = {key for item in plan["slices"] for key in item["case_ids"]}
     failed = [item["name"] for item in candidate["slices"] if not item["passed"]]
     correct = [sum(p[key] == expected[key] for key in expected) for p in predictions[:2]]
+    flips = candidate["paired_outcomes"]
+    discordant = flips["negative_flips"] + flips["positive_flips"]
+    mcnemar = flips["mcnemar_exact_p"]
+    p_value = f"{mcnemar:.3f}" if mcnemar >= 0.001 else f"{mcnemar:.1e}"
     # Count each case once across the entire input, never pool overlapping slices.
     overview = (
         '<section id="decision-overview"><h2>Release decision</h2>'
@@ -225,6 +229,13 @@ historical cause. Slice results may overlap and are not statistical significance
         f"{outcomes['improved']} corrections (incorrect → correct), "
         f"{outcomes['changed']} changes between incorrect labels. "
         f"{outcomes['unchanged']} predictions unchanged.</p>"
+        f"<p>Negative flip rate: {flips['negative_flips']}/{flips['case_count']} "
+        f"({flips['negative_flip_rate']:.2%}); positive flip rate: "
+        f"{flips['positive_flips']}/{flips['case_count']} "
+        f"({flips['positive_flip_rate']:.2%}). Exact McNemar test on the "
+        f"{discordant} discordant case{'' if discordant == 1 else 's'}: "
+        f"two-sided p = {p_value}. Changes between incorrect labels are not "
+        "discordant cases. The test covers all cases together, not each slice.</p>"
         f"<p>All-input exact-label accuracy: baseline {correct[0]}/{len(expected)} "
         f"({correct[0] / len(expected):.2%}); candidate {correct[1]}/{len(expected)} "
         f"({correct[1] / len(expected):.2%}). These counts include every case once. "

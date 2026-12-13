@@ -44,7 +44,10 @@ status before creating the output directory.
 Choose slices and acceptable drops before inspecting repair outcomes. Add
 protected slices to prevent an improvement in one group hiding a regression in
 another. A drop of `0.01` means one percentage point of accuracy. Slices can
-overlap; they are not independent statistical tests. This interface evaluates
+overlap; they are not independent statistical tests. Across all cases, each
+counted once, the report gives the negative flip rate (correct in the baseline,
+incorrect in the candidate), the positive flip rate and a two-sided exact McNemar
+p-value on those discordant cases. This interface evaluates
 exact classification labels, not probability calibration, free-text generation,
 ranking, or regression metrics.
 

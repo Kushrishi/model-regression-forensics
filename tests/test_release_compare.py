@@ -44,7 +44,15 @@ def test_slice_regression_is_not_hidden_by_unchanged_overall_accuracy(record):
     assert protected["improved_case_ids"] == ["b"]
     assert target["regressed_case_ids"] == ["a"]
     assert result["causal_attribution"] == "not_assessed"
-    assert result["statistical_significance"] == "not_assessed"
+    assert result["statistical_significance"] == "all-case exact McNemar only; slices not tested"
+    assert result["paired_outcomes"] == {
+        "case_count": 2,
+        "negative_flips": 1,
+        "positive_flips": 1,
+        "negative_flip_rate": 0.5,
+        "positive_flip_rate": 0.5,
+        "mcnemar_exact_p": 1.0,
+    }
 
 
 def test_order_does_not_change_report_or_identity(record):

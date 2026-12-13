@@ -45,6 +45,17 @@ def test_saved_deployment_case_counts_and_policy(tmp_path):
     assert "2 changes between incorrect labels" in page
     assert "1961 predictions unchanged" in page
     assert "78 of 78 declared slices passed" in page
+    assert report["candidate"]["paired_outcomes"] == {
+        "case_count": 1969,
+        "negative_flips": 3,
+        "positive_flips": 3,
+        "negative_flip_rate": 3 / 1969,
+        "positive_flip_rate": 3 / 1969,
+        "mcnemar_exact_p": 1.0,
+    }
+    assert "Negative flip rate: 3/1969 (0.15%)" in page
+    assert "positive flip rate: 3/1969 (0.15%)" in page
+    assert "Exact McNemar test on the 6 discordant cases: two-sided p = 1.000" in page
     assert "baseline 1734/1969" in page
     assert "candidate 1734/1969" in page
     assert page.index('id="decision-overview"') < page.index('id="case-inspection"')

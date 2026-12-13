@@ -1,9 +1,10 @@
 import csv
 import json
+import sys
 
 import pytest
 
-from model_forensics.import_predictions import import_predictions
+from model_forensics.import_predictions import import_predictions, main
 from model_forensics.investigation_report import reopen
 
 
@@ -53,6 +54,25 @@ def test_import_roundtrip_and_unknown_cost(tmp_path):
     assert not (tmp_path / "repair").exists()
     with pytest.raises(FileExistsError):
         import_predictions(policy, predictions, output)
+
+
+def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypatch, capsys):
+    policy, predictions = inputs(tmp_path)
+    output = tmp_path / "output"
+    monkeypatch.setattr(sys, "argv", ["mrf-import", str(policy), str(predictions), str(output)])
+    assert main() == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["paired_outcomes"] == {
+        "case_count": 2,
+        "negative_flips": 1,
+        "positive_flips": 0,
+        "negative_flip_rate": 0.5,
+        "positive_flip_rate": 0.0,
+        "mcnemar_exact_p": 1.0,
+    }
+    page = (output / "index.html").read_text()
+    assert "Negative flip rate: 1/2 (50.00%)" in page
+    assert "Exact McNemar test on the 1 discordant case: two-sided p = 1.000" in page
 
 
 @pytest.mark.parametrize(

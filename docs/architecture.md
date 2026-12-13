@@ -20,7 +20,7 @@ flowchart TD
 | --- | --- | --- |
 | `import_predictions.py` | Import policy and saved predictions; retain source bytes and hashes | No model loading or inferred execution cost |
 | `investigation.py` | Execute caller-supplied baseline, candidate and repair functions once | Caller controls resource limits; completed records survive later failure |
-| `release_compare.py` | Validate identical case sets; measure exact-label slice accuracy | Declared thresholds are engineering requirements, not significance tests |
+| `release_compare.py`, `flip_metrics.py` | Validate identical case sets; measure exact-label slice accuracy, flip rates and an all-case exact McNemar test | Declared thresholds are engineering requirements, not significance tests |
 | `repair_compare.py`, `specificity.py` | Assess supplied repairs under an identical policy | A passing repair does not identify unique historical cause |
 | `investigation_report.py`, `case_previews.py` | Recompute assessments and render escaped local HTML | Supplied records/previews are not authenticated model executions |
 | `incidents.py`, `artifact_verify.py` | Experimental incident schema and optional local payload verification | Hash verification establishes byte identity, not causal truth |
