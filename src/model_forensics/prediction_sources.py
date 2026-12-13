@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 
+from model_forensics.prediction_assessment import check_policy_fields
 from model_forensics.release_compare import Release
 
 
@@ -49,11 +50,15 @@ def verify_imported_sources(directory: Path, plan: dict, records: list[dict]) ->
             raise ValueError(f"imported source SHA-256 mismatch: {name}")
         contents[name] = content
     policy = json.loads(contents["source-policy.json"])
-    if not isinstance(policy, dict) or set(policy) != {"cases", "slices", "declared_changes"}:
-        raise ValueError("invalid retained source policy")
-    if any(plan.get(key) != value for key, value in policy.items()):
-        raise ValueError("investigation plan differs from retained source policy")
     releases = parse_prediction_csv(contents["source-predictions.csv"])
+    try:
+        check_policy_fields(policy, set(releases))
+    except ValueError as error:
+        raise ValueError("invalid retained source policy") from error
+    if any(plan.get(key) != value for key, value in policy.items()) or plan.get(
+        "reference_release"
+    ) != policy.get("reference_release"):
+        raise ValueError("investigation plan differs from retained source policy")
     if set(releases) != set(plan["execution_order"]):
         raise ValueError("investigation releases differ from retained source predictions")
     for record in records:

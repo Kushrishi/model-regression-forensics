@@ -28,7 +28,8 @@ Repairs do not change the gate.
 
 ## Supply the evaluation policy
 
-`policy.json` has exactly these three top-level fields:
+`policy.json` has these three required top-level fields and one optional field,
+`reference_release` (see below):
 
 ```json
 {
@@ -64,6 +65,24 @@ minimum accuracy counts as one limit; declaring many limits widens every interva
 treat cases as independent; duplicated or correlated cases make them too narrow. This interface evaluates
 exact classification labels, not probability calibration, free-text generation,
 ranking, or regression metrics.
+
+## Compare with a rerun of the baseline
+
+To check whether the candidate's new errors exceed those that training randomness
+alone produces, add the predictions of a run-to-run reference to the CSV under its
+own release ID, for example the baseline retrained with another random seed, and
+name it in the policy:
+
+```json
+{"cases": [...], "slices": [...], "declared_changes": {...},
+ "reference_release": "baseline_seed_1"}
+```
+
+The reference is not a repair and does not affect the policy result or the gate.
+The report gives its negative flips against the baseline, the candidate-minus-reference
+negative flip rate with a Tango interval paired by case, and the share of predictions
+each release changes. One reference run is one draw of that randomness; the interval
+does not cover variation across runs. See [`examples/seed_reference`](../examples/seed_reference).
 
 ## Supply predictions
 

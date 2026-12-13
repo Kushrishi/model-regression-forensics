@@ -53,7 +53,10 @@ example compares a float32 and an INT8 Banking77 intent classifier [@Casanueva20
 1,969 cases, accuracy is unchanged at 88.07%, but 8 predictions change, including 3 new
 errors (NFR 0.15%, exact 95% interval 0.03% to 0.44%; exact McNemar p = 1.0). All 78
 declared limits pass on observed accuracy, but only the all-case limit is shown met; with 7
-to 37 cases per intent, none of the 77 per-intent limits can be confirmed.
+to 37 cases per intent, none of the 77 per-intent limits can be confirmed. A second bundled
+example compresses a scikit-learn digits classifier: every limit passes and the McNemar
+test finds no difference (p = 0.17), but the candidate's 17 new errors exceed the 7 made by
+the baseline retrained with another seed (excess 1.11 points, 95% CI 0.27 to 2.16).
 
 # State of the field
 
@@ -79,8 +82,7 @@ passing it. Contributing this to an existing platform was considered, but each p
 above assumes a running service, a model object or a reference-data workflow, whereas the
 intended use here is an offline, dependency-light audit record that can be attached to a
 release ticket or a paper. The tool does not measure drift, calibration, probabilistic
-metrics or non-classification tasks, and with one label per case it cannot separate a
-model's own randomness from a real change.
+metrics or non-classification tasks, and it never samples a model itself.
 
 # Software design
 
@@ -109,7 +111,13 @@ be conservative compared with the mid-p variant [@Fagerland2013]; we chose it be
 error rate never exceeds the nominal level. Flip-rate intervals use the exact
 Clopper-Pearson construction [@Clopper1934], implemented by bisection on the binomial
 distribution to avoid a SciPy dependency, and checked against SciPy beta quantiles in the
-test suite. All intervals and tests treat cases as independent, which duplicated or
+test suite. Retraining with another random seed already changes predictions
+[@Bhojanapalli2021], so a caller may name one release as a run-to-run reference, typically
+the baseline retrained with a different seed. The candidate's negative flip rate is then
+compared with the reference's on the same cases, again with a Tango interval, because both
+flip indicators are paired by case. One rerun is a single draw of training randomness, so
+this interval reflects case sampling, not variation across seeds, and the report says so.
+All intervals and tests treat cases as independent, which duplicated or
 correlated test cases would violate. Backward trust and error compatibility follow the
 definitions of @Srivastava2020. When candidate repairs are supplied, the tool reports every repair that
 restores the declared behaviour rather than choosing one, because two different repairs

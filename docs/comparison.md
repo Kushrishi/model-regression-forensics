@@ -6,7 +6,7 @@ not that the tool lacks it. We have not run these tools side by side.
 
 | | Input | Per-case flips | Paired test | Per-slice limits | Uncertainty on each slice decision | CI exit status | Runs the models |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prediction Diff | Saved class labels (CSV) and a JSON policy | Yes, with flip type | Exact McNemar, all cases | Max drop and min accuracy, declared per slice | Simultaneous Tango and Clopper-Pearson intervals; met, violated or inconclusive | `--fail-on` | No |
+| Prediction Diff | Saved class labels (CSV), a JSON policy, optional rerun of the baseline | Yes, with flip type | Exact McNemar, all cases | Max drop and min accuracy, declared per slice | Simultaneous Tango and Clopper-Pearson intervals; met, violated or inconclusive | `--fail-on` | No |
 | [NeMo Evaluator compare](https://docs.nvidia.com/nemo/evaluator/latest/tutorials/compare) | Two evaluation runs | Yes (`--show-flips`) | Exact McNemar, with power and minimum detectable effect | `--max-drop`; category breakdowns | Not documented per category | PASS, WARN, BLOCK, INCONCLUSIVE with `--strict` | Yes, through the evaluator |
 | [rift-eval](https://pypi.org/project/rift-eval/0.1.1/) | LLM endpoints and YAML suites | Regressed and improved counts | Exact McNemar; paired t-test and bootstrap for scores; Benjamini-Hochberg across tests | `--subgroup` breakdowns | Not documented per subgroup | Exit 1 on significant drift | Yes |
 | [FlipCheck](https://github.com/kinzamalik18/flipcheck) | LLM targets, JSONL suites, repeated sampling | Yes | One-sided Fisher test per item, Benjamini-Hochberg | `max_slice_drop` over tags | Not documented for slices | Exit 1 on BLOCK | Yes |
@@ -31,15 +31,21 @@ an interactive tool for slicing and comparing many models.
   level without assuming that slices are disjoint or independent.
 - **No model access is needed.** Anyone with the CSV and policy can reproduce the
   result, and the retained source hashes show whether those files changed.
+- **Flips are compared with a rerun of the baseline.** With a `reference_release`,
+  the candidate's negative flips are tested against those of the baseline retrained
+  with another seed, paired by case. In the bundled digits example this flags a
+  compressed model whose observed limits and McNemar test all pass.
 - **Backward compatibility scores** (BTC and BEC, Srivastava et al., KDD 2020) and a
   table of where new errors went sit beside the flip rates.
 
 ## Where other tools are stronger
 
 - LLM tools sample each item several times. FlipCheck and the reliable change index
-  of Cacioli (2026, [arXiv:2604.27405](https://arxiv.org/abs/2604.27405)) separate a
-  model's own run-to-run randomness from a real change. Prediction Diff sees one
-  label per case and cannot.
+  of Cacioli (2026, [arXiv:2604.27405](https://arxiv.org/abs/2604.27405)) estimate
+  each item's own run-to-run randomness. Prediction Diff sees one label per case per
+  release. It can compare the candidate's negative flips with those of one supplied
+  rerun of the baseline (`reference_release`), but one rerun does not measure how
+  that randomness varies across runs.
 - NeMo Evaluator and rift-eval report power and the minimum detectable effect.
   Prediction Diff instead reports the largest drop each slice cannot rule out.
 - Free text, probabilities, calibration, drift and non-classification metrics are

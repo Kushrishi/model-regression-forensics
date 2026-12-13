@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from model_forensics.case_previews import previews
-from model_forensics.prediction_assessment import assess_predictions
+from model_forensics.prediction_assessment import assess_predictions, assess_reference
 from model_forensics.prediction_sources import verify_imported_sources
 from model_forensics.release_compare import Comparison, Release
 
@@ -19,11 +19,15 @@ def reopen(directory: Path) -> tuple[dict, dict, list[dict]]:
     if plan.get("schema_version") != "investigation-plan/0.1":
         raise ValueError("unsupported investigation plan")
     names = plan["execution_order"]
+    reference = plan.get("reference_release")
+    if reference is not None and (not isinstance(reference, str) or reference not in names[2:]):
+        raise ValueError("reference release missing from execution order")
+    compared = [name for name in names if name != reference]
     initial = plan.get("investigation_stage") == "initial_comparison"
-    if initial and len(names) != 2:
+    if initial and len(compared) != 2:
         raise ValueError("initial comparison requires exactly baseline and candidate")
     if (
-        len(names) < (2 if initial else 3)
+        len(compared) < (2 if initial else 3)
         or names[:2] != ["baseline", "candidate"]
         or len(names) != len(set(names))
     ):
@@ -51,8 +55,19 @@ def reopen(directory: Path) -> tuple[dict, dict, list[dict]]:
             )
         )
         for name, record in zip(names[1:], records[1:], strict=True)
+        if name != reference
     }
     report = assess_predictions(comparisons.pop("candidate"), comparisons)
+    if reference is not None:
+        releases = {
+            record["release"]["release_id"]: Release.model_validate_json(
+                json.dumps(record["release"])
+            )
+            for record in records
+        }
+        report["reference"] = assess_reference(
+            plan["cases"], releases["baseline"], releases["candidate"], releases[reference]
+        )
     return plan, report, records
 
 
@@ -131,6 +146,35 @@ def _evidence_overview(candidate: dict, esc) -> str:
             + "</details>"
         )
     return text
+
+
+def _reference_overview(reference: dict | None, esc) -> str:
+    """Run-to-run reference paragraph; absent when no reference release was supplied."""
+    if not reference:
+        return ""
+    low, high = reference["negative_flip_excess_interval"]
+    flips_low, flips_high = reference["reference_negative_flip_rate_interval"]
+    verdict = {
+        "above_reference": "The candidate has more negative flips than this reference "
+        "run, beyond what sampling of the cases explains.",
+        "below_reference": "The candidate has fewer negative flips than this reference "
+        "run, beyond what sampling of the cases explains.",
+        "not_distinguishable": "The candidate's negative flips cannot be distinguished "
+        "from those of the reference.",
+    }[reference["assessment"]]
+    return (
+        '<p id="reference-overview">Run-to-run reference '
+        f"{esc(json.dumps(reference['release_id'], ensure_ascii=False))}: "
+        f"{reference['reference_negative_flips']}/{reference['case_count']} negative flips "
+        f"against the baseline ({reference['reference_negative_flip_rate']:.2%}; exact 95% CI "
+        f"{flips_low:.2%} to {flips_high:.2%}). Candidate minus reference negative flip "
+        f"rate: {_points(reference['negative_flip_excess'])}, 95% CI {_points(low)} to "
+        f"{_points(high)} (Tango score interval, paired by case). {verdict} "
+        "Predictions that differ from the baseline: candidate "
+        f"{reference['candidate_disagreement_rate']:.2%}, reference "
+        f"{reference['reference_disagreement_rate']:.2%}. One reference run is one draw of "
+        "that randomness; the interval reflects the cases, not variation across runs.</p>"
+    )
 
 
 def render(directory: Path, output: Path) -> None:
@@ -324,6 +368,7 @@ that treat cases as independent.</p>
         f"({correct[1] / len(expected):.2%}). These counts include every case once. "
         "A policy pass does not mean identical predictions.</p>"
         + _evidence_overview(candidate, esc)
+        + _reference_overview(report.get("reference"), esc)
         + "<p>Historical cause: not identified. Supplied predictions and declared "
         "changes do not establish why behavior changed.</p>"
     )

@@ -220,3 +220,53 @@ def flip_metrics(
         "accuracy_change_interval": list(paired_difference_interval(negative, positive, count)),
         **compatibility_metrics(expected, baseline, candidate),
     }
+
+
+def reference_comparison(
+    expected: Mapping[str, str],
+    baseline: Mapping[str, str],
+    candidate: Mapping[str, str],
+    reference: Mapping[str, str],
+) -> dict:
+    """Compare the candidate's negative flips with those of a run-to-run reference.
+
+    The reference is a release that should match the baseline, such as the baseline
+    retrained with another random seed or re-run on other hardware. Its negative flips
+    against the baseline estimate how many flips arise without the intended change.
+    The excess is candidate NFR minus reference NFR on the same cases, a paired
+    difference with a Tango score interval. One reference run is one draw of that
+    randomness, so the interval covers case sampling, not variation across seeds.
+    Disagreement (churn) is the share of cases where two releases predict different
+    labels, right or wrong (Bhojanapalli et al., arXiv:2102.03349, 2021).
+    """
+    if not set(expected) == set(baseline) == set(candidate) == set(reference):
+        raise ValueError("all releases must predict exactly the evaluation cases")
+    count = len(expected)
+
+    def flipped(release: Mapping[str, str], key: str) -> bool:
+        return baseline[key] == expected[key] and release[key] != expected[key]
+
+    reference_flips = sum(flipped(reference, key) for key in expected)
+    candidate_flips = sum(flipped(candidate, key) for key in expected)
+    only_candidate = sum(flipped(candidate, k) and not flipped(reference, k) for k in expected)
+    only_reference = sum(flipped(reference, k) and not flipped(candidate, k) for k in expected)
+    low, high = paired_difference_interval(only_reference, only_candidate, count)
+    return {
+        "case_count": count,
+        "reference_negative_flips": reference_flips,
+        "reference_negative_flip_rate": reference_flips / count,
+        "reference_negative_flip_rate_interval": list(clopper_pearson(reference_flips, count)),
+        "negative_flips_in_both": candidate_flips - only_candidate,
+        "negative_flip_excess": (candidate_flips - reference_flips) / count,
+        "negative_flip_excess_interval": [low, high],
+        "confidence_level": CONFIDENCE_LEVEL,
+        "assessment": (
+            "above_reference"
+            if low > 0
+            else "below_reference"
+            if high < 0
+            else "not_distinguishable"
+        ),
+        "candidate_disagreement_rate": sum(candidate[k] != baseline[k] for k in expected) / count,
+        "reference_disagreement_rate": sum(reference[k] != baseline[k] for k in expected) / count,
+    }
