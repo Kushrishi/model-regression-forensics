@@ -56,6 +56,15 @@ def reopen(directory: Path) -> tuple[dict, dict, list[dict]]:
     return plan, report, records
 
 
+def _interval(flips: dict, kind: str) -> str:
+    """Exact interval text for a flip rate; older records without one show nothing."""
+    bounds = flips.get(f"{kind}_flip_rate_interval")
+    if not bounds:
+        return ""
+    level = flips.get("confidence_level", 0.95)
+    return f"; exact {level:.0%} CI {bounds[0]:.2%} to {bounds[1]:.2%}"
+
+
 def render(directory: Path, output: Path) -> None:
     """Render escaped inputs and local filtering without network requests."""
     plan, report, records = reopen(directory)
@@ -230,9 +239,10 @@ historical cause. Slice results may overlap and are not statistical significance
         f"{outcomes['changed']} changes between incorrect labels. "
         f"{outcomes['unchanged']} predictions unchanged.</p>"
         f"<p>Negative flip rate: {flips['negative_flips']}/{flips['case_count']} "
-        f"({flips['negative_flip_rate']:.2%}); positive flip rate: "
-        f"{flips['positive_flips']}/{flips['case_count']} "
-        f"({flips['positive_flip_rate']:.2%}). Exact McNemar test on the "
+        f"({flips['negative_flip_rate']:.2%}{_interval(flips, 'negative')}); "
+        f"positive flip rate: {flips['positive_flips']}/{flips['case_count']} "
+        f"({flips['positive_flip_rate']:.2%}{_interval(flips, 'positive')}). "
+        "Exact McNemar test on the "
         f"{discordant} discordant case{'' if discordant == 1 else 's'}: "
         f"two-sided p = {p_value}. Changes between incorrect labels are not "
         "discordant cases. The test covers all cases together, not each slice.</p>"

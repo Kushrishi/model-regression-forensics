@@ -4,6 +4,7 @@ import sys
 
 import pytest
 
+from model_forensics.flip_metrics import clopper_pearson
 from model_forensics.import_predictions import import_predictions, main
 from model_forensics.investigation_report import reopen
 
@@ -69,9 +70,12 @@ def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypat
         "negative_flip_rate": 0.5,
         "positive_flip_rate": 0.0,
         "mcnemar_exact_p": 1.0,
+        "confidence_level": 0.95,
+        "negative_flip_rate_interval": list(clopper_pearson(1, 2)),
+        "positive_flip_rate_interval": list(clopper_pearson(0, 2)),
     }
     page = (output / "index.html").read_text()
-    assert "Negative flip rate: 1/2 (50.00%)" in page
+    assert "Negative flip rate: 1/2 (50.00%; exact 95% CI 1.26% to 98.74%)" in page
     assert "Exact McNemar test on the 1 discordant case: two-sided p = 1.000" in page
 
 

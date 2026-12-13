@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from model_forensics.import_predictions import import_predictions
 from model_forensics.investigation_report import render, reopen
 
@@ -52,9 +54,19 @@ def test_saved_deployment_case_counts_and_policy(tmp_path):
         "negative_flip_rate": 3 / 1969,
         "positive_flip_rate": 3 / 1969,
         "mcnemar_exact_p": 1.0,
+        "confidence_level": 0.95,
+        "negative_flip_rate_interval": [
+            pytest.approx(0.000314317, abs=1e-9),
+            pytest.approx(0.004446136, abs=1e-9),
+        ],
+        "positive_flip_rate_interval": [
+            pytest.approx(0.000314317, abs=1e-9),
+            pytest.approx(0.004446136, abs=1e-9),
+        ],
     }
-    assert "Negative flip rate: 3/1969 (0.15%)" in page
-    assert "positive flip rate: 3/1969 (0.15%)" in page
+    assert "exact 95% CI 0.03% to 0.44%" in page
+    assert "Negative flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page
+    assert "positive flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page
     assert "Exact McNemar test on the 6 discordant cases: two-sided p = 1.000" in page
     assert "baseline 1734/1969" in page
     assert "candidate 1734/1969" in page

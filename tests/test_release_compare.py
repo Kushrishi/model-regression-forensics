@@ -4,6 +4,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
+from model_forensics.flip_metrics import clopper_pearson
 from model_forensics.release_compare import Comparison, compare_releases
 
 
@@ -52,6 +53,9 @@ def test_slice_regression_is_not_hidden_by_unchanged_overall_accuracy(record):
         "negative_flip_rate": 0.5,
         "positive_flip_rate": 0.5,
         "mcnemar_exact_p": 1.0,
+        "confidence_level": 0.95,
+        "negative_flip_rate_interval": list(clopper_pearson(1, 2)),
+        "positive_flip_rate_interval": list(clopper_pearson(1, 2)),
     }
 
 
