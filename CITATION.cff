@@ -5,5 +5,10 @@ title: "Prediction Diff"
 authors:
   - family-names: Rishi
     given-names: Kush
+    orcid: "https://orcid.org/0009-0005-5799-1268"
 repository-code: "https://github.com/Kushrishi/model-regression-forensics"
 url: "https://kushrishi.com"
+abstract: >-
+  Prediction Diff compares saved classifier predictions case by case, to inspect corrections and regressions and check release criteria in a portable HTML report.
+license: MIT
+version: "0.0.1"
