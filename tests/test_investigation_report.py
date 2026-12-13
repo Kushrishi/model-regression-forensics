@@ -112,7 +112,7 @@ def test_case_inspection_precedes_expandable_interpretation(tmp_path):
     assert page.index(details) < page.index("Repair success does not identify a unique")
     assert page.index(details) < page.index("Repair assessment")
     assert page.index(details) < page.index("slice results")
-    assert "not statistical significance tests" in page
+    assert "simultaneous confidence intervals" in page
 
 
 def test_case_values_preserve_exact_strings_without_literal_html_controls(tmp_path):

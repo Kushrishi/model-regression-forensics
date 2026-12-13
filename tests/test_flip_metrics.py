@@ -1,6 +1,15 @@
+import random
+from math import log, sqrt
+
 import pytest
 
-from model_forensics.flip_metrics import clopper_pearson, flip_metrics, mcnemar_exact_p
+from model_forensics.flip_metrics import (
+    clopper_pearson,
+    compatibility_metrics,
+    flip_metrics,
+    mcnemar_exact_p,
+    paired_difference_interval,
+)
 
 
 @pytest.mark.parametrize(
@@ -59,6 +68,14 @@ def test_flip_metrics_counts_each_case_once():
         "confidence_level": 0.95,
         "negative_flip_rate_interval": list(clopper_pearson(3, 10)),
         "positive_flip_rate_interval": list(clopper_pearson(3, 10)),
+        "accuracy_change": 0.0,
+        "accuracy_change_interval": list(paired_difference_interval(3, 3, 10)),
+        # Baseline right on c0-c2, c8, c9; only c8 and c9 stay right.
+        "backward_trust_compatibility": 0.4,
+        # Candidate wrong on c0-c2, c6, c7; only c6 and c7 were already wrong.
+        "backward_error_compatibility": 0.4,
+        "negative_flips_by_expected_label": {"y": 3},
+        "negative_flip_transitions": [{"expected": "y", "candidate": "n", "count": 3}],
     }
 
 
@@ -118,3 +135,94 @@ def test_flip_metrics_reports_exact_intervals():
     assert result["confidence_level"] == 0.95
     assert result["negative_flip_rate_interval"] == list(clopper_pearson(1, 10))
     assert result["positive_flip_rate_interval"] == [0.0, pytest.approx(0.30849710781876083)]
+
+
+@pytest.mark.parametrize(
+    ("negative", "positive", "count", "confidence", "lower", "upper"),
+    [
+        # Tango (Statistics in Medicine 1998), Table VII: b = 9, c = 3, n = 32 gives the
+        # score interval -0.027 to 0.390 for the difference in the direction of b.
+        (3, 9, 32, 0.95, -0.027, 0.390),
+        # Tango Table I, 90% intervals with b = 0.
+        (0, 0, 30, 0.90, -0.083, 0.083),
+        (0, 1, 30, 0.90, -0.052, 0.136),
+        (0, 2, 30, 0.90, -0.022, 0.183),
+        (0, 0, 50, 0.90, -0.051, 0.051),
+        (0, 1, 50, 0.90, -0.032, 0.085),
+        (0, 2, 50, 0.90, -0.013, 0.114),
+        (0, 1, 80, 0.90, -0.021, 0.054),
+        (0, 2, 80, 0.90, -0.009, 0.073),
+    ],
+)
+def test_paired_difference_matches_published_tango_intervals(
+    negative, positive, count, confidence, lower, upper
+):
+    low, high = paired_difference_interval(negative, positive, count, confidence)
+    assert low == pytest.approx(lower, abs=6e-4)
+    assert high == pytest.approx(upper, abs=6e-4)
+    # Swapping the roles of the releases mirrors the interval.
+    mirror = paired_difference_interval(positive, negative, count, confidence)
+    assert mirror == pytest.approx((-high, -low), abs=1e-12)
+
+
+def _brute_force_score(negative, positive, count, delta):
+    """Score statistic with the restricted MLE found by direct likelihood search."""
+    concordant = count - negative - positive
+
+    def loglik(p):
+        q = p + delta
+        rest = 1 - p - q
+        terms = [(negative, p), (positive, q), (concordant, rest)]
+        if any(prob <= 0 and n > 0 for n, prob in terms) or rest < 0:
+            return float("-inf")
+        return sum(n * log(prob) for n, prob in terms if n > 0)
+
+    low, high = max(0.0, -delta), (1 - delta) / 2
+    for _ in range(200):  # Ternary search: the log-likelihood is concave in p.
+        a, b = low + (high - low) / 3, high - (high - low) / 3
+        if loglik(a) < loglik(b):
+            low = a
+        else:
+            high = b
+    p = (low + high) / 2
+    variance = count * (2 * p + delta * (1 - delta))
+    return (positive - negative - count * delta) / sqrt(variance)
+
+
+@pytest.mark.parametrize(
+    ("negative", "positive", "count"), [(3, 9, 32), (0, 1, 30), (7, 2, 500), (40, 55, 1969)]
+)
+def test_paired_difference_bounds_solve_the_brute_force_score_equation(negative, positive, count):
+    low, high = paired_difference_interval(negative, positive, count)
+    assert _brute_force_score(negative, positive, count, low) == pytest.approx(1.959964, abs=1e-4)
+    assert _brute_force_score(negative, positive, count, high) == pytest.approx(-1.959964, abs=1e-4)
+
+
+def test_paired_difference_coverage_is_near_nominal_by_simulation():
+    # Fixed seed: 2,000 simulated evaluations of 300 cases with 2% negative and 3%
+    # positive flip probabilities; the true difference is +1 point.
+    generator = random.Random(20261213)
+    hits = 0
+    for _ in range(2000):
+        draws = [generator.random() for _ in range(300)]
+        negative = sum(value < 0.02 for value in draws)
+        positive = sum(0.02 <= value < 0.05 for value in draws)
+        low, high = paired_difference_interval(negative, positive, 300)
+        hits += low <= 0.01 <= high
+    assert 0.93 <= hits / 2000 <= 0.98
+
+
+def test_paired_difference_rejects_invalid_input():
+    for args in ((1, 1, 1), (-1, 0, 5), (0, 0, 0)):
+        with pytest.raises(ValueError):
+            paired_difference_interval(*args)
+    with pytest.raises(ValueError):
+        paired_difference_interval(0, 0, 5, confidence=0.0)
+
+
+def test_compatibility_is_undefined_without_a_denominator():
+    expected = {"a": "x", "b": "y"}
+    result = compatibility_metrics(expected, {"a": "z", "b": "z"}, dict(expected))
+    assert result["backward_trust_compatibility"] is None
+    assert result["backward_error_compatibility"] is None
+    assert result["negative_flip_transitions"] == []

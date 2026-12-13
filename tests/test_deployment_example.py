@@ -63,7 +63,44 @@ def test_saved_deployment_case_counts_and_policy(tmp_path):
             pytest.approx(0.000314317, abs=1e-9),
             pytest.approx(0.004446136, abs=1e-9),
         ],
+        "accuracy_change": 0.0,
+        "accuracy_change_interval": [
+            pytest.approx(-0.003116633, abs=1e-9),
+            pytest.approx(0.003116633, abs=1e-9),
+        ],
+        "backward_trust_compatibility": pytest.approx(1731 / 1734),
+        "backward_error_compatibility": pytest.approx(232 / 235),
+        "negative_flips_by_expected_label": {
+            "getting_spare_card": 1,
+            "unable_to_verify_identity": 1,
+            "verify_my_identity": 1,
+        },
+        "negative_flip_transitions": [
+            {"expected": "getting_spare_card", "candidate": "order_physical_card", "count": 1},
+            {
+                "expected": "unable_to_verify_identity",
+                "candidate": "verify_my_identity",
+                "count": 1,
+            },
+            {
+                "expected": "verify_my_identity",
+                "candidate": "unable_to_verify_identity",
+                "count": 1,
+            },
+        ],
     }
+    evidence = report["candidate"]["limit_evidence"]
+    # Only the all-case 1-point limit is shown met; 77 intents cannot
+    # exclude a 5-point drop at simultaneous 95% confidence (7 to 37 cases each).
+    assert (len(evidence["met"]), len(evidence["not_met"]), len(evidence["inconclusive"])) == (
+        1,
+        0,
+        77,
+    )
+    assert evidence["met"] == ["all"]
+    assert "All-case accuracy change (candidate minus baseline): +0.00 pp, 95% CI -0.31 pp" in page
+    assert "1 shown met, 0 shown violated, 77 inconclusive" in page
+    assert "Backward trust compatibility: 99.83%" in page
     assert "exact 95% CI 0.03% to 0.44%" in page
     assert "Negative flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page
     assert "positive flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page

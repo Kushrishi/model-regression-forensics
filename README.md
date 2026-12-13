@@ -1,8 +1,8 @@
 # Prediction Diff
 
-Prediction Diff shows which test cases change when you replace one classifier with another. You give it saved predictions from both versions and the accuracy limits each group of cases must meet. It lists every changed prediction and says whether each one fixed an error, introduced an error or moved between two wrong labels. It also checks the limits and reports the negative flip rate with an exact McNemar test. It runs offline and writes a self-contained HTML report. No model is loaded or executed. The Python package is named `model-regression-forensics`.
+Prediction Diff shows which test cases change when you replace one classifier with another. You give it saved predictions from both versions and the accuracy limits each group of cases must meet. It lists every changed prediction and says whether each one fixed an error, introduced an error or moved between two wrong labels. It checks each limit twice: against the observed accuracy, and against a simultaneous confidence interval that says whether the test cases are enough to show the limit was met, show it was violated, or cannot tell. It reports the negative flip rate with an exact interval, an exact McNemar test and backward compatibility scores, and it can fail a CI job. It runs offline and writes a self-contained HTML report. No model is loaded or executed. The Python package is named `model-regression-forensics`.
 
-**Example result.** A Banking77 intent classifier was quantized from float32 to INT8. On 1,969 cases, 8 predictions changed: 3 corrected an error, 3 introduced an error and 2 switched between wrong labels. Overall accuracy was unchanged, with 1,734 of 1,969 correct (88.07%) for both versions. The negative flip rate is the share of cases the old model got right and the new model gets wrong. Here it is 3/1,969 ≈ 0.15%. The exact McNemar test on the 6 discordant cases gives p = 1.0, so there is no evidence that either version is more accurate overall. The candidate met every declared per-class limit, and the report lists the three new errors by case.
+**Example result.** A Banking77 intent classifier was quantized from float32 to INT8. On 1,969 cases, 8 predictions changed: 3 corrected an error, 3 introduced an error and 2 switched between wrong labels. Overall accuracy was unchanged, with 1,734 of 1,969 correct (88.07%) for both versions. The negative flip rate is the share of cases the old model got right and the new model gets wrong. Here it is 3/1,969 ≈ 0.15%. The exact McNemar test on the 6 discordant cases gives p = 1.0, so there is no evidence that either version is more accurate overall. The candidate met every declared limit on observed accuracy, and the report lists the three new errors by case. The confidence intervals add what the point estimates hide: the all-case limit of a 1-point drop is shown met (accuracy change 0.00 points; 95% CI −0.31 to +0.31; simultaneous interval −0.72 to +0.72), but none of the 77 per-intent limits of a 5-point drop can be confirmed. With 7 to 37 cases per intent, every per-intent simultaneous interval still includes drops of 23 points or more.
 
 [Open the example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Architecture](docs/architecture.md) · [Research report](research/M4_TECHNICAL_REPORT.md)
 
@@ -15,7 +15,16 @@ python -m pip install .
 mrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
 
-Use a new output directory, then open `deployment-investigation/index.html`. No training, model download or report server is needed. The command also prints the flip counts, flip rates and McNemar p-value as JSON.
+Use a new output directory, then open `deployment-investigation/index.html`. No training, model download or report server is needed. The command also prints the flip counts, flip rates, McNemar p-value and limit evidence as JSON.
+
+To use it as a CI gate, add `--fail-on`. The report is still written, and the exit status is 1 when the gate fails:
+
+| `--fail-on` | Exit 1 when |
+| --- | --- |
+| `never` (default) | never; import success only |
+| `policy` | any declared limit fails on observed accuracy |
+| `violation` | any limit is shown violated by its simultaneous confidence interval |
+| `unproven` | any limit is not shown met (violated or inconclusive) |
 
 ![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
 
@@ -28,11 +37,15 @@ All rates count each case once across the full input, not per slice.
 - **Negative flip rate (NFR):** cases correct in the baseline and incorrect in the candidate, divided by all cases. This follows Yan et al., "Positive-Congruent Training: Towards Regression-Free Model Updates", CVPR 2021 ([arXiv:2011.09161](https://arxiv.org/abs/2011.09161)) and Xie et al., "Regression Bugs Are In Your Model!", ACL 2021 ([arXiv:2105.03048](https://arxiv.org/abs/2105.03048)).
 - **Positive flip rate:** cases incorrect in the baseline and correct in the candidate, divided by all cases.
 - **Exact McNemar test:** a two-sided exact binomial test (p = 0.5) on the discordant cases, which are the negative and positive flips. Changes between two wrong labels are not discordant. With no discordant cases, p = 1.0.
-- **Slice limits:** a maximum accuracy drop and an optional minimum accuracy for each declared group of cases. These are engineering requirements, not significance tests.
+- **Backward trust and error compatibility (BTC, BEC):** the share of baseline-correct cases the candidate still gets right, and the share of candidate errors the baseline also made. These follow Bansal et al., AAAI 2019 and Srivastava et al., KDD 2020 ([arXiv:2008.04572](https://arxiv.org/abs/2008.04572)). The report also tabulates where new errors went, by expected and candidate label.
+- **Accuracy change:** candidate minus baseline accuracy on the same cases, with a Tango asymptotic score interval for paired proportions (Tango, *Statistics in Medicine* 1998), one of the intervals recommended by Fagerland, Lydersen and Laake (*Statistics in Medicine* 2014).
+- **Slice limits:** a maximum accuracy drop and an optional minimum accuracy for each declared group of cases. The policy result compares the observed values with the limits. Each limit is also checked with a confidence interval: a Tango interval for the paired accuracy change against a maximum drop, and a Clopper-Pearson interval for candidate accuracy against a minimum. The intervals are simultaneous: a Bonferroni split of 95% across all declared limits keeps the chance that any of them misses at most 5%, even when slices overlap. A limit is *shown met* when its interval excludes a violation, *shown violated* when it excludes compliance, and *inconclusive* otherwise. The report also gives the largest drop each slice cannot rule out.
 
 ## How it compares
 
-[Evidently](https://docs.evidentlyai.com/metrics/preset_classification) and [Deepchecks](https://deepchecks.readthedocs.io/en/stable/examples/checks/performance/simple_model_comparison.html) report aggregate classification quality against reference data or a simple baseline model. MLflow model validation gates a candidate against a baseline with metric thresholds (`MetricThreshold`). [Zeno](https://arxiv.org/abs/2302.04732) is an interactive tool for slicing and comparing many models. Prediction Diff is narrower. It audits two saved prediction sets case by case, offline. It names every changed decision and its flip type, checks per-slice limits declared in advance, and reports NFR with an exact McNemar test. It needs no model, server or tracking backend. It does not measure drift, calibration, probabilities or non-classification metrics, and it compares exactly two releases plus any supplied repairs.
+Tools that compare two model versions split into three groups. Monitoring and validation suites ([Evidently](https://docs.evidentlyai.com/metrics/preset_classification), [Deepchecks](https://deepchecks.readthedocs.io/en/stable/examples/checks/performance/simple_model_comparison.html), MLflow `MetricThreshold`, [TensorFlow Model Analysis](https://www.tensorflow.org/tfx/model_analysis/model_validations)) gate aggregate or per-slice metrics against a baseline on point estimates. LLM regression tools ([NeMo Evaluator compare](https://docs.nvidia.com/nemo/evaluator/latest/tutorials/compare), [rift-eval](https://pypi.org/project/rift-eval/), [FlipCheck](https://github.com/kinzamalik18/flipcheck)) list per-sample flips and run McNemar or per-item tests, but they run the models themselves. [BackwardCompatibilityML](https://github.com/microsoft/BackwardCompatibilityML) computes BTC and BEC and adds compatibility-aware training losses.
+
+Prediction Diff works from saved class labels, with no model, server or framework. Among the tools above, it is the one we found that checks each declared slice limit with a simultaneous confidence interval and reports a limit the data cannot decide as inconclusive rather than passed. It also retains the source bytes with their hashes and assesses supplied repairs. It does not measure drift, calibration, probabilities, free text or non-classification metrics. It does not sample models repeatedly, so it cannot separate a model's own run-to-run randomness from a real change. [Full comparison with sources](docs/comparison.md).
 
 ## What the tool establishes
 
@@ -40,7 +53,7 @@ Prediction Diff checks case and label alignment, declared slice membership, accu
 
 A passing repair shows restoration under a specified policy, not proof of the historical cause. A deterministic [ambiguity example](docs/ambiguous-repairs.md) demonstrates two distinct repairs restoring identical predictions. The output reports that ambiguity rather than selecting a cause.
 
-These checks apply to the supplied cases and policy. The McNemar test covers all cases together; slice results are not tested for significance. The tool does not establish who or what caused a historical change. No study has measured whether engineers make better decisions with the report.
+These checks apply to the supplied cases and policy. The McNemar test covers all cases together. All intervals treat cases as independent; duplicated or correlated cases make them too narrow. The tool does not establish who or what caused a historical change. No study has measured whether engineers make better decisions with the report.
 
 ## Research study
 

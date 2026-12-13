@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from model_forensics.flip_metrics import clopper_pearson
+from model_forensics.flip_metrics import clopper_pearson, paired_difference_interval
 from model_forensics.import_predictions import import_predictions, main
 from model_forensics.investigation_report import reopen
 
@@ -73,10 +73,35 @@ def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypat
         "confidence_level": 0.95,
         "negative_flip_rate_interval": list(clopper_pearson(1, 2)),
         "positive_flip_rate_interval": list(clopper_pearson(0, 2)),
+        "accuracy_change": -0.5,
+        "accuracy_change_interval": list(paired_difference_interval(1, 0, 2)),
+        "backward_trust_compatibility": 0.5,
+        "backward_error_compatibility": 0.0,
+        "negative_flips_by_expected_label": {"yes": 1},
+        "negative_flip_transitions": [{"expected": "yes", "candidate": "no", "count": 1}],
     }
+    assert printed["gate"] == {"fail_on": "never", "failed": False}
     page = (output / "index.html").read_text()
     assert "Negative flip rate: 1/2 (50.00%; exact 95% CI 1.26% to 98.74%)" in page
     assert "Exact McNemar test on the 1 discordant case: two-sided p = 1.000" in page
+
+
+@pytest.mark.parametrize(
+    ("gate", "status"), [("never", 0), ("policy", 1), ("violation", 0), ("unproven", 1)]
+)
+def test_fail_on_gate_sets_exit_status_after_writing_report(
+    tmp_path, monkeypatch, capsys, gate, status
+):
+    policy, predictions = inputs(tmp_path)
+    output = tmp_path / "output"
+    argv = ["mrf-import", str(policy), str(predictions), str(output), "--fail-on", gate]
+    monkeypatch.setattr(sys, "argv", argv)
+    # The candidate fails its observed limit, but two cases cannot show a violation.
+    assert main() == status
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["gate"] == {"fail_on": gate, "failed": bool(status)}
+    assert printed["limit_evidence"]["inconclusive"] == ["all"]
+    assert (output / "index.html").exists()
 
 
 @pytest.mark.parametrize(

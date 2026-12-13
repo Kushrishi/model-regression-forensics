@@ -1,0 +1,48 @@
+# How Prediction Diff compares with related tools
+
+This comparison uses each tool's public documentation as read on 13 December 2026.
+A cell marked "not documented" means the page we read did not describe the feature,
+not that the tool lacks it. We have not run these tools side by side.
+
+| | Input | Per-case flips | Paired test | Per-slice limits | Uncertainty on each slice decision | CI exit status | Runs the models |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Prediction Diff | Saved class labels (CSV) and a JSON policy | Yes, with flip type | Exact McNemar, all cases | Max drop and min accuracy, declared per slice | Simultaneous Tango and Clopper-Pearson intervals; met, violated or inconclusive | `--fail-on` | No |
+| [NeMo Evaluator compare](https://docs.nvidia.com/nemo/evaluator/latest/tutorials/compare) | Two evaluation runs | Yes (`--show-flips`) | Exact McNemar, with power and minimum detectable effect | `--max-drop`; category breakdowns | Not documented per category | PASS, WARN, BLOCK, INCONCLUSIVE with `--strict` | Yes, through the evaluator |
+| [rift-eval](https://pypi.org/project/rift-eval/0.1.1/) | LLM endpoints and YAML suites | Regressed and improved counts | Exact McNemar; paired t-test and bootstrap for scores; Benjamini-Hochberg across tests | `--subgroup` breakdowns | Not documented per subgroup | Exit 1 on significant drift | Yes |
+| [FlipCheck](https://github.com/kinzamalik18/flipcheck) | LLM targets, JSONL suites, repeated sampling | Yes | One-sided Fisher test per item, Benjamini-Hochberg | `max_slice_drop` over tags | Not documented for slices | Exit 1 on BLOCK | Yes |
+| [TensorFlow Model Analysis](https://www.tensorflow.org/tfx/model_analysis/model_validations) | TFX evaluation of baseline and candidate | Not documented | Not documented | Value and change thresholds per slice | Not documented for validation | `validation_ok` result | Yes |
+| [BackwardCompatibilityML](https://github.com/microsoft/BackwardCompatibilityML) | Not stated in the overview | Error-intersection widgets | Not documented | Incompatibility by class | Not documented | Not documented | Training losses for compatible updates |
+
+Monitoring and validation suites such as
+[Evidently](https://docs.evidentlyai.com/metrics/preset_classification),
+[Deepchecks](https://deepchecks.readthedocs.io/en/stable/examples/checks/performance/simple_model_comparison.html)
+and MLflow's `MetricThreshold` report aggregate quality against reference data, a
+simple baseline model or a baseline run. [Zeno](https://arxiv.org/abs/2302.04732) is
+an interactive tool for slicing and comparing many models.
+
+## Where Prediction Diff is stronger
+
+- **Slice decisions carry their uncertainty.** A per-slice gate on point estimates
+  passes a slice of 20 cases with no changed prediction as readily as a slice of
+  2,000. Prediction Diff reports the first as inconclusive when its interval still
+  includes drops larger than the limit. In the bundled Banking77 example, all 78
+  declared limits pass on observed values, but only the all-case limit is shown met.
+- **Overlapping slices are handled.** The Bonferroni split holds the familywise
+  level without assuming that slices are disjoint or independent.
+- **No model access is needed.** Anyone with the CSV and policy can reproduce the
+  result, and the retained source hashes show whether those files changed.
+- **Backward compatibility scores** (BTC and BEC, Srivastava et al., KDD 2020) and a
+  table of where new errors went sit beside the flip rates.
+
+## Where other tools are stronger
+
+- LLM tools sample each item several times. FlipCheck and the reliable change index
+  of Cacioli (2026, [arXiv:2604.27405](https://arxiv.org/abs/2604.27405)) separate a
+  model's own run-to-run randomness from a real change. Prediction Diff sees one
+  label per case and cannot.
+- NeMo Evaluator and rift-eval report power and the minimum detectable effect.
+  Prediction Diff instead reports the largest drop each slice cannot rule out.
+- Free text, probabilities, calibration, drift and non-classification metrics are
+  out of scope here and covered by the monitoring suites and LLM tools above.
+- BackwardCompatibilityML trains models to reduce flips. Prediction Diff only
+  measures them.
