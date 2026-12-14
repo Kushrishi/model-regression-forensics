@@ -14,8 +14,12 @@ dependencies = [
 [project.scripts]
 mrf-import = "model_forensics.import_predictions:main"
 mrf-slices = "model_forensics.slice_finder:main"
+mrf-discover = "model_forensics.discover:main"
 
 [project.optional-dependencies]
+discover = [
+    "numpy>=1.26",
+]
 research = [
     "accelerate>=1.2",
     "datasets>=3.2",
@@ -24,6 +28,7 @@ research = [
     "transformers>=4.47",
 ]
 dev = [
+    "numpy>=1.26",
     "pytest>=8.3",
     "ruff>=0.9",
 ]

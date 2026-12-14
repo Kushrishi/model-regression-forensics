@@ -8,7 +8,7 @@
 
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed, says whether each change fixed or introduced an error, and checks whether you have enough test cases to know that each group of cases still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Comparison with other tools](docs/comparison.md)
 
 ![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
 
@@ -53,6 +53,13 @@ Open `deployment-investigation/index.html`. No training, model download or serve
 
 ```bash
 mrf-slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
+```
+
+**No metadata? Search groups of similar inputs.** `mrf-discover` groups the test inputs by similarity, from their text or from embeddings you supply (for images, audio or anything else), and runs the same test on every group. When one intent of Banking77 got worse and the intent was not logged, it found that intent in 74% of runs against 4% for a search over the columns that were logged, with false reports in 2% of runs where nothing changed. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
+
+```bash
+pip install '.[discover]'
+mrf-discover examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv --texts examples/deployment_comparison/case_inputs.json
 ```
 
 **Run it in GitHub Actions.** The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
