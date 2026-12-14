@@ -8,7 +8,7 @@
 
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed, says whether each change fixed or introduced an error, and checks whether you have enough test cases to know that each group of cases still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
-[Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Comparison with other tools](docs/comparison.md)
 
 ![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
 
@@ -29,7 +29,9 @@ Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecom
 
 ## Try it
 
-Python 3.12 or later, from a checkout:
+**In the browser, nothing to install.** [Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](web/).
+
+**From the command line.** Python 3.12 or later, from a checkout:
 
 ```bash
 python -m pip install .

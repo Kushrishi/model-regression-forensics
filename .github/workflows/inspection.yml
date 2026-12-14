@@ -53,6 +53,12 @@ jobs:
           MRF_ARTIFACT_PREFIX: inspection-deployment
           MRF_REPORT_DIR: /tmp/mrf-deployment
           MRF_REPORT_HTML: with-inputs.html
+      - name: Check the browser version
+        run: |
+          python web/build.py web/dist
+          node tests/browser/web_app.cjs
+        env:
+          WEB_DIST: web/dist
       - uses: actions/upload-artifact@v4
         if: always()
         with:
