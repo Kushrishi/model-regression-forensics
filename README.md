@@ -6,7 +6,7 @@
 
 **When a model update leaves accuracy unchanged, which answers changed anyway?**
 
-When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed, says whether each change fixed or introduced an error, and checks whether you have enough test cases to know that each group of cases still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
+When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Comparison with other tools](docs/comparison.md)
 
@@ -49,13 +49,13 @@ Open `deployment-investigation/index.html`. No training, model download or serve
 | `violation` | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 
-**Find which groups got worse.** Give a CSV of per-case metadata (source, length, region, anything you log) and `mrf-slices` searches every group it defines for ones where the candidate lost accuracy, keeping the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run; this search flagged one in 1.4% of runs and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
+**Find which groups got worse.** Give a CSV of per-case metadata (source, length, region, anything you log). `mrf-slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
 
 ```bash
 mrf-slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
 ```
 
-**No metadata? Search groups of similar inputs.** `mrf-discover` groups the test inputs by similarity, from their text or from embeddings you supply (for images, audio or anything else), and runs the same test on every group. When one intent of Banking77 got worse and the intent was not logged, it found that intent in 74% of runs against 4% for a search over the columns that were logged, with false reports in 2% of runs where nothing changed. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
+**No metadata? Search groups of similar inputs.** `mrf-discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
 
 ```bash
 pip install '.[discover]'
@@ -73,7 +73,7 @@ mrf-discover examples/deployment_comparison/policy.json examples/deployment_comp
     fail-on: violation
 ```
 
-**Compare against retraining noise.** Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the candidate's new errors exceed the rerun's ([example](examples/seed_reference.py): a compressed network made 1.11 points more new errors than a seed rerun, 95% CI 0.27 to 2.16).
+**Compare against retraining noise.** Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
 ![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
 
