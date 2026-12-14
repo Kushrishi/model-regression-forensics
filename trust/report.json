@@ -68,6 +68,20 @@
       "evidence": {"level": 1, "data": "the same simulation with one regression planted in one intent", "plan_fixed_first": false},
       "limits": ["Small regressions are often missed: 10.8% found when 20% of correct answers were broken"],
       "details": "docs/find-regressed-groups.md"
+    },
+    {
+      "id": "discover-hidden-group",
+      "question": "When the group that got worse is not a column anyone logged, does the similarity search find it?",
+      "status": "shown",
+      "answer": "Often. When one intent lost 60% of its correct answers and the intent was not logged, the similarity search found it in 74.2% of runs; a search over the columns that were logged found it in 3.6%.",
+      "measure": "share of 500 simulated runs in which the planted intent was found by mrf-discover",
+      "unit": "%",
+      "value": {"from": "docs/assets/discover-benchmark.json#/results/2/discover/found", "shown": 74.2, "digits": 1, "scale": 100},
+      "range": null,
+      "no_range_because": "the simulation error of 500 runs is not reported",
+      "evidence": {"level": 1, "data": "1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs", "plan_fixed_first": false},
+      "limits": ["The candidate model is simulated", "The built-in text embedding groups by shared words, not meaning", "Found in 45.0% of runs at 40%"],
+      "details": "docs/find-groups-without-metadata.md"
     }
   ]
 }

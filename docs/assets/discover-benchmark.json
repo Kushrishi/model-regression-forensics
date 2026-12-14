@@ -1,0 +1,70 @@
+{
+ "seed": 20261214,
+ "results": [
+  {
+   "condition": "null",
+   "rate": 0.0,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.02,
+    "found": null
+   },
+   "slices": {
+    "false_report_runs": 0.004,
+    "found": null
+   }
+  },
+  {
+   "condition": "intent",
+   "rate": 0.4,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.006,
+    "found": 0.45
+   },
+   "slices": {
+    "false_report_runs": 0.0,
+    "found": 0.008
+   }
+  },
+  {
+   "condition": "intent",
+   "rate": 0.6,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.002,
+    "found": 0.742
+   },
+   "slices": {
+    "false_report_runs": 0.0,
+    "found": 0.036
+   }
+  },
+  {
+   "condition": "word",
+   "rate": 0.4,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.0,
+    "found": 0.656
+   },
+   "slices": {
+    "false_report_runs": 0.0,
+    "found": 0.196
+   }
+  },
+  {
+   "condition": "word",
+   "rate": 0.6,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.0,
+    "found": 0.84
+   },
+   "slices": {
+    "false_report_runs": 0.0,
+    "found": 0.456
+   }
+  }
+ ]
+}

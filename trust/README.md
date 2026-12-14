@@ -10,6 +10,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [In the same example, can any of the 77 per-intent limits be confirmed?](#per-intent-limits) | Not shown | Level 2, development data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
+| [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -68,6 +69,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): the same simulation with one regression planted in one intent. Plan not fixed in advance. |
 | Does not show | Small regressions are often missed: 10.8% found when 20% of correct answers were broken. |
 | Details | [docs/find-regressed-groups.md](../docs/find-regressed-groups.md) |
+
+<a id="discover-hidden-group"></a>
+
+## When the group that got worse is not a column anyone logged, does the similarity search find it?
+
+**Shown.** Often. When one intent lost 60% of its correct answers and the intent was not logged, the similarity search found it in 74.2% of runs; a search over the columns that were logged found it in 3.6%.
+
+| | |
+| --- | --- |
+| Number | 74.2 %: share of 500 simulated runs in which the planted intent was found by mrf-discover |
+| Uncertainty | None given: the simulation error of 500 runs is not reported |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs. Plan not fixed in advance. |
+| Does not show | The candidate model is simulated. The built-in text embedding groups by shared words, not meaning. Found in 45.0% of runs at 40%. |
+| Details | [docs/find-groups-without-metadata.md](../docs/find-groups-without-metadata.md) |
 
 ## Evidence levels
 
