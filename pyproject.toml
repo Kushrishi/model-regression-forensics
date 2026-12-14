@@ -15,6 +15,7 @@ dependencies = [
 mrf-import = "model_forensics.import_predictions:main"
 mrf-slices = "model_forensics.slice_finder:main"
 mrf-discover = "model_forensics.discover:main"
+mrf-outcomes = "model_forensics.outcomes:main"
 
 [project.optional-dependencies]
 discover = [

@@ -1,0 +1,15 @@
+{
+ "method": "groups of similar inputs built from the embedding alone (k-means cells and nearest-neighbour sets); exact one-sided McNemar per group, Tarone familywise correction; overlapping findings merged",
+ "embedding": "TF-IDF word and character n-grams, 128-dimensional SVD",
+ "alpha": 0.05,
+ "min_size": 15,
+ "seed": 0,
+ "case_count": 1109,
+ "negative_flips": 21,
+ "positive_flips": 46,
+ "groups_enumerated": 3283,
+ "groups_testable": 8,
+ "p_value_threshold": 0.00625,
+ "interval_confidence": 0.9875,
+ "regressed_groups": []
+}

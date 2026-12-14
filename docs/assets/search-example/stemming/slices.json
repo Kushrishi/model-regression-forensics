@@ -1,0 +1,15 @@
+{
+  "method": "exact one-sided McNemar per group, Tarone familywise correction",
+  "alpha": 0.05,
+  "min_support": 20,
+  "max_depth": 2,
+  "numeric_bins": 4,
+  "groups_enumerated": 66,
+  "groups_testable": 38,
+  "p_value_threshold": 0.0013157894736842105,
+  "interval_confidence": 0.9973684210526316,
+  "case_count": 1109,
+  "negative_flips": 21,
+  "positive_flips": 46,
+  "regressed_slices": []
+}

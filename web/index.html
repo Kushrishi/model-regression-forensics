@@ -49,18 +49,20 @@ a{color:var(--accent)}
 <body>
 <main>
 <h1>Prediction Diff</h1>
-<p class="lede">Compare two versions of a classifier on the same test cases. See which answers changed, whether each group still meets its accuracy limit, and which kinds of cases got worse. It runs in this browser; your files are not uploaded.</p>
+<p class="lede">Compare two versions of a classifier, or of anything with a pass or fail per case (search hits, graded answers), on the same test cases. See which answers changed, whether each group still meets its accuracy limit, and which kinds of cases got worse. It runs in this browser; your files are not uploaded.</p>
 
 <section class="panel" aria-labelledby="inputs-title">
 <h2 id="inputs-title" style="margin-top:0">Your files</h2>
 <div class="files">
 <div><label for="policy">Policy <small>(JSON: cases, expected labels, limits)</small></label><input id="policy" type="file" accept=".json,application/json"></div>
 <div><label for="predictions">Predictions <small>(CSV: release_id, case_id, observed)</small></label><input id="predictions" type="file" accept=".csv,text/csv"></div>
+<div><label for="outcomes">Or pass or fail outcomes <small>(CSV: case_id, baseline, candidate; instead of the two files above)</small></label><input id="outcomes" type="file" accept=".csv,text/csv"></div>
 <div><label for="metadata">Metadata <small>(optional CSV: case_id plus any columns)</small></label><input id="metadata" type="file" accept=".csv,text/csv"></div>
 </div>
 <div class="actions">
 <button id="run" type="button" disabled>Compare</button>
 <button id="example" type="button" class="secondary" disabled>Try an example</button>
+<button id="search-example" type="button" class="secondary" disabled>Try a search example</button>
 <span id="status" role="status" aria-live="polite">Loading Python in the browser (about 15 MB the first time)...</span>
 </div>
 <details>
@@ -73,6 +75,11 @@ a{color:var(--accent)}
 <pre>release_id,case_id,observed
 baseline,m1,refund
 candidate,m1,card_lost</pre>
+<p>For a system without labels, give one outcomes file instead of the policy and predictions, with one row per case and pass or fail for each version (1/0, true/false, yes/no and hit/miss also work). Accuracy then reads as pass rate:</p>
+<pre>case_id,baseline,candidate
+q1,pass,pass
+q2,pass,fail</pre>
+<p>The search example compares a search engine over 5,183 SciFact abstracts with a cheaper version that indexes only each abstract's first three sentences; a query passes when a cited abstract is in the top 10 (<a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
 <p>The optional metadata file has a <code>case_id</code> column and anything else you log per case (source, length, region). It is searched for groups where the candidate lost accuracy. Full details: <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/import-predictions.md">input format</a> and <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/find-regressed-groups.md">group search</a>.</p>
 </details>
 </section>
@@ -97,6 +104,7 @@ candidate,m1,card_lost</pre>
 "use strict";
 const WHEEL = "model_regression_forensics-0.0.1-py3-none-any.whl";
 const EXAMPLE = ["example/policy.json", "example/predictions.csv", "example/metadata.csv"];
+const SEARCH_EXAMPLE = ["example/search-outcomes.csv", "example/search-metadata.csv"];
 const $ = (id) => document.getElementById(id);
 // Resolve bundled files against this page's folder, also when served without a trailing slash.
 const HERE = new URL(/\/$|\.html$/.test(location.pathname) ? location.pathname : location.pathname + "/", location.origin);
@@ -110,6 +118,13 @@ import json, shutil
 from pathlib import Path
 from model_forensics.import_predictions import import_predictions, gate_failed
 from model_forensics.slice_finder import find_regressed_slices, parse_metadata_csv
+from model_forensics.outcomes import parse_outcomes_csv, to_inputs
+
+def convert_outcomes():
+    work = Path("/work")
+    policy, predictions = to_inputs(parse_outcomes_csv((work / "outcomes.csv").read_bytes()))
+    (work / "policy.json").write_text(json.dumps(policy))
+    (work / "predictions.csv").write_text(predictions)
 
 def run(has_metadata):
     work = Path("/work")
@@ -153,6 +168,7 @@ async function boot() {
     pyodide.FS.mkdirTree("/work");
     $("run").disabled = false;
     $("example").disabled = false;
+    $("search-example").disabled = false;
     status("Ready. Choose your files or try the example.");
   } catch (error) {
     status("Python could not load in this browser: " + error.message, true);
@@ -161,8 +177,20 @@ async function boot() {
 
 async function bytesOf(file) { return new Uint8Array(await file.arrayBuffer()); }
 
+async function compareOutcomes(outcomes, metadata) {
+  try {
+    pyodide.FS.writeFile("/work/outcomes.csv", outcomes);
+    pyodide.globals.get("convert_outcomes")();
+  } catch (error) {
+    const lines = String(error.message || error).trim().split("\n");
+    status("Could not read the outcomes: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
+    return;
+  }
+  await compare(pyodide.FS.readFile("/work/policy.json"), pyodide.FS.readFile("/work/predictions.csv"), metadata);
+}
+
 async function compare(policy, predictions, metadata) {
-  $("run").disabled = $("example").disabled = true;
+  $("run").disabled = $("example").disabled = $("search-example").disabled = true;
   $("results").hidden = true;
   status("Comparing...");
   try {
@@ -176,7 +204,7 @@ async function compare(policy, predictions, metadata) {
     const lines = String(error.message || error).trim().split("\n");
     status("Could not compare: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
   } finally {
-    $("run").disabled = $("example").disabled = false;
+    $("run").disabled = $("example").disabled = $("search-example").disabled = false;
   }
 }
 
@@ -214,14 +242,20 @@ function show(r) {
 }
 
 $("run").addEventListener("click", async () => {
-  const [pf, cf, mf] = ["policy", "predictions", "metadata"].map((id) => $(id).files[0]);
-  if (!pf || !cf) { status("Choose a policy file and a predictions file first.", true); return; }
+  const [pf, cf, of, mf] = ["policy", "predictions", "outcomes", "metadata"].map((id) => $(id).files[0]);
+  if (of) { await compareOutcomes(await bytesOf(of), mf ? await bytesOf(mf) : null); return; }
+  if (!pf || !cf) { status("Choose a policy and a predictions file, or one outcomes file.", true); return; }
   await compare(await bytesOf(pf), await bytesOf(cf), mf ? await bytesOf(mf) : null);
 });
 
 $("example").addEventListener("click", async () => {
   const files = await Promise.all(EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer())));
   await compare(...files);
+});
+
+$("search-example").addEventListener("click", async () => {
+  const [outcomes, metadata] = await Promise.all(SEARCH_EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer())));
+  await compareOutcomes(outcomes, metadata);
 });
 
 boot();

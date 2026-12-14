@@ -1,4 +1,4 @@
-// Load the browser version, run the bundled example and a bad file, and check results.
+// Load the browser version, run both bundled examples and bad files, and check results.
 // WEB_DIST: built folder (python web/build.py web/dist). PYODIDE_DIR: optional local
 // Pyodide "full" folder served in place of jsDelivr (for offline runs).
 const { chromium } = require("playwright");
@@ -49,11 +49,24 @@ const server = http.createServer((req, res) => {
   await frame.locator("body").waitFor();
   check((await frame.locator("body").textContent()).includes("candidate"), "report frame empty");
 
+  await page.click("#search-example");
+  await page.waitForFunction(() => document.getElementById("cards").textContent.includes("1,109"), null, { timeout: 60000 });
+  const searchCards = await page.textContent("#cards");
+  const searchGroups = await page.textContent("#groups");
+  check(searchCards.includes("136") && searchCards.includes("-10.64 pts"), `search cards: ${searchCards}`);
+  check(searchGroups.includes('cited_abstracts = "1"'), `search groups: ${searchGroups}`);
+
+  await page.setInputFiles("#outcomes", { name: "o.csv", mimeType: "text/csv", buffer: Buffer.from("case_id,baseline,candidate\nq1,pass,maybe\n") });
+  await page.click("#run");
+  await page.waitForSelector("#status.error", { timeout: 30000 });
+  check((await page.textContent("#status")).includes("not a pass or fail value"), `bad outcomes: ${await page.textContent("#status")}`);
+  await page.setInputFiles("#outcomes", []);
+
   await page.setInputFiles("#policy", { name: "p.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await page.setInputFiles("#predictions", { name: "c.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2\n") });
   await page.setInputFiles("#metadata", []);
   await page.click("#run");
-  await page.waitForSelector("#status.error", { timeout: 30000 });
+  await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Could not compare"), null, { timeout: 30000 }).catch(() => {});
   check((await page.textContent("#status")).startsWith("Could not compare"), "bad input not reported");
   check(outside.length === 0, `non-GET requests left the page: ${outside}`);
   await page.screenshot({ path: path.join(dist, "..", "web-app.png"), fullPage: false });
