@@ -1,0 +1,80 @@
+# How far to trust Prediction Diff
+
+**When a model update leaves accuracy unchanged, which answers changed anyway?**
+
+Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
+
+| Question | Answer | Checked on |
+| --- | --- | --- |
+| [In the Banking77 example, is a drop of more than 1 point in overall accuracy ruled out?](#overall-limit) | Shown | Level 2, development data |
+| [In the same example, can any of the 77 per-intent limits be confirmed?](#per-intent-limits) | Not shown | Level 2, development data |
+| [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
+| [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
+
+**Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
+
+<a id="overall-limit"></a>
+
+## In the Banking77 example, is a drop of more than 1 point in overall accuracy ruled out?
+
+**Shown.** Yes. With 1,969 test cases the largest drop still possible is well under the 1-point limit.
+
+| | |
+| --- | --- |
+| Number | 0.72 points: largest accuracy drop not ruled out, all cases |
+| Uncertainty | 95% interval: −0.72 to 0.72 points (Tango score interval for paired accuracy change, simultaneous over all 78 declared limits) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): Banking77 intent classifier before and after 8-bit quantization, 1,969 test messages; used while building the tool. Plan not fixed in advance. |
+| Does not show | One model and one kind of update. Treats test cases as independent. |
+| Details | [docs/deployment-comparison.md](../docs/deployment-comparison.md) |
+
+<a id="per-intent-limits"></a>
+
+## In the same example, can any of the 77 per-intent limits be confirmed?
+
+**Not shown.** No. With 7 to 37 cases per intent, every per-intent interval still allows a large drop. A point-estimate check would have passed all of them.
+
+| | |
+| --- | --- |
+| Number | 77: per-intent limits left inconclusive, out of 77 |
+| Uncertainty | None given: this is a count of limits, not an estimate |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same Banking77 comparison. Plan not fixed in advance. |
+| Does not show | Says the test set is too small to tell, not that any intent got worse. |
+| Details | [docs/deployment-comparison.md](../docs/deployment-comparison.md) |
+
+<a id="false-alarms"></a>
+
+## When nothing got worse, how often does the group search raise a false alarm?
+
+**Shown.** In 1.4% of runs, inside its 5% budget. A rule that flags any group whose accuracy fell by 5 points raised one in every run.
+
+| | |
+| --- | --- |
+| Number | 1.4 %: share of 1,000 simulated runs with at least one falsely reported group |
+| Uncertainty | None given: the simulation error of 1,000 runs is not reported |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 1,969 real Banking77 messages and baseline predictions, with a simulated candidate model; 197 groups. Plan not fixed in advance. |
+| Does not show | The candidate model is simulated. Groups come from five metadata columns derived from the text. |
+| Details | [docs/find-regressed-groups.md](../docs/find-regressed-groups.md) |
+
+<a id="detection"></a>
+
+## When one intent really got worse, how often does the search find it?
+
+**Shown.** In 80.8% of runs when 40% of its correct answers were broken, against 51.3% for a Bonferroni search at the same error budget.
+
+| | |
+| --- | --- |
+| Number | 80.8 %: share of 1,000 simulated runs in which the planted 37-case group was found |
+| Uncertainty | None given: the simulation error of 1,000 runs is not reported |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): the same simulation with one regression planted in one intent. Plan not fixed in advance. |
+| Does not show | Small regressions are often missed: 10.8% found when 20% of correct answers were broken. |
+| Details | [docs/find-regressed-groups.md](../docs/find-regressed-groups.md) |
+
+## Evidence levels
+
+Every project uses these five levels. Higher levels are harder to reach.
+
+1. **Simulated:** the right answer was made by a program.
+2. **Development data:** real data used while building or tuning the method.
+3. **Held-out data:** real data from the same source, kept aside until the method was fixed.
+4. **Independent data:** real data from a different source, kept aside until the method was fixed.
+5. **Outside use:** someone else ran it on their own data.
