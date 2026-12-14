@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 mrf-import = "model_forensics.import_predictions:main"
+mrf-slices = "model_forensics.slice_finder:main"
 
 [project.optional-dependencies]
 research = [

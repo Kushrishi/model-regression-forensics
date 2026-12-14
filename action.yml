@@ -1,0 +1,117 @@
+name: Prediction Diff
+description: >-
+  Compare a candidate classifier's saved predictions with the baseline's, block the
+  update when a declared accuracy limit fails, and show which groups of cases got worse.
+author: Kush Rishi
+branding:
+  icon: git-pull-request
+  color: green
+
+inputs:
+  policy:
+    description: Policy JSON with cases, expected labels, limits and declared changes.
+    required: true
+  predictions:
+    description: Long-form CSV with release_id, case_id and observed columns.
+    required: true
+  metadata:
+    description: Optional CSV with case_id plus metadata columns, to search for groups that got worse.
+    required: false
+    default: ""
+  fail-on:
+    description: never, policy, violation or unproven (see the README).
+    required: false
+    default: violation
+  fail-on-regressed-group:
+    description: Also fail when the metadata search finds a group that got worse.
+    required: false
+    default: "false"
+  output:
+    description: Directory for the HTML report. It must not exist yet.
+    required: false
+    default: prediction-diff-report
+  python-version:
+    description: Python version to run the tool with (3.12 or newer).
+    required: false
+    default: "3.12"
+
+outputs:
+  gate:
+    description: passed or failed
+    value: ${{ steps.compare.outputs.gate }}
+  regressed-groups:
+    description: Number of metadata groups shown to have lost accuracy (0 without metadata).
+    value: ${{ steps.groups.outputs.count }}
+  report:
+    description: Path to the HTML report.
+    value: ${{ inputs.output }}/index.html
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7.0.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Prediction Diff
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+
+    - name: Compare releases
+      id: compare
+      shell: bash
+      env:
+        POLICY: ${{ inputs.policy }}
+        PREDICTIONS: ${{ inputs.predictions }}
+        OUTPUT: ${{ inputs.output }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set +e
+        mrf-import "$POLICY" "$PREDICTIONS" "$OUTPUT" --fail-on "$FAIL_ON" \
+          --markdown "$RUNNER_TEMP/prediction-diff.md" > "$RUNNER_TEMP/prediction-diff.json"
+        status=$?
+        set -e
+        if [ "$status" -gt 1 ] || [ ! -f "$RUNNER_TEMP/prediction-diff.md" ]; then
+          exit "$status"
+        fi
+        cat "$RUNNER_TEMP/prediction-diff.md" >> "$GITHUB_STEP_SUMMARY"
+        if [ "$status" -eq 1 ]; then
+          echo "gate=failed" >> "$GITHUB_OUTPUT"
+        else
+          echo "gate=passed" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Find groups that got worse
+      id: groups
+      shell: bash
+      env:
+        POLICY: ${{ inputs.policy }}
+        PREDICTIONS: ${{ inputs.predictions }}
+        METADATA: ${{ inputs.metadata }}
+        OUTPUT: ${{ inputs.output }}
+      run: |
+        if [ -z "$METADATA" ]; then
+          echo "count=0" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        mrf-slices "$POLICY" "$PREDICTIONS" "$METADATA" --json "$OUTPUT/regressed-groups.json" \
+          --markdown "$RUNNER_TEMP/prediction-diff-groups.md" > /dev/null
+        { echo; cat "$RUNNER_TEMP/prediction-diff-groups.md"; } >> "$GITHUB_STEP_SUMMARY"
+        count=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["regressed_slices"]))' "$OUTPUT/regressed-groups.json")
+        echo "count=$count" >> "$GITHUB_OUTPUT"
+
+    - name: Apply the gate
+      shell: bash
+      env:
+        GATE: ${{ steps.compare.outputs.gate }}
+        COUNT: ${{ steps.groups.outputs.count }}
+        STRICT_GROUPS: ${{ inputs.fail-on-regressed-group }}
+      run: |
+        if [ "$GATE" = "failed" ]; then
+          echo "::error title=Prediction Diff::A declared accuracy limit failed the gate. See the job summary."
+          exit 1
+        fi
+        if [ "$STRICT_GROUPS" = "true" ] && [ "${COUNT:-0}" -gt 0 ]; then
+          echo "::error title=Prediction Diff::$COUNT group(s) of cases lost accuracy. See the job summary."
+          exit 1
+        fi
