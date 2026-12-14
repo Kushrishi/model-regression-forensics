@@ -4,11 +4,15 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 
+**When a model update leaves accuracy unchanged, which answers changed anyway?**
+
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed, says whether each change fixed or introduced an error, and checks whether you have enough test cases to know that each group of cases still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
 [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Comparison with other tools](docs/comparison.md)
 
-![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
+![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
+
+*Every test question in the Banking77 comparison, one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.*
 
 ## Example result
 
@@ -44,6 +48,8 @@ Open `deployment-investigation/index.html`. No training, model download or serve
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 
 **Compare against retraining noise.** Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the candidate's new errors exceed the rerun's ([example](examples/seed_reference.py): a compressed network made 1.11 points more new errors than a seed rerun, 95% CI 0.27 to 2.16).
+
+![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
 
 ## How it works
 
