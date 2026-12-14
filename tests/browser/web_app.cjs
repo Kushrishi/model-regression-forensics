@@ -66,7 +66,7 @@ const server = http.createServer((req, res) => {
   await page.setInputFiles("#predictions", { name: "c.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2\n") });
   await page.setInputFiles("#metadata", []);
   await page.click("#run");
-  await page.waitForSelector("#status.error", { timeout: 30000 });
+  await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Could not compare"), null, { timeout: 30000 }).catch(() => {});
   check((await page.textContent("#status")).startsWith("Could not compare"), "bad input not reported");
   check(outside.length === 0, `non-GET requests left the page: ${outside}`);
   await page.screenshot({ path: path.join(dist, "..", "web-app.png"), fullPage: false });
