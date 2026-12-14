@@ -118,9 +118,7 @@ class Sources:
             sys.executable if c == "python" else c.replace("{out}", str(out))
             for c in spec["command"]
         ]
-        proc = subprocess.run(
-            cmd, cwd=ROOT, capture_output=True, text=True, check=False
-        )
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             raise ReportError(f"run {name!r} failed: {proc.stderr.strip()[-500:]}")
         (out / "stdout.json").write_text(proc.stdout, encoding="utf-8")
@@ -166,8 +164,7 @@ def resolve_number(spec, sources: Sources, where: str) -> dict:
     shown = round(float(spec["shown"]), digits)
     if not math.isfinite(actual) or round(actual, digits) != shown:
         raise ReportError(
-            f"{where}: report shows {spec['shown']}"
-            f" but {spec['from']} gives {actual:.6g}"
+            f"{where}: report shows {spec['shown']} but {spec['from']} gives {actual:.6g}"
         )
     return {
         "value": round(actual, digits),
@@ -213,14 +210,10 @@ def resolve(report: dict) -> dict:
         rng_out = None
         if rng is not None:
             if rng.get("kind") not in RANGE_KINDS:
-                raise ReportError(
-                    f"{where}: range kind must be one of {sorted(RANGE_KINDS)}"
-                )
+                raise ReportError(f"{where}: range kind must be one of {sorted(RANGE_KINDS)}")
             need(rng, "method", where + " range")
             level = rng.get("level")
-            if rng["kind"] != "spread" and not (
-                isinstance(level, (int, float)) and 0 < level < 1
-            ):
+            if rng["kind"] != "spread" and not (isinstance(level, (int, float)) and 0 < level < 1):
                 raise ReportError(f"{where}: range needs a level between 0 and 1")
             low = resolve_number(rng.get("low"), sources, where + " range low")
             high = resolve_number(rng.get("high"), sources, where + " range high")
@@ -234,9 +227,7 @@ def resolve(report: dict) -> dict:
             raise ReportError(f"{where}: evidence level must be 1 to 5")
         need(ev, "data", where + " evidence")
         if not isinstance(ev.get("plan_fixed_first"), bool):
-            raise ReportError(
-                f"{where}: evidence.plan_fixed_first must be true or false"
-            )
+            raise ReportError(f"{where}: evidence.plan_fixed_first must be true or false")
         limits = need(c, "limits", where, list)
         need(c, "details", where)
         if not (ROOT / c["details"].split("#")[0]).exists():
@@ -328,9 +319,7 @@ def render(rep: dict) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--write", action="store_true", help="rewrite trust/README.md")
-    ap.add_argument(
-        "--json", action="store_true", help="print the resolved report as JSON"
-    )
+    ap.add_argument("--json", action="store_true", help="print the resolved report as JSON")
     args = ap.parse_args(argv)
     try:
         rep = resolve(load_json(HERE / "report.json"))
@@ -343,8 +332,7 @@ def main(argv=None) -> int:
         readme.write_text(page, encoding="utf-8")
     elif not readme.exists() or readme.read_text(encoding="utf-8") != page:
         print(
-            "trust report: trust/README.md is out of date;"
-            " run python trust/check.py --write",
+            "trust report: trust/README.md is out of date; run python trust/check.py --write",
             file=sys.stderr,
         )
         return 1
