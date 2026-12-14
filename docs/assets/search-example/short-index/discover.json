@@ -1,0 +1,2855 @@
+{
+ "method": "groups of similar inputs built from the embedding alone (k-means cells and nearest-neighbour sets); exact one-sided McNemar per group, Tarone familywise correction; overlapping findings merged",
+ "embedding": "TF-IDF word and character n-grams, 128-dimensional SVD",
+ "alpha": 0.05,
+ "min_size": 15,
+ "seed": 0,
+ "case_count": 1109,
+ "negative_flips": 136,
+ "positive_flips": 18,
+ "groups_enumerated": 3283,
+ "groups_testable": 57,
+ "p_value_threshold": 0.0008771929824561404,
+ "interval_confidence": 0.9982456140350877,
+ "regressed_groups": [
+  {
+   "group": "cluster 4 of 8",
+   "cases": 138,
+   "negative_flips": 30,
+   "positive_flips": 2,
+   "baseline_accuracy": 0.7028985507246377,
+   "candidate_accuracy": 0.5,
+   "accuracy_change": -0.2028985507246377,
+   "accuracy_change_interval": [
+    -0.33309360904713536,
+    -0.09096040002611946
+   ],
+   "p_value": 1.2316741049289703e-07,
+   "negative_flip_ids": [
+    "claim-1074",
+    "claim-1075",
+    "claim-1091",
+    "claim-1156",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-1202",
+    "claim-1253",
+    "claim-1254",
+    "claim-1276",
+    "claim-128",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1367",
+    "claim-1370",
+    "claim-183",
+    "claim-2",
+    "claim-310",
+    "claim-312",
+    "claim-313",
+    "claim-48",
+    "claim-494",
+    "claim-549",
+    "claim-727",
+    "claim-732",
+    "claim-733",
+    "claim-765",
+    "claim-766"
+   ],
+   "case_ids": [
+    "claim-104",
+    "claim-1048",
+    "claim-1049",
+    "claim-1074",
+    "claim-1075",
+    "claim-109",
+    "claim-1091",
+    "claim-11",
+    "claim-1156",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-1168",
+    "claim-1186",
+    "claim-1202",
+    "claim-121",
+    "claim-1212",
+    "claim-1213",
+    "claim-1214",
+    "claim-1215",
+    "claim-122",
+    "claim-1230",
+    "claim-1253",
+    "claim-1254",
+    "claim-1276",
+    "claim-128",
+    "claim-13",
+    "claim-1302",
+    "claim-1303",
+    "claim-1304",
+    "claim-1305",
+    "claim-132",
+    "claim-1330",
+    "claim-1331",
+    "claim-1332",
+    "claim-1339",
+    "claim-134",
+    "claim-1340",
+    "claim-1341",
+    "claim-1347",
+    "claim-1348",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1367",
+    "claim-1368",
+    "claim-137",
+    "claim-1370",
+    "claim-138",
+    "claim-1387",
+    "claim-141",
+    "claim-163",
+    "claim-166",
+    "claim-167",
+    "claim-17",
+    "claim-176",
+    "claim-183",
+    "claim-184",
+    "claim-19",
+    "claim-2",
+    "claim-20",
+    "claim-209",
+    "claim-213",
+    "claim-228",
+    "claim-25",
+    "claim-292",
+    "claim-310",
+    "claim-312",
+    "claim-313",
+    "claim-327",
+    "claim-352",
+    "claim-379",
+    "claim-380",
+    "claim-406",
+    "claim-455",
+    "claim-469",
+    "claim-48",
+    "claim-494",
+    "claim-495",
+    "claim-498",
+    "claim-5",
+    "claim-521",
+    "claim-547",
+    "claim-549",
+    "claim-560",
+    "claim-565",
+    "claim-566",
+    "claim-572",
+    "claim-6",
+    "claim-60",
+    "claim-61",
+    "claim-62",
+    "claim-643",
+    "claim-688",
+    "claim-696",
+    "claim-705",
+    "claim-726",
+    "claim-727",
+    "claim-728",
+    "claim-732",
+    "claim-733",
+    "claim-742",
+    "claim-743",
+    "claim-753",
+    "claim-755",
+    "claim-758",
+    "claim-761",
+    "claim-762",
+    "claim-764",
+    "claim-765",
+    "claim-766",
+    "claim-801",
+    "claim-802",
+    "claim-803",
+    "claim-804",
+    "claim-805",
+    "claim-828",
+    "claim-85",
+    "claim-856",
+    "claim-857",
+    "claim-86",
+    "claim-867",
+    "claim-88",
+    "claim-885",
+    "claim-886",
+    "claim-89",
+    "claim-893",
+    "claim-90",
+    "claim-902",
+    "claim-903",
+    "claim-93",
+    "claim-971",
+    "claim-972",
+    "claim-973",
+    "claim-975",
+    "claim-976",
+    "claim-977",
+    "claim-978"
+   ],
+   "distinctive_words": [
+    {
+     "term": "monocytes",
+     "share_in_group": 0.07971014492753623,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "significant",
+     "share_in_group": 0.043478260869565216,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "resident",
+     "share_in_group": 0.043478260869565216,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "targeting",
+     "share_in_group": 0.036231884057971016,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "monoclonal",
+     "share_in_group": 0.036231884057971016,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "cadherin",
+     "share_in_group": 0.036231884057971016,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-727"
+    },
+    {
+     "case_id": "claim-1364"
+    },
+    {
+     "case_id": "claim-1091"
+    }
+   ]
+  },
+  {
+   "group": "cluster 1 of 8",
+   "cases": 158,
+   "negative_flips": 15,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8544303797468354,
+   "candidate_accuracy": 0.759493670886076,
+   "accuracy_change": -0.0949367088607595,
+   "accuracy_change_interval": [
+    -0.1932178936398235,
+    -0.031049116725913775
+   ],
+   "p_value": 3.0517578125e-05,
+   "negative_flip_ids": [
+    "claim-1337",
+    "claim-1355",
+    "claim-316",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-606",
+    "claim-611",
+    "claim-619",
+    "claim-637",
+    "claim-638",
+    "claim-745",
+    "claim-747",
+    "claim-748"
+   ],
+   "case_ids": [
+    "claim-10",
+    "claim-1001",
+    "claim-1011",
+    "claim-1012",
+    "claim-1014",
+    "claim-1015",
+    "claim-1016",
+    "claim-1026",
+    "claim-1050",
+    "claim-1052",
+    "claim-1070",
+    "claim-1099",
+    "claim-1100",
+    "claim-1105",
+    "claim-1144",
+    "claim-1145",
+    "claim-1169",
+    "claim-119",
+    "claim-1196",
+    "claim-1197",
+    "claim-1220",
+    "claim-123",
+    "claim-1235",
+    "claim-1236",
+    "claim-1244",
+    "claim-1261",
+    "claim-1269",
+    "claim-1270",
+    "claim-1293",
+    "claim-1325",
+    "claim-1337",
+    "claim-1351",
+    "claim-1355",
+    "claim-1376",
+    "claim-149",
+    "claim-153",
+    "claim-154",
+    "claim-229",
+    "claim-230",
+    "claim-248",
+    "claim-249",
+    "claim-250",
+    "claim-251",
+    "claim-268",
+    "claim-269",
+    "claim-283",
+    "claim-306",
+    "claim-309",
+    "claim-315",
+    "claim-316",
+    "claim-323",
+    "claim-324",
+    "claim-338",
+    "claim-339",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-367",
+    "claim-368",
+    "claim-37",
+    "claim-388",
+    "claim-389",
+    "claim-390",
+    "claim-391",
+    "claim-396",
+    "claim-413",
+    "claim-414",
+    "claim-415",
+    "claim-416",
+    "claim-417",
+    "claim-44",
+    "claim-441",
+    "claim-447",
+    "claim-448",
+    "claim-45",
+    "claim-458",
+    "claim-461",
+    "claim-479",
+    "claim-491",
+    "claim-504",
+    "claim-513",
+    "claim-515",
+    "claim-516",
+    "claim-517",
+    "claim-532",
+    "claim-533",
+    "claim-539",
+    "claim-56",
+    "claim-563",
+    "claim-564",
+    "claim-57",
+    "claim-58",
+    "claim-589",
+    "claim-590",
+    "claim-591",
+    "claim-592",
+    "claim-593",
+    "claim-594",
+    "claim-597",
+    "claim-598",
+    "claim-602",
+    "claim-603",
+    "claim-606",
+    "claim-609",
+    "claim-610",
+    "claim-611",
+    "claim-612",
+    "claim-613",
+    "claim-614",
+    "claim-615",
+    "claim-616",
+    "claim-617",
+    "claim-619",
+    "claim-620",
+    "claim-622",
+    "claim-623",
+    "claim-631",
+    "claim-637",
+    "claim-638",
+    "claim-642",
+    "claim-644",
+    "claim-645",
+    "claim-646",
+    "claim-658",
+    "claim-66",
+    "claim-680",
+    "claim-692",
+    "claim-74",
+    "claim-745",
+    "claim-747",
+    "claim-748",
+    "claim-75",
+    "claim-774",
+    "claim-775",
+    "claim-776",
+    "claim-777",
+    "claim-779",
+    "claim-799",
+    "claim-811",
+    "claim-812",
+    "claim-815",
+    "claim-816",
+    "claim-822",
+    "claim-823",
+    "claim-825",
+    "claim-826",
+    "claim-840",
+    "claim-852",
+    "claim-870",
+    "claim-871",
+    "claim-876",
+    "claim-880",
+    "claim-901",
+    "claim-930",
+    "claim-940",
+    "claim-959",
+    "claim-960",
+    "claim-990"
+   ],
+   "distinctive_words": [
+    {
+     "term": "decreasing",
+     "share_in_group": 0.0379746835443038,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "homelessness",
+     "share_in_group": 0.03164556962025317,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "e4",
+     "share_in_group": 0.03164556962025317,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "dementia",
+     "share_in_group": 0.03164556962025317,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "apolipoprotein",
+     "share_in_group": 0.03164556962025317,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "roc",
+     "share_in_group": 0.02531645569620253,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-619"
+    },
+    {
+     "case_id": "claim-34"
+    },
+    {
+     "case_id": "claim-36"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-693",
+   "cases": 40,
+   "negative_flips": 14,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.9,
+   "candidate_accuracy": 0.55,
+   "accuracy_change": -0.35,
+   "accuracy_change_interval": [
+    -0.5930436994766435,
+    -0.0845494547614013
+   ],
+   "p_value": 6.103515625e-05,
+   "negative_flip_ids": [
+    "claim-1020",
+    "claim-1021",
+    "claim-1342",
+    "claim-211",
+    "claim-317",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-48",
+    "claim-607",
+    "claim-969",
+    "claim-970",
+    "claim-999"
+   ],
+   "case_ids": [
+    "claim-1003",
+    "claim-1020",
+    "claim-1021",
+    "claim-1030",
+    "claim-106",
+    "claim-1099",
+    "claim-1100",
+    "claim-1168",
+    "claim-118",
+    "claim-1212",
+    "claim-1224",
+    "claim-1336",
+    "claim-1342",
+    "claim-1352",
+    "claim-157",
+    "claim-211",
+    "claim-317",
+    "claim-324",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-434",
+    "claim-435",
+    "claim-472",
+    "claim-48",
+    "claim-542",
+    "claim-544",
+    "claim-557",
+    "claim-607",
+    "claim-61",
+    "claim-651",
+    "claim-692",
+    "claim-693",
+    "claim-821",
+    "claim-903",
+    "claim-969",
+    "claim-970",
+    "claim-98",
+    "claim-999"
+   ],
+   "distinctive_words": [
+    {
+     "term": "blood",
+     "share_in_group": 0.275,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "infectious",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "west",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "nile",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "replication",
+     "share_in_group": 0.175,
+     "share_elsewhere": 0.0037418147801683817
+    },
+    {
+     "term": "homocysteine",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.002806361085126286
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-969"
+    },
+    {
+     "case_id": "claim-1342"
+    },
+    {
+     "case_id": "claim-970"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-969",
+   "cases": 40,
+   "negative_flips": 13,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.925,
+   "candidate_accuracy": 0.6,
+   "accuracy_change": -0.325,
+   "accuracy_change_interval": [
+    -0.5699328895878517,
+    -0.06446520559915306
+   ],
+   "p_value": 0.0001220703125,
+   "negative_flip_ids": [
+    "claim-1091",
+    "claim-1101",
+    "claim-1102",
+    "claim-1209",
+    "claim-1342",
+    "claim-211",
+    "claim-314",
+    "claim-649",
+    "claim-650",
+    "claim-765",
+    "claim-766",
+    "claim-969",
+    "claim-970"
+   ],
+   "case_ids": [
+    "claim-1003",
+    "claim-1091",
+    "claim-1101",
+    "claim-1102",
+    "claim-1177",
+    "claim-1190",
+    "claim-1191",
+    "claim-1209",
+    "claim-1262",
+    "claim-1342",
+    "claim-1398",
+    "claim-1406",
+    "claim-157",
+    "claim-211",
+    "claim-243",
+    "claim-265",
+    "claim-314",
+    "claim-357",
+    "claim-358",
+    "claim-386",
+    "claim-436",
+    "claim-455",
+    "claim-472",
+    "claim-507",
+    "claim-544",
+    "claim-545",
+    "claim-649",
+    "claim-650",
+    "claim-651",
+    "claim-652",
+    "claim-692",
+    "claim-693",
+    "claim-736",
+    "claim-765",
+    "claim-766",
+    "claim-834",
+    "claim-907",
+    "claim-908",
+    "claim-969",
+    "claim-970"
+   ],
+   "distinctive_words": [
+    {
+     "term": "replication",
+     "share_in_group": 0.275,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "repair",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "intermediates",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "class",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "strand",
+     "share_in_group": 0.175,
+     "share_elsewhere": 0.0018709073900841909
+    },
+    {
+     "term": "breaks",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-969"
+    },
+    {
+     "case_id": "claim-970"
+    },
+    {
+     "case_id": "claim-1342"
+    }
+   ]
+  },
+  {
+   "group": "cluster 7 of 32",
+   "cases": 55,
+   "negative_flips": 13,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8727272727272727,
+   "candidate_accuracy": 0.6363636363636364,
+   "accuracy_change": -0.23636363636363636,
+   "accuracy_change_interval": [
+    -0.4460867619417831,
+    -0.049540461126110866
+   ],
+   "p_value": 0.0001220703125,
+   "negative_flip_ids": [
+    "claim-1084",
+    "claim-1085",
+    "claim-1139",
+    "claim-1140",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-1225",
+    "claim-1266",
+    "claim-317",
+    "claim-4",
+    "claim-607",
+    "claim-877"
+   ],
+   "case_ids": [
+    "claim-1028",
+    "claim-1084",
+    "claim-1085",
+    "claim-112",
+    "claim-113",
+    "claim-1139",
+    "claim-1140",
+    "claim-1141",
+    "claim-1142",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-1219",
+    "claim-1225",
+    "claim-1265",
+    "claim-1266",
+    "claim-1268",
+    "claim-1333",
+    "claim-1334",
+    "claim-1339",
+    "claim-1340",
+    "claim-1341",
+    "claim-1400",
+    "claim-1401",
+    "claim-178",
+    "claim-179",
+    "claim-18",
+    "claim-203",
+    "claim-208",
+    "claim-212",
+    "claim-224",
+    "claim-225",
+    "claim-226",
+    "claim-241",
+    "claim-317",
+    "claim-375",
+    "claim-394",
+    "claim-4",
+    "claim-46",
+    "claim-490",
+    "claim-51",
+    "claim-52",
+    "claim-53",
+    "claim-579",
+    "claim-607",
+    "claim-679",
+    "claim-685",
+    "claim-709",
+    "claim-791",
+    "claim-877",
+    "claim-952",
+    "claim-953",
+    "claim-954",
+    "claim-963",
+    "claim-964"
+   ],
+   "distinctive_words": [
+    {
+     "term": "taking",
+     "share_in_group": 0.07272727272727272,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "ultrasound",
+     "share_in_group": 0.05454545454545454,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "tocopheryl",
+     "share_in_group": 0.05454545454545454,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "pioglitazone",
+     "share_in_group": 0.05454545454545454,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "needle",
+     "share_in_group": 0.05454545454545454,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "guidance",
+     "share_in_group": 0.05454545454545454,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-1225"
+    },
+    {
+     "case_id": "claim-607"
+    },
+    {
+     "case_id": "claim-877"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-332",
+   "cases": 40,
+   "negative_flips": 12,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.925,
+   "candidate_accuracy": 0.625,
+   "accuracy_change": -0.3,
+   "accuracy_change_interval": [
+    -0.5463014686298535,
+    -0.04438095643690486
+   ],
+   "p_value": 0.000244140625,
+   "negative_flip_ids": [
+    "claim-1091",
+    "claim-1367",
+    "claim-1370",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-383",
+    "claim-478",
+    "claim-48",
+    "claim-528",
+    "claim-549"
+   ],
+   "case_ids": [
+    "claim-1014",
+    "claim-1016",
+    "claim-1091",
+    "claim-1168",
+    "claim-1180",
+    "claim-1224",
+    "claim-1229",
+    "claim-126",
+    "claim-1352",
+    "claim-1367",
+    "claim-1368",
+    "claim-1370",
+    "claim-1406",
+    "claim-149",
+    "claim-230",
+    "claim-277",
+    "claim-283",
+    "claim-332",
+    "claim-333",
+    "claim-334",
+    "claim-338",
+    "claim-339",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-383",
+    "claim-384",
+    "claim-439",
+    "claim-458",
+    "claim-461",
+    "claim-478",
+    "claim-48",
+    "claim-528",
+    "claim-549",
+    "claim-559",
+    "claim-582",
+    "claim-584",
+    "claim-628",
+    "claim-990"
+   ],
+   "distinctive_words": [
+    {
+     "term": "deficiency",
+     "share_in_group": 0.25,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "simian",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "immunodeficiency",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "lymphotropic",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "depletion",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "gut",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0009354536950420954
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-36"
+    },
+    {
+     "case_id": "claim-35"
+    },
+    {
+     "case_id": "claim-37"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-996",
+   "cases": 40,
+   "negative_flips": 12,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8,
+   "candidate_accuracy": 0.5,
+   "accuracy_change": -0.3,
+   "accuracy_change_interval": [
+    -0.5463014686298535,
+    -0.04438095643690486
+   ],
+   "p_value": 0.000244140625,
+   "negative_flip_ids": [
+    "claim-1209",
+    "claim-308",
+    "claim-536",
+    "claim-55",
+    "claim-732",
+    "claim-733",
+    "claim-992",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "case_ids": [
+    "claim-1000",
+    "claim-1002",
+    "claim-1089",
+    "claim-1090",
+    "claim-1132",
+    "claim-1200",
+    "claim-1209",
+    "claim-1212",
+    "claim-1213",
+    "claim-1262",
+    "claim-1356",
+    "claim-155",
+    "claim-308",
+    "claim-430",
+    "claim-431",
+    "claim-482",
+    "claim-505",
+    "claim-536",
+    "claim-54",
+    "claim-542",
+    "claim-55",
+    "claim-68",
+    "claim-69",
+    "claim-70",
+    "claim-71",
+    "claim-732",
+    "claim-733",
+    "claim-76",
+    "claim-832",
+    "claim-893",
+    "claim-93",
+    "claim-979",
+    "claim-990",
+    "claim-992",
+    "claim-993",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "distinctive_words": [
+    {
+     "term": "pyridostatin",
+     "share_in_group": 0.225,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "double",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "activation",
+     "share_in_group": 0.475,
+     "share_elsewhere": 0.011225444340505144
+    },
+    {
+     "term": "neuronal",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    },
+    {
+     "term": "m",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    },
+    {
+     "term": "breaks",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-996"
+    },
+    {
+     "case_id": "claim-997"
+    },
+    {
+     "case_id": "claim-55"
+    }
+   ]
+  },
+  {
+   "group": "cluster 11 of 16",
+   "cases": 71,
+   "negative_flips": 12,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.7746478873239436,
+   "candidate_accuracy": 0.6056338028169014,
+   "accuracy_change": -0.16901408450704225,
+   "accuracy_change_interval": [
+    -0.34560943338389605,
+    -0.027351556616814307
+   ],
+   "p_value": 0.000244140625,
+   "negative_flip_ids": [
+    "claim-1074",
+    "claim-1075",
+    "claim-1187",
+    "claim-1234",
+    "claim-1312",
+    "claim-1342",
+    "claim-1393",
+    "claim-308",
+    "claim-456",
+    "claim-992",
+    "claim-997",
+    "claim-998"
+   ],
+   "case_ids": [
+    "claim-1000",
+    "claim-1009",
+    "claim-1018",
+    "claim-1023",
+    "claim-1044",
+    "claim-1045",
+    "claim-1046",
+    "claim-1065",
+    "claim-1074",
+    "claim-1075",
+    "claim-1138",
+    "claim-1161",
+    "claim-1182",
+    "claim-1183",
+    "claim-1187",
+    "claim-1208",
+    "claim-1234",
+    "claim-1311",
+    "claim-1312",
+    "claim-1314",
+    "claim-1315",
+    "claim-1342",
+    "claim-1344",
+    "claim-1345",
+    "claim-1349",
+    "claim-1350",
+    "claim-1389",
+    "claim-1391",
+    "claim-1393",
+    "claim-1394",
+    "claim-177",
+    "claim-201",
+    "claim-220",
+    "claim-262",
+    "claim-281",
+    "claim-303",
+    "claim-304",
+    "claim-305",
+    "claim-308",
+    "claim-335",
+    "claim-350",
+    "claim-351",
+    "claim-354",
+    "claim-370",
+    "claim-371",
+    "claim-406",
+    "claim-426",
+    "claim-428",
+    "claim-432",
+    "claim-434",
+    "claim-435",
+    "claim-456",
+    "claim-661",
+    "claim-665",
+    "claim-704",
+    "claim-736",
+    "claim-737",
+    "claim-738",
+    "claim-752",
+    "claim-78",
+    "claim-784",
+    "claim-820",
+    "claim-821",
+    "claim-917",
+    "claim-962",
+    "claim-984",
+    "claim-985",
+    "claim-992",
+    "claim-993",
+    "claim-997",
+    "claim-998"
+   ],
+   "distinctive_words": [
+    {
+     "term": "transcriptional",
+     "share_in_group": 0.09859154929577464,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "regulate",
+     "share_in_group": 0.09859154929577464,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "regulator",
+     "share_in_group": 0.056338028169014086,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "regulators",
+     "share_in_group": 0.04225352112676056,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "transcription",
+     "share_in_group": 0.23943661971830985,
+     "share_elsewhere": 0.002890173410404624
+    },
+    {
+     "term": "regulates",
+     "share_in_group": 0.18309859154929578,
+     "share_elsewhere": 0.002890173410404624
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-456"
+    },
+    {
+     "case_id": "claim-1187"
+    },
+    {
+     "case_id": "claim-1393"
+    }
+   ]
+  },
+  {
+   "group": "cluster 4 of 16",
+   "cases": 102,
+   "negative_flips": 12,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8627450980392157,
+   "candidate_accuracy": 0.7450980392156863,
+   "accuracy_change": -0.11764705882352941,
+   "accuracy_change_interval": [
+    -0.2521883773412241,
+    -0.01976683277348839
+   ],
+   "p_value": 0.000244140625,
+   "negative_flip_ids": [
+    "claim-1081",
+    "claim-1084",
+    "claim-1085",
+    "claim-1139",
+    "claim-1140",
+    "claim-1225",
+    "claim-1266",
+    "claim-317",
+    "claim-4",
+    "claim-528",
+    "claim-607",
+    "claim-877"
+   ],
+   "case_ids": [
+    "claim-1004",
+    "claim-1028",
+    "claim-1029",
+    "claim-1054",
+    "claim-1081",
+    "claim-1084",
+    "claim-1085",
+    "claim-1103",
+    "claim-1104",
+    "claim-1111",
+    "claim-1112",
+    "claim-112",
+    "claim-1125",
+    "claim-1126",
+    "claim-113",
+    "claim-1139",
+    "claim-1140",
+    "claim-1141",
+    "claim-1142",
+    "claim-1148",
+    "claim-1184",
+    "claim-1185",
+    "claim-1219",
+    "claim-1225",
+    "claim-1259",
+    "claim-1260",
+    "claim-1265",
+    "claim-1266",
+    "claim-1278",
+    "claim-1279",
+    "claim-1298",
+    "claim-1333",
+    "claim-1334",
+    "claim-1379",
+    "claim-1380",
+    "claim-1400",
+    "claim-1401",
+    "claim-168",
+    "claim-169",
+    "claim-171",
+    "claim-172",
+    "claim-178",
+    "claim-179",
+    "claim-18",
+    "claim-185",
+    "claim-203",
+    "claim-208",
+    "claim-212",
+    "claim-224",
+    "claim-225",
+    "claim-226",
+    "claim-24",
+    "claim-241",
+    "claim-28",
+    "claim-30",
+    "claim-317",
+    "claim-375",
+    "claim-381",
+    "claim-385",
+    "claim-394",
+    "claim-4",
+    "claim-46",
+    "claim-490",
+    "claim-51",
+    "claim-52",
+    "claim-523",
+    "claim-524",
+    "claim-528",
+    "claim-53",
+    "claim-535",
+    "claim-570",
+    "claim-571",
+    "claim-579",
+    "claim-607",
+    "claim-679",
+    "claim-685",
+    "claim-709",
+    "claim-770",
+    "claim-771",
+    "claim-791",
+    "claim-792",
+    "claim-877",
+    "claim-91",
+    "claim-919",
+    "claim-92",
+    "claim-922",
+    "claim-923",
+    "claim-925",
+    "claim-926",
+    "claim-927",
+    "claim-928",
+    "claim-929",
+    "claim-933",
+    "claim-938",
+    "claim-939",
+    "claim-945",
+    "claim-946",
+    "claim-952",
+    "claim-953",
+    "claim-954",
+    "claim-963",
+    "claim-964"
+   ],
+   "distinctive_words": [
+    {
+     "term": "associated",
+     "share_in_group": 0.45098039215686275,
+     "share_elsewhere": 0.0029791459781529296
+    },
+    {
+     "term": "taking",
+     "share_in_group": 0.0392156862745098,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "breast",
+     "share_in_group": 0.17647058823529413,
+     "share_elsewhere": 0.0019860973187686196
+    },
+    {
+     "term": "tocopheryl",
+     "share_in_group": 0.029411764705882353,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "tamoxifen",
+     "share_in_group": 0.029411764705882353,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "sle",
+     "share_in_group": 0.029411764705882353,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-1225"
+    },
+    {
+     "case_id": "claim-1266"
+    },
+    {
+     "case_id": "claim-877"
+    }
+   ]
+  },
+  {
+   "group": "cluster 2 of 8",
+   "cases": 147,
+   "negative_flips": 21,
+   "positive_flips": 4,
+   "baseline_accuracy": 0.8503401360544217,
+   "candidate_accuracy": 0.7346938775510204,
+   "accuracy_change": -0.11564625850340136,
+   "accuracy_change_interval": [
+    -0.23435506829396807,
+    -0.011130699143803924
+   ],
+   "p_value": 0.0004552602767944336,
+   "negative_flip_ids": [
+    "claim-1025",
+    "claim-1245",
+    "claim-1247",
+    "claim-1257",
+    "claim-133",
+    "claim-1378",
+    "claim-14",
+    "claim-1407",
+    "claim-189",
+    "claim-372",
+    "claim-536",
+    "claim-537",
+    "claim-55",
+    "claim-555",
+    "claim-640",
+    "claim-681",
+    "claim-683",
+    "claim-721",
+    "claim-767",
+    "claim-853",
+    "claim-916"
+   ],
+   "case_ids": [
+    "claim-1018",
+    "claim-1019",
+    "claim-1025",
+    "claim-1027",
+    "claim-1031",
+    "claim-1040",
+    "claim-1041",
+    "claim-1047",
+    "claim-1062",
+    "claim-1067",
+    "claim-1068",
+    "claim-116",
+    "claim-1162",
+    "claim-1163",
+    "claim-1164",
+    "claim-1165",
+    "claim-1166",
+    "claim-118",
+    "claim-1182",
+    "claim-1194",
+    "claim-1205",
+    "claim-1221",
+    "claim-1223",
+    "claim-1226",
+    "claim-1227",
+    "claim-1228",
+    "claim-1229",
+    "claim-1245",
+    "claim-1247",
+    "claim-1257",
+    "claim-1273",
+    "claim-1274",
+    "claim-1275",
+    "claim-1280",
+    "claim-1297",
+    "claim-1300",
+    "claim-1323",
+    "claim-1324",
+    "claim-1327",
+    "claim-1328",
+    "claim-133",
+    "claim-1366",
+    "claim-1374",
+    "claim-1375",
+    "claim-1378",
+    "claim-14",
+    "claim-1402",
+    "claim-1407",
+    "claim-148",
+    "claim-156",
+    "claim-160",
+    "claim-161",
+    "claim-173",
+    "claim-180",
+    "claim-181",
+    "claim-189",
+    "claim-196",
+    "claim-220",
+    "claim-221",
+    "claim-222",
+    "claim-227",
+    "claim-263",
+    "claim-264",
+    "claim-265",
+    "claim-277",
+    "claim-293",
+    "claim-294",
+    "claim-300",
+    "claim-301",
+    "claim-325",
+    "claim-326",
+    "claim-355",
+    "claim-365",
+    "claim-372",
+    "claim-407",
+    "claim-41",
+    "claim-418",
+    "claim-42",
+    "claim-420",
+    "claim-425",
+    "claim-436",
+    "claim-484",
+    "claim-485",
+    "claim-486",
+    "claim-487",
+    "claim-489",
+    "claim-49",
+    "claim-536",
+    "claim-537",
+    "claim-54",
+    "claim-55",
+    "claim-554",
+    "claim-555",
+    "claim-557",
+    "claim-573",
+    "claim-574",
+    "claim-575",
+    "claim-577",
+    "claim-587",
+    "claim-588",
+    "claim-626",
+    "claim-63",
+    "claim-636",
+    "claim-64",
+    "claim-640",
+    "claim-654",
+    "claim-655",
+    "claim-657",
+    "claim-663",
+    "claim-666",
+    "claim-67",
+    "claim-672",
+    "claim-677",
+    "claim-681",
+    "claim-682",
+    "claim-683",
+    "claim-690",
+    "claim-721",
+    "claim-730",
+    "claim-744",
+    "claim-746",
+    "claim-767",
+    "claim-772",
+    "claim-780",
+    "claim-781",
+    "claim-782",
+    "claim-783",
+    "claim-785",
+    "claim-787",
+    "claim-788",
+    "claim-79",
+    "claim-830",
+    "claim-831",
+    "claim-841",
+    "claim-844",
+    "claim-845",
+    "claim-846",
+    "claim-847",
+    "claim-853",
+    "claim-881",
+    "claim-882",
+    "claim-883",
+    "claim-884",
+    "claim-894",
+    "claim-895",
+    "claim-916",
+    "claim-982"
+   ],
+   "distinctive_words": [
+    {
+     "term": "saccharomyces",
+     "share_in_group": 0.04081632653061224,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "histones",
+     "share_in_group": 0.034013605442176874,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "atm",
+     "share_in_group": 0.034013605442176874,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "triggered",
+     "share_in_group": 0.027210884353741496,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "rad3",
+     "share_in_group": 0.027210884353741496,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "pneumonia",
+     "share_in_group": 0.027210884353741496,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-721"
+    },
+    {
+     "case_id": "claim-1247"
+    },
+    {
+     "case_id": "claim-189"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-1363",
+   "cases": 40,
+   "negative_flips": 14,
+   "positive_flips": 1,
+   "baseline_accuracy": 0.75,
+   "candidate_accuracy": 0.425,
+   "accuracy_change": -0.325,
+   "accuracy_change_interval": [
+    -0.5789979930590989,
+    -0.02852987356244479
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1114",
+    "claim-128",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1378",
+    "claim-1407",
+    "claim-189",
+    "claim-198",
+    "claim-199",
+    "claim-2",
+    "claim-721",
+    "claim-727",
+    "claim-767"
+   ],
+   "case_ids": [
+    "claim-1058",
+    "claim-1067",
+    "claim-1068",
+    "claim-1114",
+    "claim-128",
+    "claim-1359",
+    "claim-1360",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1378",
+    "claim-139",
+    "claim-1407",
+    "claim-189",
+    "claim-197",
+    "claim-198",
+    "claim-199",
+    "claim-2",
+    "claim-272",
+    "claim-274",
+    "claim-421",
+    "claim-422",
+    "claim-455",
+    "claim-489",
+    "claim-49",
+    "claim-5",
+    "claim-531",
+    "claim-686",
+    "claim-687",
+    "claim-688",
+    "claim-689",
+    "claim-721",
+    "claim-727",
+    "claim-758",
+    "claim-759",
+    "claim-767",
+    "claim-854",
+    "claim-893",
+    "claim-922",
+    "claim-923"
+   ],
+   "distinctive_words": [
+    {
+     "term": "weeks",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "venules",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "varenicline",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "nicotine",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "monotherapy",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "bupropion",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-1363"
+    },
+    {
+     "case_id": "claim-128"
+    },
+    {
+     "case_id": "claim-1362"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-1000",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.9,
+   "candidate_accuracy": 0.625,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1209",
+    "claim-14",
+    "claim-314",
+    "claim-4",
+    "claim-536",
+    "claim-992",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "case_ids": [
+    "claim-1000",
+    "claim-1040",
+    "claim-1041",
+    "claim-1067",
+    "claim-1195",
+    "claim-1209",
+    "claim-1218",
+    "claim-1220",
+    "claim-1261",
+    "claim-1262",
+    "claim-1290",
+    "claim-1340",
+    "claim-1376",
+    "claim-14",
+    "claim-18",
+    "claim-265",
+    "claim-296",
+    "claim-303",
+    "claim-314",
+    "claim-4",
+    "claim-454",
+    "claim-455",
+    "claim-461",
+    "claim-536",
+    "claim-654",
+    "claim-655",
+    "claim-672",
+    "claim-738",
+    "claim-758",
+    "claim-826",
+    "claim-860",
+    "claim-861",
+    "claim-990",
+    "claim-992",
+    "claim-993",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "distinctive_words": [
+    {
+     "term": "pyridostatin",
+     "share_in_group": 0.225,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "form",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "double",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "region",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "mrna",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "metastases",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0009354536950420954
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-996"
+    },
+    {
+     "case_id": "claim-997"
+    },
+    {
+     "case_id": "claim-998"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-1364",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.875,
+   "candidate_accuracy": 0.6,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1114",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-128",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1407",
+    "claim-189",
+    "claim-2"
+   ],
+   "case_ids": [
+    "claim-1067",
+    "claim-1103",
+    "claim-1114",
+    "claim-1146",
+    "claim-1157",
+    "claim-1158",
+    "claim-1159",
+    "claim-128",
+    "claim-129",
+    "claim-130",
+    "claim-1339",
+    "claim-1340",
+    "claim-1341",
+    "claim-1344",
+    "claim-1362",
+    "claim-1363",
+    "claim-1364",
+    "claim-1407",
+    "claim-189",
+    "claim-2",
+    "claim-25",
+    "claim-274",
+    "claim-382",
+    "claim-421",
+    "claim-422",
+    "claim-455",
+    "claim-489",
+    "claim-5",
+    "claim-579",
+    "claim-597",
+    "claim-6",
+    "claim-689",
+    "claim-758",
+    "claim-759",
+    "claim-839",
+    "claim-867",
+    "claim-893",
+    "claim-927",
+    "claim-953",
+    "claim-954"
+   ],
+   "distinctive_words": [
+    {
+     "term": "significantly",
+     "share_in_group": 0.2,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "venules",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "molecules",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "arterioles",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "ultrasound",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "needle",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-1364"
+    },
+    {
+     "case_id": "claim-1362"
+    },
+    {
+     "case_id": "claim-128"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-155",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8,
+   "candidate_accuracy": 0.525,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1084",
+    "claim-1085",
+    "claim-308",
+    "claim-345",
+    "claim-549",
+    "claim-55",
+    "claim-765",
+    "claim-766",
+    "claim-858",
+    "claim-859",
+    "claim-996"
+   ],
+   "case_ids": [
+    "claim-1002",
+    "claim-1042",
+    "claim-1084",
+    "claim-1085",
+    "claim-1090",
+    "claim-1173",
+    "claim-1199",
+    "claim-121",
+    "claim-1212",
+    "claim-1213",
+    "claim-122",
+    "claim-1263",
+    "claim-1368",
+    "claim-155",
+    "claim-156",
+    "claim-290",
+    "claim-292",
+    "claim-306",
+    "claim-308",
+    "claim-309",
+    "claim-345",
+    "claim-54",
+    "claim-549",
+    "claim-55",
+    "claim-585",
+    "claim-643",
+    "claim-69",
+    "claim-70",
+    "claim-71",
+    "claim-740",
+    "claim-765",
+    "claim-766",
+    "claim-79",
+    "claim-793",
+    "claim-795",
+    "claim-826",
+    "claim-832",
+    "claim-858",
+    "claim-859",
+    "claim-996"
+   ],
+   "distinctive_words": [
+    {
+     "term": "dusp4",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "effects",
+     "share_in_group": 0.35,
+     "share_elsewhere": 0.0037418147801683817
+    },
+    {
+     "term": "side",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "agents",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0009354536950420954
+    },
+    {
+     "term": "apoptosis",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.002806361085126286
+    },
+    {
+     "term": "activation",
+     "share_in_group": 0.3,
+     "share_elsewhere": 0.01777362020579981
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-859"
+    },
+    {
+     "case_id": "claim-308"
+    },
+    {
+     "case_id": "claim-549"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-357",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.8,
+   "candidate_accuracy": 0.525,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1091",
+    "claim-1209",
+    "claim-1378",
+    "claim-1405",
+    "claim-314",
+    "claim-721",
+    "claim-767",
+    "claim-969",
+    "claim-970",
+    "claim-997",
+    "claim-998"
+   ],
+   "case_ids": [
+    "claim-1003",
+    "claim-1068",
+    "claim-1091",
+    "claim-1098",
+    "claim-1166",
+    "claim-1186",
+    "claim-1190",
+    "claim-1191",
+    "claim-1206",
+    "claim-1207",
+    "claim-1209",
+    "claim-1218",
+    "claim-1221",
+    "claim-1262",
+    "claim-1378",
+    "claim-1405",
+    "claim-1406",
+    "claim-159",
+    "claim-197",
+    "claim-232",
+    "claim-265",
+    "claim-296",
+    "claim-314",
+    "claim-32",
+    "claim-357",
+    "claim-358",
+    "claim-361",
+    "claim-362",
+    "claim-386",
+    "claim-407",
+    "claim-721",
+    "claim-758",
+    "claim-767",
+    "claim-770",
+    "claim-771",
+    "claim-847",
+    "claim-969",
+    "claim-970",
+    "claim-997",
+    "claim-998"
+   ],
+   "distinctive_words": [
+    {
+     "term": "strand",
+     "share_in_group": 0.225,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "breaks",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "double",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "compared",
+     "share_in_group": 0.2,
+     "share_elsewhere": 0.004677268475210477
+    },
+    {
+     "term": "where",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    },
+    {
+     "term": "homologous",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0018709073900841909
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-998"
+    },
+    {
+     "case_id": "claim-997"
+    },
+    {
+     "case_id": "claim-970"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-549",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.825,
+   "candidate_accuracy": 0.55,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1020",
+    "claim-1021",
+    "claim-1084",
+    "claim-1085",
+    "claim-1367",
+    "claim-528",
+    "claim-549",
+    "claim-765",
+    "claim-766",
+    "claim-858",
+    "claim-859"
+   ],
+   "case_ids": [
+    "claim-1020",
+    "claim-1021",
+    "claim-1042",
+    "claim-1084",
+    "claim-1085",
+    "claim-118",
+    "claim-1180",
+    "claim-1212",
+    "claim-126",
+    "claim-1302",
+    "claim-1303",
+    "claim-1352",
+    "claim-1367",
+    "claim-1368",
+    "claim-155",
+    "claim-156",
+    "claim-277",
+    "claim-403",
+    "claim-404",
+    "claim-41",
+    "claim-528",
+    "claim-544",
+    "claim-549",
+    "claim-572",
+    "claim-582",
+    "claim-584",
+    "claim-585",
+    "claim-60",
+    "claim-628",
+    "claim-643",
+    "claim-651",
+    "claim-652",
+    "claim-742",
+    "claim-743",
+    "claim-765",
+    "claim-766",
+    "claim-800",
+    "claim-841",
+    "claim-858",
+    "claim-859"
+   ],
+   "distinctive_words": [
+    {
+     "term": "west",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "nile",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "lymphotropic",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "irg1",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "effects",
+     "share_in_group": 0.35,
+     "share_elsewhere": 0.0037418147801683817
+    },
+    {
+     "term": "side",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0009354536950420954
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-549"
+    },
+    {
+     "case_id": "claim-859"
+    },
+    {
+     "case_id": "claim-1085"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-684",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.825,
+   "candidate_accuracy": 0.55,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1193",
+    "claim-1367",
+    "claim-1370",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-549",
+    "claim-681",
+    "claim-683",
+    "claim-702"
+   ],
+   "case_ids": [
+    "claim-0",
+    "claim-1030",
+    "claim-1034",
+    "claim-1035",
+    "claim-1036",
+    "claim-1097",
+    "claim-1153",
+    "claim-116",
+    "claim-1193",
+    "claim-12",
+    "claim-1367",
+    "claim-1368",
+    "claim-1370",
+    "claim-149",
+    "claim-200",
+    "claim-230",
+    "claim-233",
+    "claim-237",
+    "claim-242",
+    "claim-259",
+    "claim-327",
+    "claim-34",
+    "claim-35",
+    "claim-36",
+    "claim-37",
+    "claim-458",
+    "claim-474",
+    "claim-502",
+    "claim-549",
+    "claim-680",
+    "claim-681",
+    "claim-682",
+    "claim-683",
+    "claim-684",
+    "claim-700",
+    "claim-702",
+    "claim-729",
+    "claim-742",
+    "claim-988",
+    "claim-990"
+   ],
+   "distinctive_words": [
+    {
+     "term": "deficiency",
+     "share_in_group": 0.25,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "efficiency",
+     "share_in_group": 0.175,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "fgf21",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "h3k9me3",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "experiments",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "removal",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0009354536950420954
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-1367"
+    },
+    {
+     "case_id": "claim-36"
+    },
+    {
+     "case_id": "claim-35"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-721",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.875,
+   "candidate_accuracy": 0.6,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1020",
+    "claim-1021",
+    "claim-1114",
+    "claim-1257",
+    "claim-1363",
+    "claim-189",
+    "claim-372",
+    "claim-640",
+    "claim-721",
+    "claim-727",
+    "claim-853"
+   ],
+   "case_ids": [
+    "claim-1020",
+    "claim-1021",
+    "claim-1031",
+    "claim-1058",
+    "claim-1067",
+    "claim-1114",
+    "claim-1166",
+    "claim-1257",
+    "claim-1363",
+    "claim-1402",
+    "claim-142",
+    "claim-160",
+    "claim-161",
+    "claim-189",
+    "claim-212",
+    "claim-264",
+    "claim-372",
+    "claim-388",
+    "claim-389",
+    "claim-390",
+    "claim-391",
+    "claim-392",
+    "claim-393",
+    "claim-398",
+    "claim-499",
+    "claim-577",
+    "claim-587",
+    "claim-588",
+    "claim-640",
+    "claim-721",
+    "claim-727",
+    "claim-772",
+    "claim-782",
+    "claim-783",
+    "claim-853",
+    "claim-885",
+    "claim-886",
+    "claim-928",
+    "claim-929",
+    "claim-982"
+   ],
+   "distinctive_words": [
+    {
+     "term": "bacteria",
+     "share_in_group": 0.175,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "ethanol",
+     "share_in_group": 0.15,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "neutralizing",
+     "share_in_group": 0.1,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "producing",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "mosquitos",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "falciparum",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-721"
+    },
+    {
+     "case_id": "claim-853"
+    },
+    {
+     "case_id": "claim-372"
+    }
+   ]
+  },
+  {
+   "group": "40 inputs most similar to case claim-997",
+   "cases": 40,
+   "negative_flips": 11,
+   "positive_flips": 0,
+   "baseline_accuracy": 0.825,
+   "candidate_accuracy": 0.55,
+   "accuracy_change": -0.275,
+   "accuracy_change_interval": [
+    -0.5221221312610271,
+    -0.024296707274656777
+   ],
+   "p_value": 0.00048828125,
+   "negative_flip_ids": [
+    "claim-1209",
+    "claim-316",
+    "claim-536",
+    "claim-606",
+    "claim-733",
+    "claim-992",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "case_ids": [
+    "claim-1000",
+    "claim-1002",
+    "claim-1003",
+    "claim-1030",
+    "claim-1186",
+    "claim-1190",
+    "claim-1191",
+    "claim-1199",
+    "claim-1209",
+    "claim-1262",
+    "claim-1288",
+    "claim-1290",
+    "claim-1349",
+    "claim-1356",
+    "claim-1395",
+    "claim-197",
+    "claim-223",
+    "claim-316",
+    "claim-354",
+    "claim-357",
+    "claim-358",
+    "claim-361",
+    "claim-362",
+    "claim-483",
+    "claim-536",
+    "claim-552",
+    "claim-606",
+    "claim-672",
+    "claim-733",
+    "claim-758",
+    "claim-76",
+    "claim-979",
+    "claim-990",
+    "claim-992",
+    "claim-993",
+    "claim-994",
+    "claim-996",
+    "claim-997",
+    "claim-998",
+    "claim-999"
+   ],
+   "distinctive_words": [
+    {
+     "term": "pyridostatin",
+     "share_in_group": 0.225,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "accumulation",
+     "share_in_group": 0.225,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "homologous",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "breaks",
+     "share_in_group": 0.125,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "double",
+     "share_in_group": 0.075,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "strand",
+     "share_in_group": 0.15,
+     "share_elsewhere": 0.002806361085126286
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-997"
+    },
+    {
+     "case_id": "claim-998"
+    },
+    {
+     "case_id": "claim-996"
+    }
+   ]
+  },
+  {
+   "group": "cluster 5 of 8",
+   "cases": 156,
+   "negative_flips": 16,
+   "positive_flips": 2,
+   "baseline_accuracy": 0.782051282051282,
+   "candidate_accuracy": 0.6923076923076923,
+   "accuracy_change": -0.08974358974358974,
+   "accuracy_change_interval": [
+    -0.19327641924656264,
+    -0.006203330252350495
+   ],
+   "p_value": 0.0006561279296875,
+   "negative_flip_ids": [
+    "claim-1187",
+    "claim-1209",
+    "claim-1312",
+    "claim-1342",
+    "claim-1393",
+    "claim-211",
+    "claim-308",
+    "claim-314",
+    "claim-456",
+    "claim-72",
+    "claim-942",
+    "claim-969",
+    "claim-970",
+    "claim-996",
+    "claim-997",
+    "claim-998"
+   ],
+   "case_ids": [
+    "claim-0",
+    "claim-1",
+    "claim-1000",
+    "claim-1002",
+    "claim-1003",
+    "claim-1023",
+    "claim-105",
+    "claim-1056",
+    "claim-1069",
+    "claim-1089",
+    "claim-1090",
+    "claim-1118",
+    "claim-1119",
+    "claim-1120",
+    "claim-1121",
+    "claim-1161",
+    "claim-1170",
+    "claim-1171",
+    "claim-1173",
+    "claim-1174",
+    "claim-1175",
+    "claim-1178",
+    "claim-1179",
+    "claim-1180",
+    "claim-1183",
+    "claim-1187",
+    "claim-1195",
+    "claim-1200",
+    "claim-1208",
+    "claim-1209",
+    "claim-124",
+    "claim-1262",
+    "claim-1263",
+    "claim-1271",
+    "claim-129",
+    "claim-130",
+    "claim-1310",
+    "claim-1311",
+    "claim-1312",
+    "claim-1314",
+    "claim-1315",
+    "claim-1342",
+    "claim-1349",
+    "claim-1350",
+    "claim-1352",
+    "claim-1356",
+    "claim-1372",
+    "claim-1373",
+    "claim-1385",
+    "claim-1386",
+    "claim-1393",
+    "claim-1398",
+    "claim-1406",
+    "claim-155",
+    "claim-157",
+    "claim-177",
+    "claim-182",
+    "claim-204",
+    "claim-205",
+    "claim-210",
+    "claim-211",
+    "claim-247",
+    "claim-261",
+    "claim-262",
+    "claim-280",
+    "claim-281",
+    "claim-298",
+    "claim-299",
+    "claim-303",
+    "claim-304",
+    "claim-305",
+    "claim-308",
+    "claim-314",
+    "claim-350",
+    "claim-351",
+    "claim-377",
+    "claim-426",
+    "claim-428",
+    "claim-429",
+    "claim-430",
+    "claim-431",
+    "claim-434",
+    "claim-435",
+    "claim-437",
+    "claim-453",
+    "claim-454",
+    "claim-456",
+    "claim-463",
+    "claim-47",
+    "claim-472",
+    "claim-473",
+    "claim-482",
+    "claim-505",
+    "claim-507",
+    "claim-525",
+    "claim-542",
+    "claim-544",
+    "claim-545",
+    "claim-621",
+    "claim-635",
+    "claim-651",
+    "claim-652",
+    "claim-659",
+    "claim-660",
+    "claim-661",
+    "claim-662",
+    "claim-665",
+    "claim-68",
+    "claim-69",
+    "claim-693",
+    "claim-70",
+    "claim-704",
+    "claim-710",
+    "claim-72",
+    "claim-723",
+    "claim-724",
+    "claim-73",
+    "claim-736",
+    "claim-738",
+    "claim-739",
+    "claim-740",
+    "claim-757",
+    "claim-76",
+    "claim-77",
+    "claim-78",
+    "claim-793",
+    "claim-795",
+    "claim-797",
+    "claim-798",
+    "claim-818",
+    "claim-820",
+    "claim-821",
+    "claim-832",
+    "claim-879",
+    "claim-898",
+    "claim-899",
+    "claim-913",
+    "claim-914",
+    "claim-917",
+    "claim-921",
+    "claim-94",
+    "claim-942",
+    "claim-944",
+    "claim-949",
+    "claim-95",
+    "claim-962",
+    "claim-965",
+    "claim-969",
+    "claim-970",
+    "claim-98",
+    "claim-980",
+    "claim-99",
+    "claim-993",
+    "claim-996",
+    "claim-997",
+    "claim-998"
+   ],
+   "distinctive_words": [
+    {
+     "term": "terminal",
+     "share_in_group": 0.057692307692307696,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "transcriptional",
+     "share_in_group": 0.04487179487179487,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "transcription",
+     "share_in_group": 0.12179487179487179,
+     "share_elsewhere": 0.001049317943336831
+    },
+    {
+     "term": "used",
+     "share_in_group": 0.03205128205128205,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "mda5",
+     "share_in_group": 0.03205128205128205,
+     "share_elsewhere": 0.0
+    },
+    {
+     "term": "start",
+     "share_in_group": 0.02564102564102564,
+     "share_elsewhere": 0.0
+    }
+   ],
+   "example_new_errors": [
+    {
+     "case_id": "claim-456"
+    },
+    {
+     "case_id": "claim-1187"
+    },
+    {
+     "case_id": "claim-1342"
+    }
+   ]
+  }
+ ]
+}

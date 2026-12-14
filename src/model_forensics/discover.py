@@ -380,17 +380,21 @@ def markdown_summary(result: dict, limit: int = 10) -> str:
     if not groups:
         lines.append("No group of similar inputs is shown to have lost accuracy.")
         return "\n".join(lines) + "\n"
+    # With pass or fail outcomes every case expects the same value; the column says nothing.
+    show_labels = len({x["label"] for g in groups for x in g["common_expected_labels"]}) > 1
+    label_head, label_rule = ("| Common labels ", "| --- ") if show_labels else ("", "")
     lines += [
-        "| Group (distinctive words) | Common labels | Cases | New errors | Fixed "
+        f"| Group (distinctive words) {label_head}| Cases | New errors | Fixed "
         "| Change (interval) |",
-        "| --- | --- | ---: | ---: | ---: | --- |",
+        f"| --- {label_rule}| ---: | ---: | ---: | --- |",
     ]
     for g in groups[:limit]:
         words = ", ".join(t["term"] for t in g["distinctive_words"][:4]) or g["group"]
         labels = ", ".join(x["label"] for x in g["common_expected_labels"][:2])
+        label_cell = f"| {labels.replace('|', '/')} " if show_labels else ""
         low, high = g["accuracy_change_interval"]
         lines.append(
-            f"| {words.replace('|', '/')} | {labels.replace('|', '/')} | {g['cases']} "
+            f"| {words.replace('|', '/')} {label_cell}| {g['cases']} "
             f"| {g['negative_flips']} | {g['positive_flips']} "
             f"| {g['accuracy_change'] * 100:+.1f} pts ({low * 100:+.1f} to {high * 100:+.1f}) |"
         )

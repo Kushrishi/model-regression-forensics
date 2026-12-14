@@ -8,7 +8,7 @@
 
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Comparison with other tools](docs/comparison.md)
 
 ![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
 
@@ -60,6 +60,12 @@ mrf-slices examples/slice_finder/policy.json examples/slice_finder/predictions.c
 ```bash
 pip install '.[discover]'
 mrf-discover examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv --texts examples/deployment_comparison/case_inputs.json
+```
+
+**Not a classifier? Use pass or fail outcomes.** Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `mrf-outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](docs/pass-fail-outcomes.md)).
+
+```bash
+mrf-outcomes outcomes.csv inputs && mrf-import inputs/policy.json inputs/predictions.csv report
 ```
 
 **Run it in GitHub Actions.** The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
