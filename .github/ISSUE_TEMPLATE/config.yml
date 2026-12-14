@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project page
+    url: https://kushrishi.com/research/prediction-diff
+    about: Results, limits and a way to try Prediction Diff in the browser where available.
