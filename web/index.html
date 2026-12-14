@@ -98,6 +98,8 @@ candidate,m1,card_lost</pre>
 const WHEEL = "model_regression_forensics-0.0.1-py3-none-any.whl";
 const EXAMPLE = ["example/policy.json", "example/predictions.csv", "example/metadata.csv"];
 const $ = (id) => document.getElementById(id);
+// Resolve bundled files against this page's folder, also when served without a trailing slash.
+const HERE = new URL(/\/$|\.html$/.test(location.pathname) ? location.pathname : location.pathname + "/", location.origin);
 const status = (text, error = false) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
 const pct = (x) => (x * 100).toFixed(1) + "%";
 const pts = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(2);
@@ -146,7 +148,7 @@ async function boot() {
     pyodide = await loadPyodide();
     await pyodide.loadPackage(["micropip", "pydantic"]);
     const micropip = pyodide.pyimport("micropip");
-    await micropip.install.callKwargs(new URL(WHEEL, location.href).href, {deps: false});
+    await micropip.install.callKwargs(new URL(WHEEL, HERE).href, {deps: false});
     pyodide.runPython(GLUE);
     pyodide.FS.mkdirTree("/work");
     $("run").disabled = false;
@@ -218,7 +220,7 @@ $("run").addEventListener("click", async () => {
 });
 
 $("example").addEventListener("click", async () => {
-  const files = await Promise.all(EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(path)).arrayBuffer())));
+  const files = await Promise.all(EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer())));
   await compare(...files);
 });
 
