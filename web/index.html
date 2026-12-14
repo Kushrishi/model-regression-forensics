@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Diff in the browser</title>
+<meta name="description" content="Compare two versions of a classifier on the same test cases. Runs in your browser; your files are not uploaded.">
+<style>
+:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1{font:400 2.4rem/1.1 "Instrument Serif",Georgia,serif;margin:0 0 8px}
+h2{font:400 1.6rem/1.2 "Instrument Serif",Georgia,serif;margin:36px 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--muted);font-size:1.05rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+label small{font-weight:400;color:var(--muted)}
+input[type=file]{width:100%;font:inherit;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button,a.button{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
+button.secondary,a.button.secondary{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+#status{color:var(--muted);font-size:.92rem}
+#status.error{color:#9b2c1f;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card b{display:block;font-size:1.35rem;font-weight:700}
+.card span{color:var(--muted);font-size:.85rem}
+.verdict{font-weight:700;padding:2px 10px;border-radius:99px;display:inline-block}
+.verdict.ok{background:#dcebe5;color:var(--accent)}
+.verdict.bad{background:#f4e0d0;color:#8a4a17}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem}
+pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}
+[hidden]{display:none!important}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Prediction Diff</h1>
+<p class="lede">Compare two versions of a classifier on the same test cases. See which answers changed, whether each group still meets its accuracy limit, and which kinds of cases got worse. It runs in this browser; your files are not uploaded.</p>
+
+<section class="panel" aria-labelledby="inputs-title">
+<h2 id="inputs-title" style="margin-top:0">Your files</h2>
+<div class="files">
+<div><label for="policy">Policy <small>(JSON: cases, expected labels, limits)</small></label><input id="policy" type="file" accept=".json,application/json"></div>
+<div><label for="predictions">Predictions <small>(CSV: release_id, case_id, observed)</small></label><input id="predictions" type="file" accept=".csv,text/csv"></div>
+<div><label for="metadata">Metadata <small>(optional CSV: case_id plus any columns)</small></label><input id="metadata" type="file" accept=".csv,text/csv"></div>
+</div>
+<div class="actions">
+<button id="run" type="button" disabled>Compare</button>
+<button id="example" type="button" class="secondary" disabled>Try an example</button>
+<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 15 MB the first time)...</span>
+</div>
+<details>
+<summary>File formats</summary>
+<p>The policy lists every test case with its correct label and the accuracy limits you want checked:</p>
+<pre>{"cases": [{"case_id": "m1", "expected": "refund"}, ...],
+ "slices": [{"name": "all", "case_ids": ["m1", ...], "maximum_accuracy_drop": 0.01}],
+ "declared_changes": {"candidate": "what changed"}}</pre>
+<p>The predictions file has one row per release and case. <code>baseline</code> and <code>candidate</code> are required release names:</p>
+<pre>release_id,case_id,observed
+baseline,m1,refund
+candidate,m1,card_lost</pre>
+<p>The optional metadata file has a <code>case_id</code> column and anything else you log per case (source, length, region). It is searched for groups where the candidate lost accuracy. Full details: <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/import-predictions.md">input format</a> and <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/find-regressed-groups.md">group search</a>.</p>
+</details>
+</section>
+
+<section id="results" hidden aria-labelledby="results-title">
+<h2 id="results-title">Result <span id="verdict" class="verdict"></span></h2>
+<div class="cards" id="cards"></div>
+<div id="groups-block">
+<h2>Groups that got worse</h2>
+<p id="groups-note"></p>
+<div id="groups"></div>
+</div>
+<h2>Full report</h2>
+<div class="actions"><a id="download" class="button secondary" download="prediction-diff-report.html" href="#">Download report</a></div>
+<iframe id="report" title="Full Prediction Diff report" sandbox="allow-scripts allow-downloads"></iframe>
+</section>
+
+<footer>Statistics: exact McNemar and Clopper-Pearson tests, Tango score intervals, and a group search with familywise error held at 5% (Tarone's method). Intervals assume independent cases. <a href="https://github.com/Kushrishi/model-regression-forensics">Source and method</a> · MIT License.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+"use strict";
+const WHEEL = "model_regression_forensics-0.0.1-py3-none-any.whl";
+const EXAMPLE = ["example/policy.json", "example/predictions.csv", "example/metadata.csv"];
+const $ = (id) => document.getElementById(id);
+const status = (text, error = false) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const pts = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(2);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+const GLUE = `
+import json, shutil
+from pathlib import Path
+from model_forensics.import_predictions import import_predictions, gate_failed
+from model_forensics.slice_finder import find_regressed_slices, parse_metadata_csv
+
+def run(has_metadata):
+    work = Path("/work")
+    out = work / "report"
+    shutil.rmtree(out, ignore_errors=True)
+    report = import_predictions(work / "policy.json", work / "predictions.csv", out)
+    candidate = report.get("candidate", report.get("regressed"))
+    result = {
+        "paired": candidate["paired_outcomes"],
+        "limits": candidate["limit_evidence"],
+        "passed": candidate["passed"],
+        "violated": gate_failed(candidate, "violation"),
+        "html": (out / "index.html").read_text(encoding="utf-8"),
+        "groups": None,
+    }
+    if has_metadata:
+        policy = json.loads((work / "policy.json").read_bytes())
+        expected = {c["case_id"]: c["expected"] for c in policy["cases"]}
+        records = {}
+        for index in (0, 1):
+            data = json.loads((out / f"execution-{index:03d}.json").read_text())
+            records[data["release"]["release_id"]] = {
+                p["case_id"]: p["observed"] for p in data["release"]["predictions"]
+            }
+        metadata = parse_metadata_csv((work / "metadata.csv").read_bytes())
+        found = find_regressed_slices(expected, records["baseline"], records["candidate"], metadata)
+        for item in found["regressed_slices"]:
+            item.pop("case_ids")
+        result["groups"] = found
+    return json.dumps(result)
+`;
+
+let pyodide = null;
+async function boot() {
+  try {
+    pyodide = await loadPyodide();
+    await pyodide.loadPackage(["micropip", "pydantic"]);
+    const micropip = pyodide.pyimport("micropip");
+    await micropip.install.callKwargs(new URL(WHEEL, location.href).href, {deps: false});
+    pyodide.runPython(GLUE);
+    pyodide.FS.mkdirTree("/work");
+    $("run").disabled = false;
+    $("example").disabled = false;
+    status("Ready. Choose your files or try the example.");
+  } catch (error) {
+    status("Python could not load in this browser: " + error.message, true);
+  }
+}
+
+async function bytesOf(file) { return new Uint8Array(await file.arrayBuffer()); }
+
+async function compare(policy, predictions, metadata) {
+  $("run").disabled = $("example").disabled = true;
+  $("results").hidden = true;
+  status("Comparing...");
+  try {
+    pyodide.FS.writeFile("/work/policy.json", policy);
+    pyodide.FS.writeFile("/work/predictions.csv", predictions);
+    if (metadata) pyodide.FS.writeFile("/work/metadata.csv", metadata);
+    const result = JSON.parse(pyodide.globals.get("run")(Boolean(metadata)));
+    show(result);
+    status("Done. Nothing left this browser.");
+  } catch (error) {
+    const lines = String(error.message || error).trim().split("\n");
+    status("Could not compare: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
+  } finally {
+    $("run").disabled = $("example").disabled = false;
+  }
+}
+
+function show(r) {
+  const p = r.paired, l = r.limits;
+  const verdict = $("verdict");
+  verdict.textContent = r.violated ? "a limit is shown violated" : r.passed ? "all limits pass" : "a limit fails on observed accuracy";
+  verdict.className = "verdict " + (r.passed ? "ok" : "bad");
+  const [lo, hi] = p.accuracy_change_interval;
+  const cards = [
+    [p.case_count.toLocaleString(), "test cases"],
+    [pts(p.accuracy_change) + " pts", "accuracy change (95% interval " + pts(lo) + " to " + pts(hi) + ")"],
+    [p.negative_flips, "answers newly wrong"],
+    [p.positive_flips, "answers fixed"],
+    [l.met.length + " / " + l.declared_limits, "limits shown met"],
+    [l.inconclusive.length, "limits too small to tell"],
+  ];
+  $("cards").innerHTML = cards.map(([v, k]) => `<div class="card"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+  const g = r.groups;
+  $("groups-block").hidden = !g;
+  if (g) {
+    $("groups-note").textContent = `Searched ${g.groups_enumerated} groups of at least ${g.min_support} cases. The chance of listing any group that did not truly get worse is held at ${g.alpha * 100}%.`;
+    $("groups").innerHTML = g.regressed_slices.length === 0
+      ? "<p>No group is shown to have lost accuracy.</p>"
+      : "<table><thead><tr><th>Group</th><th>Cases</th><th>Newly wrong</th><th>Fixed</th><th>Accuracy</th><th>Change (interval)</th></tr></thead><tbody>" +
+        g.regressed_slices.map((s) => `<tr><td>${esc(s.slice)}</td><td class="num">${s.cases}</td><td class="num">${s.negative_flips}</td><td class="num">${s.positive_flips}</td><td>${pct(s.baseline_accuracy)} to ${pct(s.candidate_accuracy)}</td><td>${pts(s.accuracy_change)} pts (${pts(s.accuracy_change_interval[0])} to ${pts(s.accuracy_change_interval[1])})</td></tr>`).join("") +
+        "</tbody></table>";
+  }
+  $("report").srcdoc = r.html;
+  const old = $("download").href;
+  if (old.startsWith("blob:")) URL.revokeObjectURL(old);
+  $("download").href = URL.createObjectURL(new Blob([r.html], {type: "text/html"}));
+  $("results").hidden = false;
+  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+$("run").addEventListener("click", async () => {
+  const [pf, cf, mf] = ["policy", "predictions", "metadata"].map((id) => $(id).files[0]);
+  if (!pf || !cf) { status("Choose a policy file and a predictions file first.", true); return; }
+  await compare(await bytesOf(pf), await bytesOf(cf), mf ? await bytesOf(mf) : null);
+});
+
+$("example").addEventListener("click", async () => {
+  const files = await Promise.all(EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(path)).arrayBuffer())));
+  await compare(...files);
+});
+
+boot();
+</script>
+</body>
+</html>
