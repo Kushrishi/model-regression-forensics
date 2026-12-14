@@ -15,6 +15,7 @@ from model_forensics.prediction_assessment import (
 )
 from model_forensics.prediction_sources import parse_prediction_csv
 from model_forensics.release_compare import Comparison
+from model_forensics.trust_output import trust_report
 
 
 def assess_prediction_sources(
@@ -107,6 +108,7 @@ def import_predictions(policy_path: Path, predictions_path: Path, output: Path) 
         )
     report["historical_cause"] = "not_identified"
     write("report.json", report)
+    write("trust-report.json", trust_report(report))
     render(output, output / "index.html")
     return report
 

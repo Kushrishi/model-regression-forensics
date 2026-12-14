@@ -20,6 +20,13 @@ command returns zero when import succeeds, even if every repair fails your polic
 read the assessment in the report or `report.json`. Invalid input returns a nonzero
 status before creating the output directory.
 
+`trust-report.json` restates the main numbers in the format shared by all of
+Kush Rishi's tools ([kushrishi.com/trust](https://kushrishi.com/trust)): one
+entry per result with its value, interval, level and method, the data it rests
+on, a status (`shown`, `not shown` or `unclear`) and its limits. For example,
+each declared limit is `shown` when its simultaneous interval shows it met,
+`not shown` when shown violated and `unclear` when the test set cannot tell.
+
 To gate a CI job on the candidate, add `--fail-on policy` (any limit fails on
 observed accuracy), `--fail-on violation` (any limit is shown violated by its
 simultaneous confidence interval) or `--fail-on unproven` (any limit is not shown
