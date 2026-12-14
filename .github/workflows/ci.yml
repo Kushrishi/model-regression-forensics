@@ -44,3 +44,41 @@ jobs:
 
       - name: Whitespace
         run: git diff --check
+
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Passing comparison
+        id: pass
+        uses: ./
+        with:
+          policy: examples/deployment_comparison/policy.json
+          predictions: examples/deployment_comparison/predictions.csv
+          output: pass-report
+
+      - name: Failing comparison with a group search
+        id: fail
+        continue-on-error: true
+        uses: ./
+        with:
+          policy: examples/slice_finder/policy.json
+          predictions: examples/slice_finder/predictions.csv
+          metadata: examples/slice_finder/metadata.csv
+          output: fail-report
+
+      - name: Check action outputs
+        env:
+          PASS_GATE: ${{ steps.pass.outputs.gate }}
+          FAIL_GATE: ${{ steps.fail.outputs.gate }}
+          FAIL_OUTCOME: ${{ steps.fail.outcome }}
+          GROUPS: ${{ steps.fail.outputs.regressed-groups }}
+        run: |
+          test "$PASS_GATE" = passed
+          test "$FAIL_GATE" = failed
+          test "$FAIL_OUTCOME" = failure
+          test "$GROUPS" -gt 0
+          test -f pass-report/index.html
+          test -f fail-report/regressed-groups.json

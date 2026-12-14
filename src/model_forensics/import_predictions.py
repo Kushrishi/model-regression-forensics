@@ -133,6 +133,49 @@ def gate_failed(candidate: dict, gate: str) -> bool:
     raise ValueError(f"unknown gate: {gate}")
 
 
+EVIDENCE_WORDS = {"met": "shown met", "not_met": "shown violated", "inconclusive": "inconclusive"}
+
+
+def markdown_summary(report: dict, gate: str, limit: int = 20) -> str:
+    """A short Markdown result for a pull request comment or CI job summary."""
+    candidate = report.get("candidate", report.get("regressed"))
+    outcomes = candidate["paired_outcomes"]
+    evidence = candidate["limit_evidence"]
+    failed = gate_failed(candidate, gate)
+    low, high = outcomes["accuracy_change_interval"]
+    status = "blocked" if failed else ("passed" if candidate["passed"] else "not blocked")
+    lines = [
+        f"## Prediction Diff: {status}",
+        "",
+        f"- **Cases:** {outcomes['case_count']:,}",
+        f"- **Accuracy change:** {outcomes['accuracy_change'] * 100:+.2f} points "
+        f"(95% interval {low * 100:+.2f} to {high * 100:+.2f})",
+        f"- **Changed answers:** {outcomes['negative_flips']} newly wrong, "
+        f"{outcomes['positive_flips']} fixed",
+        f"- **Limits:** {len(evidence['met'])} shown met, {len(evidence['not_met'])} shown "
+        f"violated, {len(evidence['inconclusive'])} inconclusive "
+        f"(of {evidence['declared_limits']})",
+        f"- **Gate:** `--fail-on {gate}` {'failed' if failed else 'passed'}",
+        "",
+        "| Limit | Cases | Accuracy | Result |",
+        "| --- | ---: | --- | --- |",
+    ]
+    order = {"not_met": 0, "inconclusive": 1, "met": 2}
+    ranked = sorted(candidate["slices"], key=lambda s: (order.get(s["evidence"], 3), s["name"]))
+    for item in ranked[:limit]:
+        name = str(item["name"]).replace("|", "/")
+        result = EVIDENCE_WORDS.get(item["evidence"], item["evidence"])
+        lines.append(
+            f"| {name} | {item['count']:,} | {item['baseline_accuracy']:.1%} to "
+            f"{item['candidate_accuracy']:.1%} | {result} |"
+        )
+    if len(ranked) > limit:
+        lines += ["", f"{len(ranked) - limit} more limits are listed in the HTML report."]
+    if "reference" in report:
+        lines += ["", "A seed-rerun reference was supplied; see the full report."]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("policy", type=Path, help="JSON cases, slices and declared_changes")
@@ -144,6 +187,9 @@ def main() -> int:
         default="never",
         help="CI gate for the exit status: "
         + "; ".join(f"{name}: {meaning}" for name, meaning in GATES.items()),
+    )
+    parser.add_argument(
+        "--markdown", type=Path, help="Also write a short Markdown summary to this file"
     )
     args = parser.parse_args()
     try:
@@ -164,6 +210,8 @@ def main() -> int:
             indent=2,
         )
     )
+    if args.markdown:
+        args.markdown.write_text(markdown_summary(report, args.fail_on), encoding="utf-8")
     # Successful import is distinct from whether any repair satisfies the policy; only
     # an explicitly requested gate turns the candidate's result into the exit status.
     return 1 if gate_failed(candidate, args.fail_on) else 0
