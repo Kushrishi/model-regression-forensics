@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "slice_finder"
+SEARCH = ROOT / "docs" / "assets" / "search-example"
 
 
 def build(output: Path) -> None:
@@ -31,6 +32,11 @@ def build(output: Path) -> None:
     (output / "index.html").write_text(page, encoding="utf-8")
     for name in ("policy.json", "predictions.csv", "metadata.csv"):
         shutil.copyfile(EXAMPLE / name, output / "example" / name)
+    for source, name in (
+        ("short-index/outcomes.csv", "search-outcomes.csv"),
+        ("metadata.csv", "search-metadata.csv"),
+    ):
+        shutil.copyfile(SEARCH / source, output / "example" / name)
 
 
 def main() -> int:
