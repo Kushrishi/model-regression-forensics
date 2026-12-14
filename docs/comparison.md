@@ -47,7 +47,8 @@ an interactive tool for slicing and comparing many models.
   rerun of the baseline (`reference_release`), but one rerun does not measure how
   that randomness varies across runs.
 - NeMo Evaluator and rift-eval report power and the minimum detectable effect.
-  Prediction Diff instead reports the largest drop each slice cannot rule out.
+  Prediction Diff instead reports the largest drop each slice cannot rule out and,
+  for an inconclusive slice, how many cases would settle it at the observed rates.
 - Free text, probabilities, calibration, drift and non-classification metrics are
   out of scope here and covered by the monitoring suites and LLM tools above.
 - BackwardCompatibilityML trains models to reduce flips. Prediction Diff only

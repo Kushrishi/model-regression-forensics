@@ -83,6 +83,55 @@ def _limit_evidence(lower: float, upper: float, threshold: float) -> str:
     return "inconclusive"
 
 
+def _overall(states: set[str]) -> str:
+    return "not_met" if "not_met" in states else "met" if states == {"met"} else "inconclusive"
+
+
+PLANNING_CAP = 200_000
+
+
+def _projected_evidence(row: dict, size: int, level: float) -> str:
+    """Evidence the same limits would get on `size` cases at the observed rates."""
+    count = row["count"]
+    negative = round(len(row["regressed_case_ids"]) * size / count)
+    positive = round(len(row["improved_case_ids"]) * size / count)
+    low, high = paired_difference_interval(negative, positive, size, level)
+    states = {_limit_evidence(low, high, -row["maximum_accuracy_drop"])}
+    if "minimum_accuracy" in row:
+        correct = round(row["candidate_accuracy"] * size)
+        floor_low, floor_high = clopper_pearson(correct, size, level)
+        states.add(_limit_evidence(floor_low, floor_high, row["minimum_accuracy"]))
+    return _overall(states)
+
+
+def cases_to_decide(row: dict, level: float, cap: int = PLANNING_CAP) -> int | None:
+    """Smallest slice size whose intervals would settle an inconclusive slice.
+
+    A planning estimate: it assumes the slice's observed flip rates and accuracy
+    stay the same as cases are added, and keeps the same per-limit confidence.
+    Returns None when no size up to `cap` would settle it at those rates, for
+    example a zero-tolerance drop limit with no observed improvement.
+    """
+    count = row["count"]
+    if _projected_evidence(row, count, level) != "inconclusive":
+        return count
+    high = count
+    while True:
+        high = min(cap, high * 2)
+        if _projected_evidence(row, high, level) != "inconclusive":
+            break
+        if high >= cap:
+            return None
+    low = high // 2
+    while high - low > 1:
+        middle = (low + high) // 2
+        if _projected_evidence(row, middle, level) == "inconclusive":
+            low = middle
+        else:
+            high = middle
+    return high
+
+
 def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -> dict:
     """Attach simultaneous interval evidence for every declared slice limit.
 
@@ -91,7 +140,9 @@ def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -
     about candidate accuracy (Clopper-Pearson interval). A Bonferroni split of
     1 - familywise across all declared limits keeps the chance that any interval
     misses below that level, whether or not slices overlap. "met" means the interval
-    excludes violating the limit, "not_met" that it excludes meeting it.
+    excludes violating the limit, "not_met" that it excludes meeting it. For an
+    inconclusive slice, `cases_to_decide` estimates how many cases would settle it
+    if its observed rates held (see `cases_to_decide`).
     """
     limits = len(rows) + sum("minimum_accuracy" in row for row in rows)
     level = 1.0 - (1.0 - familywise) / limits
@@ -114,8 +165,9 @@ def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -
                 floor_low, floor_high, row["minimum_accuracy"]
             )
         states = {value for key, value in evidence.items() if key.endswith("_evidence")}
-        evidence["evidence"] = (
-            "not_met" if "not_met" in states else "met" if states == {"met"} else "inconclusive"
+        evidence["evidence"] = _overall(states)
+        evidence["cases_to_decide"] = (
+            cases_to_decide(row, level) if evidence["evidence"] == "inconclusive" else None
         )
         row.update(evidence)
     return {

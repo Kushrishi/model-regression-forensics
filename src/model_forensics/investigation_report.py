@@ -83,6 +83,22 @@ def _interval(flips: dict, kind: str) -> str:
 _EVIDENCE = {"met": "Limit met", "not_met": "Limit violated", "inconclusive": "Inconclusive"}
 
 
+def decide_text(row: dict) -> str:
+    """How many cases would settle an inconclusive slice, in words."""
+    if row.get("evidence") != "inconclusive" or "cases_to_decide" not in row:
+        return ""
+    needed = row["cases_to_decide"]
+    if needed is None:
+        return "observed rate sits at the limit, more cases alone may not settle it"
+    return f"about {needed:,} cases at the observed rates would settle it"
+
+
+def _evidence_text(row: dict) -> str:
+    text = _EVIDENCE.get(row.get("evidence"), "Not computed")
+    extra = decide_text(row)
+    return f"{text}: {extra}" if extra else text
+
+
 def _points(value: float) -> str:
     """Percentage-point text with an explicit sign, e.g. +0.31 pp."""
     return f"{value * 100:+.2f} pp"
@@ -127,7 +143,8 @@ def _evidence_overview(candidate: dict, esc) -> str:
             f"Shown violated: {esc(', '.join(evidence['not_met']) or 'None')}. "
             "Inconclusive means the interval for that limit includes both compliance and "
             "violation, so the cases cannot decide it; the policy result above uses the "
-            "observed values.</p>"
+            "observed values. For each inconclusive limit the slice table estimates how "
+            "many cases would settle it if the observed rates held.</p>"
         )
     transitions = flips.get("negative_flip_transitions") or []
     if transitions:
@@ -213,7 +230,7 @@ def render(directory: Path, output: Path) -> None:
                     ),
                     "Pass" if row["passed"] else "Fail",
                     _change_interval(row),
-                    _EVIDENCE.get(row.get("evidence"), "Not computed"),
+                    _evidence_text(row),
                     len(row["regressed_case_ids"]),
                 )
             )
