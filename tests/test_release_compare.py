@@ -191,3 +191,39 @@ def test_accuracy_floor_evidence_uses_clopper_pearson_and_counts_as_a_limit():
     assert row["evidence"] == "met"
     value["slices"][0]["minimum_accuracy"] = 0.999
     assert report(value)["slices"][0]["minimum_accuracy_evidence"] == "inconclusive"
+
+
+def test_cases_to_decide_estimates_the_size_that_settles_a_slice():
+    from model_forensics.release_compare import _projected_evidence, cases_to_decide
+
+    level = 1 - 0.05 / 3
+    quiet = {
+        "count": 20,
+        "regressed_case_ids": [],
+        "improved_case_ids": [],
+        "maximum_accuracy_drop": 0.05,
+    }
+    needed = cases_to_decide(quiet, level)
+    assert needed is not None and needed > 20
+    # The estimate is the boundary: settled at that size, not one case earlier.
+    assert _projected_evidence(quiet, needed, level) == "met"
+    assert _projected_evidence(quiet, needed - 1, level) == "inconclusive"
+    # A stricter limit needs more cases.
+    assert cases_to_decide({**quiet, "maximum_accuracy_drop": 0.02}, level) > needed
+    # A zero-tolerance limit with no improvement can never be shown met.
+    assert cases_to_decide({**quiet, "maximum_accuracy_drop": 0.0}, level) is None
+    # An observed drop exactly at the limit cannot be settled by size alone.
+    at_limit = {**quiet, "regressed_case_ids": ["a"], "maximum_accuracy_drop": 0.05}
+    assert cases_to_decide(at_limit, level) is None
+
+
+def test_report_fills_cases_to_decide_only_for_inconclusive_slices():
+    ids, value = _many(1000, baseline_wrong=set(), candidate_wrong=set())
+    value["slices"] = [
+        {"name": "all", "case_ids": ids, "maximum_accuracy_drop": 0.01},
+        {"name": "small", "case_ids": ids[995:], "maximum_accuracy_drop": 0.01},
+    ]
+    rows = {row["name"]: row for row in report(value)["slices"]}
+    assert rows["all"]["evidence"] == "met" and rows["all"]["cases_to_decide"] is None
+    assert rows["small"]["evidence"] == "inconclusive"
+    assert rows["small"]["cases_to_decide"] > 5

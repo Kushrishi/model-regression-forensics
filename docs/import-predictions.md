@@ -67,7 +67,14 @@ trust and error compatibility. Each declared limit is also checked against a
 simultaneous confidence interval (Bonferroni over all declared limits, 95%
 familywise) and reported as shown met, shown violated or inconclusive. Small
 slices are usually inconclusive: with 20 cases and no changed prediction, even a
-single 95% interval cannot rule out a 16-point drop. Each maximum drop and each
+single 95% interval cannot rule out a 16-point drop. For each inconclusive
+slice the report estimates how many cases would settle it (`cases_to_decide`):
+the smallest slice size whose simultaneous intervals would no longer be
+inconclusive if the slice's observed flip rates and accuracy held. In the
+Banking77 example, an intent with no changed prediction and a 5-point limit
+needs about 222 cases, against the 7 to 37 it has. It is a planning estimate,
+not a promise, and it is left empty when the observed rate sits exactly at the
+limit. Each maximum drop and each
 minimum accuracy counts as one limit; declaring many limits widens every interval. The intervals
 treat cases as independent; duplicated or correlated cases make them too narrow. This interface evaluates
 exact classification labels, not probability calibration, free-text generation,

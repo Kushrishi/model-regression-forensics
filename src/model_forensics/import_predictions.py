@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from model_forensics.investigation_report import render
+from model_forensics.investigation_report import decide_text, render
 from model_forensics.prediction_assessment import (
     assess_predictions,
     assess_reference,
@@ -167,6 +167,9 @@ def markdown_summary(report: dict, gate: str, limit: int = 20) -> str:
     for item in ranked[:limit]:
         name = str(item["name"]).replace("|", "/")
         result = EVIDENCE_WORDS.get(item["evidence"], item["evidence"])
+        extra = decide_text(item)
+        if extra:
+            result = f"{result}; {extra}"
         lines.append(
             f"| {name} | {item['count']:,} | {item['baseline_accuracy']:.1%} to "
             f"{item['candidate_accuracy']:.1%} | {result} |"
