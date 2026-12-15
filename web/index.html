@@ -220,7 +220,7 @@ function show(r) {
     [p.negative_flips, "answers newly wrong"],
     [p.positive_flips, "answers fixed"],
     [l.met.length + " / " + l.declared_limits, "limits shown met"],
-    [l.inconclusive.length, "limits too small to tell"],
+    [l.inconclusive.length, "limits inconclusive (too few cases to decide)"],
   ];
   $("cards").innerHTML = cards.map(([v, k]) => `<div class="card"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
   const g = r.groups;
