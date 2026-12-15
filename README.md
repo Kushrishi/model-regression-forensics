@@ -20,6 +20,7 @@ A Banking77 intent classifier (77 customer-support intents) was quantized from 3
 
 - **Accuracy was unchanged:** 1,734 correct for both versions (88.07%).
 - **8 predictions changed:** 3 fixed an error, 3 introduced an error, 2 moved between two wrong labels. The report lists all eight.
+- **Negative flip rate 0.15%** (3 of 1,969; exact 95% interval 0.03% to 0.44%): the share of cases the old version got right and the new one gets wrong, as defined by Yan et al. ([CVPR 2021](https://doi.org/10.1109/CVPR46437.2021.01407)). The report also gives backward trust and error compatibility (Srivastava et al., [KDD 2020](https://doi.org/10.1145/3394486.3403379)); see [metrics](docs/metrics.md).
 - **The overall limit is shown met:** a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
 - **None of the 77 per-intent limits can be confirmed.** With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
 
