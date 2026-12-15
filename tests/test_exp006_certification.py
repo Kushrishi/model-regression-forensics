@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from model_forensics.certification import (
+from prediction_diff.certification import (
     evaluate_exp006_candidate_gate,
     evaluate_exp006_causal_certification,
     evaluate_exp006_order_control,

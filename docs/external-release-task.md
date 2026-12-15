@@ -20,7 +20,7 @@ of generalization from Banking77. No model weights or digit images are redistrib
 ```sh
 # Requires scikit-learn and NumPy in the example environment, plus the comparator.
 python examples/digits_release_task.py digits-release-attempt
-python -m model_forensics.release_compare digits-release-attempt/input.json
+python -m prediction_diff.release_compare digits-release-attempt/input.json
 ```
 
 Use a new output directory for each attempt. Existing paths are rejected before

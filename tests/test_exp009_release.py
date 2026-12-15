@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from model_forensics.exp009_data import Banking77Record, content_id_for_record
-from model_forensics.exp009_release import (
+from prediction_diff.exp009_data import Banking77Record, content_id_for_record
+from prediction_diff.exp009_release import (
     build_clean_release_slots,
     build_symmetric_label_swap_candidate,
     changed_slot_ids,

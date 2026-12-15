@@ -11,7 +11,7 @@ Python 3.12 or later, from a checkout of this repository:
 
 ```bash
 python -m pip install .
-mrf-import policy.json predictions.csv investigation
+prediction-diff import policy.json predictions.csv investigation
 ```
 
 `investigation` must not already exist. Open `investigation/index.html` in your
@@ -148,7 +148,7 @@ the report and source files contain them.
 To regenerate the report from validated records:
 
 ```bash
-python -m model_forensics.investigation_report investigation reopened.html
+python -m prediction_diff.investigation_report investigation reopened.html
 ```
 
 The importer does not add input previews. The report still supports prediction
@@ -191,7 +191,7 @@ This two-case synthetic example demonstrates the interface; it is not research
 evidence. From a checkout with MRF installed:
 
 ```sh
-mrf-import examples/initial_comparison/policy.json examples/initial_comparison/predictions.csv initial-review
+prediction-diff import examples/initial_comparison/policy.json examples/initial_comparison/predictions.csv initial-review
 ```
 
 Open `initial-review/index.html`. The candidate fails the declared policy, one

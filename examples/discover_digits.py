@@ -1,4 +1,4 @@
-"""Write the raw pixels of the digits test images as an embeddings CSV for mrf-discover.
+"""Write the raw pixels of the digits test images as an embeddings CSV for prediction-diff discover.
 
     python examples/discover_digits.py examples/slice_finder digits-embeddings.csv
 

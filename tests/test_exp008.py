@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from collections import Counter
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp008 import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp008 import (
     EXP008_CHANGES_PER_SHARD,
     EXP008_NUISANCE_SOURCE_QUOTAS,
     EXP008_RECORDS_PER_SHARD,
@@ -15,7 +15,7 @@ from model_forensics.exp008 import (
     derive_exp008_world_seed,
     summarize_exp008_interventions,
 )
-from model_forensics.task import EXP003D_SLICE_IDS, TARGET_SLICE_ID
+from prediction_diff.task import EXP003D_SLICE_IDS, TARGET_SLICE_ID
 
 
 def test_exp008_config_freezes_model_and_behavioral_thresholds() -> None:

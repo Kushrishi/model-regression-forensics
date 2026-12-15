@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.task import EXP006_SHARD_IDS
+from prediction_diff.task import EXP006_SHARD_IDS
 
 
 def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:

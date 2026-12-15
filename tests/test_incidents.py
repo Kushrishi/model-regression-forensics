@@ -10,8 +10,8 @@ import sys
 import pytest
 from pydantic import ValidationError
 
-from model_forensics.artifact_verify import read_map, references, verify_payloads
-from model_forensics.incidents import Incident, Ledger, Truth, decision_metrics, digest, summarize
+from prediction_diff.artifact_verify import read_map, references, verify_payloads
+from prediction_diff.incidents import Incident, Ledger, Truth, decision_metrics, digest, summarize
 
 
 def artifact(name):
@@ -215,7 +215,7 @@ def test_cli_no_clobber_and_replay(tmp_path):
     source = tmp_path / "input.json"
     source.write_text(json.dumps(payload()))
     out = tmp_path / "report.json"
-    cmd = [sys.executable, "-m", "model_forensics.incidents", str(source), "--out", str(out)]
+    cmd = [sys.executable, "-m", "prediction_diff.incidents", str(source), "--out", str(out)]
     assert subprocess.run(cmd, capture_output=True).returncode == 0
     first = out.read_bytes()
     assert subprocess.run(cmd, capture_output=True).returncode == 2
@@ -260,7 +260,7 @@ def test_payload_identity_and_cli(tmp_path):
     command = [
         sys.executable,
         "-m",
-        "model_forensics.incidents",
+        "prediction_diff.incidents",
         str(source),
         "--artifact-map",
         str(mapping),
@@ -347,7 +347,7 @@ def test_payload_symlink_and_fifo(tmp_path):
 
 
 def test_payload_budgets_and_map(tmp_path, monkeypatch):
-    import model_forensics.artifact_verify as verifier
+    import prediction_diff.artifact_verify as verifier
 
     ledger, paths = payload_files(tmp_path)
     monkeypatch.setattr(verifier, "MAX_FILE_BYTES", 1)

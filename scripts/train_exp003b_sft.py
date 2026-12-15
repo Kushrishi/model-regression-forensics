@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import argparse
 
-from model_forensics.config import load_experiment_config
-from model_forensics.training import train_lora_sft_run
+from prediction_diff.config import load_experiment_config
+from prediction_diff.training import train_lora_sft_run
 
 
 def parse_args() -> argparse.Namespace:

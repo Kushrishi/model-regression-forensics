@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-import model_forensics.workflow_evaluation as workflow
-from model_forensics.workflow_evaluation import audit, prepare
+import prediction_diff.workflow_evaluation as workflow
+from prediction_diff.workflow_evaluation import audit, prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 

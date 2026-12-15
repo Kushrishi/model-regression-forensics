@@ -7,9 +7,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.inference import file_sha256
-from model_forensics.task import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.inference import file_sha256
+from prediction_diff.task import (
     EXP005_SHARD_IDS,
     Exp003TaskExample,
     build_exp005_data,

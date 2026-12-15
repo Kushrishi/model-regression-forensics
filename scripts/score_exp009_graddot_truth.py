@@ -4,14 +4,14 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.exp009_candidates import build_opaque_candidate_manifests
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_candidates import build_opaque_candidate_manifests
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_pilot_states import build_pilot_state_bundle
-from model_forensics.exp009_release import build_clean_release_slots
+from prediction_diff.exp009_pilot_states import build_pilot_state_bundle
+from prediction_diff.exp009_release import build_clean_release_slots
 
 
 def main() -> None:

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from model_forensics.exp009_m4_authorization import verify_authorization
+from prediction_diff.exp009_m4_authorization import verify_authorization
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import argparse
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp008 import EXP008_SHARD_IDS
-from model_forensics.training import train_lora_sft_run
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp008 import EXP008_SHARD_IDS
+from prediction_diff.training import train_lora_sft_run
 
 RESTORATION_SPLITS = tuple(f"restoration_{candidate_id}_train" for candidate_id in EXP008_SHARD_IDS)
 

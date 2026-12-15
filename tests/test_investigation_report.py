@@ -3,9 +3,9 @@ from html.parser import HTMLParser
 
 import pytest
 
-from model_forensics.investigation import run_investigation
-from model_forensics.investigation_report import render, reopen
-from model_forensics.release_compare import Case, Prediction, Slice
+from prediction_diff.investigation import run_investigation
+from prediction_diff.investigation_report import render, reopen
+from prediction_diff.release_compare import Case, Prediction, Slice
 
 
 def attempt(path):
@@ -63,7 +63,7 @@ def test_previews_are_escaped_and_case_outcomes_are_explicit(tmp_path):
 
 
 def test_unknown_preview_case_and_invalid_pixels_rejected(tmp_path):
-    from model_forensics.case_previews import previews
+    from prediction_diff.case_previews import previews
 
     path = tmp_path / "case_inputs.json"
     path.write_text(json.dumps({"unknown": {"text": "x"}}))

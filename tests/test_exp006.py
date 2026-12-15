@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-import model_forensics.task as task
-from model_forensics.task import (
+import prediction_diff.task as task
+from prediction_diff.task import (
     EXP006_FROZEN_SEED,
     EXP006_LABEL_CHANGES_PER_SHARD,
     EXP006_MAX_WORLD_ATTEMPTS,

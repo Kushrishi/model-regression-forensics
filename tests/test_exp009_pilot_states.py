@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from model_forensics.exp009_pilot_states import (
+from prediction_diff.exp009_pilot_states import (
     EXPECTED_BASELINE_SHA256,
     EXPECTED_COMPOSITE_SHA256,
     STATES,

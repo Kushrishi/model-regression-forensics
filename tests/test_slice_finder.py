@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.slice_finder import (
+from prediction_diff.slice_finder import (
     _upper_tail,
     enumerate_slices,
     find_regressed_slices,
@@ -105,7 +105,7 @@ def test_command_line_on_example(tmp_path):
         [
             sys.executable,
             "-m",
-            "model_forensics.slice_finder",
+            "prediction_diff.slice_finder",
             str(example / "policy.json"),
             str(example / "predictions.csv"),
             str(example / "metadata.csv"),
@@ -132,7 +132,7 @@ def test_import_writes_markdown_summary_and_gate(tmp_path):
         [
             sys.executable,
             "-m",
-            "model_forensics.import_predictions",
+            "prediction_diff.import_predictions",
             str(example / "policy.json"),
             str(example / "predictions.csv"),
             str(tmp_path / "report"),

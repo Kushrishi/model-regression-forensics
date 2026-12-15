@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp008 import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp008 import (
     EXP008_CHANGES_PER_SHARD,
     EXP008_FROZEN_MANIFEST_SHA256,
     EXP008_FROZEN_SEED,
@@ -19,15 +19,15 @@ from model_forensics.exp008 import (
     exp008_internal_examples_sha256,
     summarize_exp008_interventions,
 )
-from model_forensics.lineage import ArtifactChange, LineageManifest
-from model_forensics.task import (
+from prediction_diff.lineage import ArtifactChange, LineageManifest
+from prediction_diff.task import (
     select_exp003_shard,
     sft_examples_sha256,
     write_sft_jsonl,
 )
 
 _PUBLIC_FIELDS = frozenset({"example_id", "prompt", "response"})
-_MANIFEST_PATH = Path("src/model_forensics/data/exp008_frozen_worlds.json")
+_MANIFEST_PATH = Path("src/prediction_diff/data/exp008_frozen_worlds.json")
 
 
 def _sha256(path: Path) -> str:

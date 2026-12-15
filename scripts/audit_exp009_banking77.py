@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     BANKING77_SOURCE_REVISION,
     BANKING77_TRAIN_SHA256,
     build_development_partition,

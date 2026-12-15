@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.exp009_stage_b import (
+from prediction_diff.exp009_stage_b import (
     ALL_STATES,
     EXPECTED_BASELINE_SHA256,
     EXPECTED_COMPOSITE_SHA256,

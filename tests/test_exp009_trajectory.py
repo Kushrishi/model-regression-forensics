@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from model_forensics.exp009_data import Banking77Record, content_id_for_record
-from model_forensics.exp009_trajectory import (
+from prediction_diff.exp009_data import Banking77Record, content_id_for_record
+from prediction_diff.exp009_trajectory import (
     TRAJECTORY_NAMESPACE,
     build_stable_training_slots,
     derive_trajectory_seeds,

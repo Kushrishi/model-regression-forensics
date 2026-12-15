@@ -6,14 +6,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.diagnose import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.diagnose import (
     RegressionCase,
     rank_candidates_changed_lexical_overlap,
     rank_candidates_lexical_overlap,
 )
-from model_forensics.lineage import ArtifactChange, LineageManifest
-from model_forensics.task import (
+from prediction_diff.lineage import ArtifactChange, LineageManifest
+from prediction_diff.task import (
     EXP003_LABEL_CHANGES_PER_SHARD,
     EXP003_RECORDS_PER_SHARD,
     EXP003_SHARD_IDS,

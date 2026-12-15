@@ -1,7 +1,7 @@
 # Find which groups of cases got worse
 
 Declared limits answer "did the groups I named stay within their limits?". They
-cannot point at a group you did not think to name. `mrf-slices` searches every
+cannot point at a group you did not think to name. `prediction-diff slices` searches every
 group that your per-case metadata defines and reports the ones where the candidate
 is shown to be less accurate than the baseline, while keeping the chance of any
 false report at 5%.
@@ -17,7 +17,7 @@ digits-1337,2,288,7
 ```
 
 ```bash
-mrf-slices policy.json predictions.csv metadata.csv --json groups.json
+prediction-diff slices policy.json predictions.csv metadata.csv --json groups.json
 ```
 
 It prints a Markdown table and, with `--json`, the full result including the IDs of

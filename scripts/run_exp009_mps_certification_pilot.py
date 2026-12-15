@@ -3,23 +3,23 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from model_forensics.exp009_classifier import (
+from prediction_diff.exp009_classifier import (
     Exp009ClassifierPilotConfig,
     select_device,
 )
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_pilot_states import (
+from prediction_diff.exp009_pilot_states import (
     STATES,
     TARGET_A,
     TARGET_B,
     build_pilot_state_bundle,
 )
-from model_forensics.exp009_release import build_clean_release_slots
-from model_forensics.exp009_release_training import (
+from prediction_diff.exp009_release import build_clean_release_slots
+from prediction_diff.exp009_release_training import (
     train_versioned_classifier_pilot,
     versioned_release_preflight,
 )

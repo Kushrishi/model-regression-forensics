@@ -11,7 +11,7 @@ baseline is a reference, not automatically an acceptable deployment.
 
 For example, a classifier adding a new intent may need to retain its old intents
 and meet a minimum accuracy on the new intent. Add `minimum_accuracy` to that
-slice in the JSON policy consumed by `mrf-import`:
+slice in the JSON policy consumed by `prediction-diff import`:
 
 ```json
 {
@@ -34,7 +34,7 @@ relative-drop-only behavior.
 From an installed checkout:
 
 ```bash
-mrf-import examples/release_acceptance/policy.json \
+prediction-diff import examples/release_acceptance/policy.json \
   examples/release_acceptance/predictions.csv /tmp/release-acceptance
 ```
 

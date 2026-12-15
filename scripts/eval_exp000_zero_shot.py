@@ -6,8 +6,8 @@ import random
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.inference import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.inference import (
     EvalInput,
     GenerationRecord,
     file_sha256,

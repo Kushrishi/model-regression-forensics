@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
+from prediction_diff.config import load_experiment_config
 
 
 def test_exp006_config_freezes_model_training_and_evaluation_protocol() -> None:

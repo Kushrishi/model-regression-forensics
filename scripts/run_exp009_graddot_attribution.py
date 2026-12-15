@@ -6,34 +6,34 @@ import json
 import subprocess
 from pathlib import Path
 
-from model_forensics.exp009_attribution import (
+from prediction_diff.exp009_attribution import (
     aggregate_candidate_suspiciousness,
     rank_candidate_scores,
     target_pair_margin_summary,
 )
-from model_forensics.exp009_candidates import candidate_slots_from_manifest
-from model_forensics.exp009_classifier import (
+from prediction_diff.exp009_candidates import candidate_slots_from_manifest
+from prediction_diff.exp009_classifier import (
     Exp009ClassifierPilotConfig,
     label_vocabulary,
     select_device,
     validate_frozen_development_partition,
 )
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_graddot import (
+from prediction_diff.exp009_graddot import (
     last_layer_grad_dot_influence,
     suspiciousness_from_influence,
 )
-from model_forensics.exp009_pilot_states import (
+from prediction_diff.exp009_pilot_states import (
     EXPECTED_COMPOSITE_SHA256,
     TARGET_A,
     TARGET_B,
 )
-from model_forensics.exp009_release import Exp009ReleaseSlot, release_sha256
-from model_forensics.exp009_release_training import validate_release_alignment
+from prediction_diff.exp009_release import Exp009ReleaseSlot, release_sha256
+from prediction_diff.exp009_release_training import validate_release_alignment
 
 
 def _git_sha() -> str:

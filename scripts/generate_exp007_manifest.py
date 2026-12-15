@@ -12,14 +12,14 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
 
-from model_forensics.exp007 import (
+from prediction_diff.exp007 import (
     EXP007_FROZEN_SEED,
     EXP007_MAX_PAIRWISE_CHANGED_OVERLAP,
     EXP007_ROLE_IDS,
     EXP007_TARGET_DOSES,
     derive_exp007_world_seed,
 )
-from model_forensics.task import (
+from prediction_diff.task import (
     _TRAIN_MATERIALS,
     EXP003_SLOT_IDS,
     TARGET_SLICE_ID,
@@ -387,7 +387,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--output",
-        default="src/model_forensics/data/exp007_frozen_worlds.json",
+        default="src/prediction_diff/data/exp007_frozen_worlds.json",
     )
     args = parser.parse_args()
 

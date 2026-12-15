@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from model_forensics.task import (
+from prediction_diff.task import (
     EXP001_CHANGED_SHARD_IDS,
     EXP001_CONTROL_SLICE_ID,
     EXP001_SHARD_BY_SLICE,

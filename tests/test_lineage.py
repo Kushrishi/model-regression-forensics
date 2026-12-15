@@ -1,6 +1,6 @@
 import pytest
 
-from model_forensics.lineage import ArtifactChange, DiagnosticManifest, LineageManifest
+from prediction_diff.lineage import ArtifactChange, DiagnosticManifest, LineageManifest
 
 
 def _manifest() -> LineageManifest:

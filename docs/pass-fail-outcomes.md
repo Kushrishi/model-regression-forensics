@@ -7,7 +7,7 @@ did the generated code pass its test. The question is the same. Which cases went
 from pass to fail, which went the other way, and did some group lose more than
 chance explains?
 
-`mrf-outcomes` converts one table of outcomes into the inputs every other tool
+`prediction-diff outcomes` converts one table of outcomes into the inputs every other tool
 reads. In their reports, "accuracy" then means pass rate.
 
 ## Run it
@@ -27,10 +27,10 @@ rubric grade with `--pass-at 4`, or a reciprocal rank with `--pass-at 0.1` for
 "in the top ten".
 
 ```bash
-mrf-outcomes outcomes.csv inputs                 # writes inputs/policy.json and inputs/predictions.csv
-mrf-import inputs/policy.json inputs/predictions.csv report --fail-on violation
-mrf-slices inputs/policy.json inputs/predictions.csv metadata.csv
-mrf-discover inputs/policy.json inputs/predictions.csv --texts queries.csv
+prediction-diff outcomes outcomes.csv inputs                 # writes inputs/policy.json and inputs/predictions.csv
+prediction-diff import inputs/policy.json inputs/predictions.csv report --fail-on violation
+prediction-diff slices inputs/policy.json inputs/predictions.csv metadata.csv
+prediction-diff discover inputs/policy.json inputs/predictions.csv --texts queries.csv
 ```
 
 `--max-drop 0.01` sets the largest acceptable pass-rate drop over all cases (the
@@ -81,10 +81,10 @@ claim texts left out (they are CC BY-NC), are in
 ```bash
 pip install numpy nltk
 python examples/search_outcomes.py run --change stemming      # or --change short-index
-mrf-outcomes run/outcomes.csv run/inputs
-mrf-import run/inputs/policy.json run/inputs/predictions.csv run/report
-mrf-slices run/inputs/policy.json run/inputs/predictions.csv run/metadata.csv
-mrf-discover run/inputs/policy.json run/inputs/predictions.csv --texts run/texts.csv
+prediction-diff outcomes run/outcomes.csv run/inputs
+prediction-diff import run/inputs/policy.json run/inputs/predictions.csv run/report
+prediction-diff slices run/inputs/policy.json run/inputs/predictions.csv run/metadata.csv
+prediction-diff discover run/inputs/policy.json run/inputs/predictions.csv --texts run/texts.csv
 ```
 
 ## What it does not do

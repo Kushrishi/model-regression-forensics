@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from model_forensics.import_predictions import import_predictions
-from model_forensics.investigation_report import reopen
-from model_forensics.release_compare import Comparison, compare_releases
-from model_forensics.repair_compare import RepairComparison, compare_repairs
+from prediction_diff.import_predictions import import_predictions
+from prediction_diff.investigation_report import reopen
+from prediction_diff.release_compare import Comparison, compare_releases
+from prediction_diff.repair_compare import RepairComparison, compare_repairs
 
 EXAMPLE = Path(__file__).parents[1] / "examples/release_acceptance"
 

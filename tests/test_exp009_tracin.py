@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from model_forensics.exp009_graddot import last_layer_grad_dot_influence
-from model_forensics.exp009_tracin import (
+from prediction_diff.exp009_graddot import last_layer_grad_dot_influence
+from prediction_diff.exp009_tracin import (
     LastLayerCheckpointView,
     checkpointed_last_layer_influence,
 )

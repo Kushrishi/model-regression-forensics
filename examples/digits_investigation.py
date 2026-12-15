@@ -19,9 +19,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from model_forensics.investigation import run_investigation
-from model_forensics.investigation_report import render
-from model_forensics.release_compare import Case, Prediction, Slice
+from prediction_diff.investigation import run_investigation
+from prediction_diff.investigation_report import render
+from prediction_diff.release_compare import Case, Prediction, Slice
 
 
 def run(output: Path):

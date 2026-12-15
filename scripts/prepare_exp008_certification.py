@@ -7,16 +7,16 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp008 import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp008 import (
     EXP008_CHANGES_PER_SHARD,
     EXP008_FROZEN_MANIFEST_SHA256,
     EXP008_SHARD_IDS,
     build_exp008_data,
     build_exp008_restoration_train,
 )
-from model_forensics.inference import file_sha256
-from model_forensics.task import Exp003TaskExample
+from prediction_diff.inference import file_sha256
+from prediction_diff.task import Exp003TaskExample
 
 EVAL_DATASETS = (
     "circle_small_eval",

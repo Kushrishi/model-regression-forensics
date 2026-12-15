@@ -68,9 +68,9 @@ def scenario(train, evaluation, seed, output, bundle_root):
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
 
-    from model_forensics.investigation import run_investigation
-    from model_forensics.investigation_report import render
-    from model_forensics.release_compare import Case, Prediction, Slice
+    from prediction_diff.investigation import run_investigation
+    from prediction_diff.investigation_report import render
+    from prediction_diff.release_compare import Case, Prediction, Slice
 
     labels = sorted({r["label"] for r in train})
     new_labels = set(class_order(labels, seed)[:30])

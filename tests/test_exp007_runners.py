@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from model_forensics.exp007 import (
+from prediction_diff.exp007 import (
     EXP007_FROZEN_MANIFEST_SHA256,
     EXP007_SHARD_IDS,
 )

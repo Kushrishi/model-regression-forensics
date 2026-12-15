@@ -45,10 +45,10 @@ Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 
 ```bash
 python -m pip install .
-mrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
+prediction-diff import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
 
-Open `deployment-investigation/index.html`. No training, model download or server is needed. The command also prints the counts, rates and limit results as JSON.
+Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` subcommand: `import`, `slices`, `discover` and `outcomes`. The older `mrf-*` command names and the `model_forensics` import name still work for now. No training, model download or server is needed. The command also prints the counts, rates and limit results as JSON.
 
 **Use it as a CI gate** by adding `--fail-on`. The report is still written; the exit status is 1 when the gate fails:
 
@@ -59,23 +59,23 @@ Open `deployment-investigation/index.html`. No training, model download or serve
 | `violation` | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 
-**Find which groups got worse.** Give a CSV of per-case metadata (source, length, region, anything you log). `mrf-slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
+**Find which groups got worse.** Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
 
 ```bash
-mrf-slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
+prediction-diff slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
 ```
 
-**No metadata? Search groups of similar inputs.** `mrf-discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
+**No metadata? Search groups of similar inputs.** `prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
 
 ```bash
 pip install '.[discover]'
-mrf-discover examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv --texts examples/deployment_comparison/case_inputs.json
+prediction-diff discover examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv --texts examples/deployment_comparison/case_inputs.json
 ```
 
-**Not a classifier? Use pass or fail outcomes.** Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `mrf-outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](docs/pass-fail-outcomes.md)).
+**Not a classifier? Use pass or fail outcomes.** Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `prediction-diff outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](docs/pass-fail-outcomes.md)).
 
 ```bash
-mrf-outcomes outcomes.csv inputs && mrf-import inputs/policy.json inputs/predictions.csv report
+prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/policy.json inputs/predictions.csv report
 ```
 
 **Run it in GitHub Actions.** The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
@@ -110,7 +110,7 @@ A separate study asked whether model-based attribution (Grad-Dot, TracIn) finds 
 
 | Folder | Contents |
 | --- | --- |
-| `src/model_forensics/` | Import, comparison, statistics and report code |
+| `src/prediction_diff/` | Import, comparison, statistics and report code |
 | `examples/` | Runnable examples (deployment comparison, seed reference, repairs) |
 | `docs/` | User guides, metric definitions and the tool comparison |
 | `tests/` | Unit and report tests |
@@ -125,4 +125,4 @@ uv run ruff check .
 uv run pytest
 ```
 
-Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `model_forensics`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
+Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.

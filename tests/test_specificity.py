@@ -1,6 +1,6 @@
 import pytest
 
-from model_forensics.specificity import assess_repairs
+from prediction_diff.specificity import assess_repairs
 
 
 def report(*, passed, baseline="v1", candidate="v2", baseline_accuracy=1.0):

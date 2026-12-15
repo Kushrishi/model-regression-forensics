@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from model_forensics.investigation import run_investigation
-from model_forensics.release_compare import Case, Prediction, Slice
+from prediction_diff.investigation import run_investigation
+from prediction_diff.release_compare import Case, Prediction, Slice
 
 
 def spec():

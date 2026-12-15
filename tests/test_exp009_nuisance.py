@@ -4,12 +4,12 @@ from collections import defaultdict
 
 import pytest
 
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     Banking77Record,
     DevelopmentPartition,
     content_id_for_record,
 )
-from model_forensics.exp009_nuisance import (
+from prediction_diff.exp009_nuisance import (
     build_balanced_cross_intent_refresh,
     combine_disjoint_release_changes,
     duplicate_model_content_profile,
@@ -18,7 +18,7 @@ from model_forensics.exp009_nuisance import (
     rank_nuisance_pairs_v2,
     select_disjoint_nuisance_pairs,
 )
-from model_forensics.exp009_release import (
+from prediction_diff.exp009_release import (
     build_clean_release_slots,
     changed_slot_ids,
     restore_release_slots,

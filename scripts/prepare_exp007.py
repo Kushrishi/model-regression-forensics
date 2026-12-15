@@ -8,8 +8,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp007 import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp007 import (
     EXP007_CALIBRATION_MATERIALS,
     EXP007_CERTIFICATION_MATERIALS,
     EXP007_CHANGES_PER_SHARD,
@@ -21,8 +21,8 @@ from model_forensics.exp007 import (
     build_exp007_data,
     build_exp007_plan,
 )
-from model_forensics.lineage import ArtifactChange, LineageManifest
-from model_forensics.task import (
+from prediction_diff.lineage import ArtifactChange, LineageManifest
+from prediction_diff.task import (
     TARGET_SLICE_ID,
     build_exp003d_explicit_policy_data,
     select_exp003_shard,

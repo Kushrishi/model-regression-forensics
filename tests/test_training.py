@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from model_forensics.training import (
+from prediction_diff.training import (
     SFTExample,
     encode_sft_example,
     load_sft_examples,
@@ -83,8 +83,8 @@ def test_load_sft_examples_reads_prepared_schema(tmp_path) -> None:
 
 
 def test_train_lora_sft_run_rejects_missing_prepared_split(tmp_path) -> None:
-    from model_forensics.config import load_experiment_config
-    from model_forensics.training import train_lora_sft_run
+    from prediction_diff.config import load_experiment_config
+    from prediction_diff.training import train_lora_sft_run
 
     with pytest.raises(FileNotFoundError, match="prepare_exp001.py"):
         train_lora_sft_run(

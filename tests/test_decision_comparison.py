@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.decision_comparison import compare_decision_paths, ordinary_diff
+from prediction_diff.decision_comparison import compare_decision_paths, ordinary_diff
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,7 +74,7 @@ def test_exhaustive_three_case_policies_against_ordinary_diff():
     """Exercise every pair of three-label prediction vectors, keyed in reverse order."""
     from itertools import product
 
-    from model_forensics.release_compare import Comparison, compare_releases
+    from prediction_diff.release_compare import Comparison, compare_releases
 
     policy = {
         "cases": [{"case_id": str(i), "expected": label} for i, label in enumerate("aba")],

@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from model_forensics.exp008 import (
+from prediction_diff.exp008 import (
     EXP008_FROZEN_SEED,
     EXP008_SHARD_IDS,
     EXP008_WORLD_COUNT,
@@ -14,7 +14,7 @@ from model_forensics.exp008 import (
     exp008_internal_examples_sha256,
     summarize_exp008_interventions,
 )
-from model_forensics.task import sft_examples_sha256
+from prediction_diff.task import sft_examples_sha256
 
 
 def _file_sha256(path: Path) -> str:

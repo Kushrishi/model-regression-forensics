@@ -14,7 +14,7 @@ retains both, evaluates each slice's declared tolerance and identifies its input
 From a checkout with the package installed:
 
 ```sh
-python -m model_forensics.release_compare examples/release_comparison.json
+python -m prediction_diff.release_compare examples/release_comparison.json
 ```
 
 Exit status is 0 when all declared tolerances pass, 1 for a reported regression,

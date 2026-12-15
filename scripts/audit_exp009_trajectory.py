@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.exp009_data import build_development_partition, load_banking77_train
-from model_forensics.exp009_trajectory import (
+from prediction_diff.exp009_data import build_development_partition, load_banking77_train
+from prediction_diff.exp009_trajectory import (
     build_stable_training_slots,
     trajectory_manifest,
 )

@@ -39,7 +39,7 @@ correctly retained ambiguity between the two repairs.
 ## Reopen retained results
 
 ```sh
-python -m model_forensics.investigation_report ./digits-investigation ./reopened.html
+python -m prediction_diff.investigation_report ./digits-investigation ./reopened.html
 ```
 
 The renderer recomputes comparisons from `plan.json` and indexed execution files.
@@ -56,7 +56,7 @@ runner does not enforce timeouts or retry failed functions.
 
 ## Integrate a model
 
-`model_forensics.investigation.run_investigation` accepts explicit Python
+`prediction_diff.investigation.run_investigation` accepts explicit Python
 functions returning `Prediction` records. Supply cases, slices, baseline,
 candidate, named repair functions and declared changes. Every function must
 predict exactly the same case IDs. Completed execution files remain available if

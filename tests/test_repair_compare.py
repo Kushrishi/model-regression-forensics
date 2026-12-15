@@ -5,9 +5,9 @@ import sys
 
 import pytest
 
-from model_forensics.release_compare import Comparison, compare_releases
-from model_forensics.repair_compare import RepairComparison, compare_repairs
-from model_forensics.specificity import assess_repairs
+from prediction_diff.release_compare import Comparison, compare_releases
+from prediction_diff.repair_compare import RepairComparison, compare_repairs
+from prediction_diff.specificity import assess_repairs
 
 
 def record(candidate="regressed", repaired=False):
@@ -88,7 +88,7 @@ def test_full_saved_prediction_workflow_and_cli(tmp_path):
     path = tmp_path / "repairs.json"
     path.write_text(json.dumps(value))
     completed = subprocess.run(
-        [sys.executable, "-m", "model_forensics.repair_compare", str(path)],
+        [sys.executable, "-m", "prediction_diff.repair_compare", str(path)],
         capture_output=True,
         text=True,
         check=True,
@@ -97,7 +97,7 @@ def test_full_saved_prediction_workflow_and_cli(tmp_path):
     value["repairs"]["restore-input-order"]["slices"][0]["maximum_accuracy_drop"] = 1.0
     path.write_text(json.dumps(value))
     rejected = subprocess.run(
-        [sys.executable, "-m", "model_forensics.repair_compare", str(path)],
+        [sys.executable, "-m", "prediction_diff.repair_compare", str(path)],
         capture_output=True,
         text=True,
     )

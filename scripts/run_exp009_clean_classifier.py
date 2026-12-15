@@ -4,12 +4,12 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.exp009_classifier import (
+from prediction_diff.exp009_classifier import (
     Exp009ClassifierPilotConfig,
     classifier_preflight,
     train_clean_classifier_pilot,
 )
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,

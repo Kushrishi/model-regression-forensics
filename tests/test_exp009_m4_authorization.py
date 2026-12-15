@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 
-from model_forensics.exp009_m4_authorization import (
+from prediction_diff.exp009_m4_authorization import (
     PROTOCOL_PATHS,
     REQUEST_PATH,
     verify_authorization,

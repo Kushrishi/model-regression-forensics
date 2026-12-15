@@ -66,7 +66,7 @@ the whole directory if you need future readback; a screenshot or aggregate alone
 is insufficient. The saved HTML can be regenerated without training:
 
 ```bash
-python -m model_forensics.investigation_report \
+python -m prediction_diff.investigation_report \
   /tmp/banking-investigation/investigation \
   /tmp/banking-investigation/reopened.html
 ```

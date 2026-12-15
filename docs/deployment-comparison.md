@@ -13,7 +13,7 @@ From the repository root, with Python 3.12 or later:
 
 ```bash
 python -m pip install .
-mrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
+prediction-diff import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
 
 Open `deployment-investigation/index.html`. The candidate meets the declared policy with the same overall accuracy as the baseline. The report opens on the eight changed cases. Filter to regressions to see the three previously correct answers that became wrong. No repair predictions were supplied.
@@ -22,7 +22,7 @@ Optional text previews can be added without running a model:
 
 ```bash
 python -c "import shutil; shutil.copyfile('examples/deployment_comparison/case_inputs.json', 'deployment-investigation/case_inputs.json')"
-python -m model_forensics.investigation_report deployment-investigation deployment-investigation/inspection.html
+python -m prediction_diff.investigation_report deployment-investigation deployment-investigation/inspection.html
 ```
 
 Open `inspection.html` to inspect the corresponding Banking77 messages and export
@@ -112,7 +112,7 @@ ordinary count-based diff. The latter does not call MRF's slice comparator or
 repair assessor:
 
 ```bash
-python -m model_forensics.decision_comparison examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv decision-comparison
+python -m prediction_diff.decision_comparison examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv decision-comparison
 ```
 
 The fresh output directory retains exact source bytes/hashes and

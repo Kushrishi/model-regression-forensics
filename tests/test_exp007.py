@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-import model_forensics.exp007 as exp007
-from model_forensics.exp007 import (
+import prediction_diff.exp007 as exp007
+from prediction_diff.exp007 import (
     EXP007_CALIBRATION_MATERIALS,
     EXP007_CALIBRATION_WORLD_COUNT,
     EXP007_CERTIFICATION_MATERIALS,
@@ -24,7 +24,7 @@ from model_forensics.exp007 import (
     build_exp007_restoration_train,
     derive_exp007_world_seed,
 )
-from model_forensics.task import EXP003_SLOT_IDS, TARGET_SLICE_ID
+from prediction_diff.task import EXP003_SLOT_IDS, TARGET_SLICE_ID
 
 EXPECTED_MANIFEST_SHA256 = "a6c5be745c5f4f4a97db7bf882651591886d25a0f125d967a147b861b19bdc28"
 COLORS = ("amber", "blue", "green", "violet")

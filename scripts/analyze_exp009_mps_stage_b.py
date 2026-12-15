@@ -5,7 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from model_forensics.exp009_stage_b import analyze_stage_b
+from prediction_diff.exp009_stage_b import analyze_stage_b
 
 
 def _git_sha() -> str:

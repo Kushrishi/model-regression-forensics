@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from model_forensics.exp009_classifier import (
+from prediction_diff.exp009_classifier import (
     EXP009_PILOT_MODEL_NAME,
     EXP009_PILOT_MODEL_REVISION,
     Exp009ClassifierPilotConfig,
@@ -15,7 +15,7 @@ from model_forensics.exp009_classifier import (
     development_partition_sha256,
     token_length_audit,
 )
-from model_forensics.exp009_data import Banking77Record, DevelopmentPartition, content_id_for_record
+from prediction_diff.exp009_data import Banking77Record, DevelopmentPartition, content_id_for_record
 
 
 def _record(label: str, text: str) -> Banking77Record:

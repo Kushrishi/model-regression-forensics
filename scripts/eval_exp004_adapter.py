@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import argparse
 
-from model_forensics.config import load_experiment_config
-from model_forensics.inference import evaluate_lora_adapter_run
+from prediction_diff.config import load_experiment_config
+from prediction_diff.inference import evaluate_lora_adapter_run
 
 EVAL_SPLITS = {
     "circle_small": "circle_small_eval",
