@@ -167,7 +167,7 @@ def summary(args: argparse.Namespace) -> None:
                 "answers_changed": changed,
                 "no_answer": no_answer,
                 "groups_searched": discover.get("groups_enumerated"),
-                "groups_found_worse": len(discover.get("regressed_slices", [])),
+                "groups_found_worse": len(discover["regressed_groups"]),
                 "helm_exact_match_disagreements": provenance["helm_exact_match_disagreements"],
             }
         )
