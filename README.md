@@ -8,7 +8,7 @@
 
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Limits for a medical update](docs/medical-change-plans.md) · [Comparison with other tools](docs/comparison.md)
 
 ![A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.](docs/assets/overview.png)
 
@@ -36,6 +36,8 @@ A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the
 - **Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed.** Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
 
 - **A second test on 966 melanomas from two other hospitals** ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
+
+Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
 
 Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 

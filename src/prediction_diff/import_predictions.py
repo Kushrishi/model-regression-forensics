@@ -138,6 +138,17 @@ def gate_failed(candidate: dict, gate: str) -> bool:
 EVIDENCE_WORDS = {"met": "shown met", "not_met": "shown violated", "inconclusive": "inconclusive"}
 
 
+def plan_lines(candidate: dict) -> list[str]:
+    """Plan-review notes as Markdown list items; none for older reports."""
+    review = candidate.get("plan_review") or {}
+    notes = review.get("notes", [])
+    if not notes:
+        return []
+    weak = [str(item["name"]) for item in review["groups_below_threshold_without_minimum"]]
+    names = f" Groups: {', '.join(weak[:5])}{', ...' if len(weak) > 5 else ''}." if weak else ""
+    return [f"- **Plan review:** {' '.join(notes)}{names}"]
+
+
 def markdown_summary(report: dict, gate: str, limit: int = 20) -> str:
     """A short Markdown result for a pull request comment or CI job summary."""
     candidate = report.get("candidate", report.get("regressed"))
@@ -158,6 +169,7 @@ def markdown_summary(report: dict, gate: str, limit: int = 20) -> str:
         f"violated, {len(evidence['inconclusive'])} inconclusive "
         f"(of {evidence['declared_limits']})",
         f"- **Gate:** `--fail-on {gate}` {'failed' if failed else 'passed'}",
+        *plan_lines(candidate),
         "",
         "| Limit | Cases | Accuracy | Result |",
         "| --- | ---: | --- | --- |",
