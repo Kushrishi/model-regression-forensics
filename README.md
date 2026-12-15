@@ -49,7 +49,7 @@ Model vendors replace dated snapshots of their models. Using Stanford CRFM's pub
 - Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit. Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
 - Answers moved far more than accuracy. The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
 - The other four 1-point limits were met, though claude-instant-v1 and claude-instant-1.2 gave the same letter on all 1,000 questions, so that pair likely compares one model with itself. Details: [docs/vendor-updates-medqa.md](docs/vendor-updates-medqa.md).
-- **A second plan settled it.** On 1,089 medical MMLU questions, fixed in advance ([protocol](examples/helm_medical_updates/PROTOCOL.md)), the same Flash update lost 8.5 points (95% interval −11.1 to −6.1), mostly in college biology and professional medicine. Reruns of the same model with no update changed none of 6,000 answers, so the changed answers in every update are the update's doing. Details: [docs/vendor-updates-medical.md](docs/vendor-updates-medical.md).
+- A second plan settled it. On 1,089 medical MMLU questions, fixed in advance ([protocol](examples/helm_medical_updates/PROTOCOL.md)), the same Flash update lost 8.5 points (95% interval −11.1 to −6.1), mostly in college biology and professional medicine. Reruns of the same model with no update changed none of 6,000 answers, so the changed answers in every update are the update's doing. Details: [docs/vendor-updates-medical.md](docs/vendor-updates-medical.md).
 
 ## Try it
 
