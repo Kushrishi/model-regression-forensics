@@ -127,7 +127,7 @@
         "method": "Tango score interval for paired accuracy change"
       },
       "evidence": {"level": 4, "data": "Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison", "plan_fixed_first": true},
-      "limits": ["Exam-style questions, not patient data", "HELM ran each snapshot once, so answer changes with no update are not measured"],
+      "limits": ["Exam-style questions, not patient data", "Settled on 1,089 other medical questions by a second plan: a drop, shown in vendor-update-flash-mmlu"],
       "details": "docs/vendor-updates-medqa.md"
     },
     {
@@ -146,7 +146,7 @@
         "method": "Clopper-Pearson exact interval, questions treated as independent"
       },
       "evidence": {"level": 4, "data": "the same HELM Lite MedQA answers", "plan_fixed_first": true},
-      "limits": ["Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise"],
+      "limits": ["Reruns with no update changed none of 6,000 answers (no-update-control), so the changes are the update's, as far as those reruns show"],
       "details": "docs/vendor-updates-medqa.md"
     },
     {

@@ -117,7 +117,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 3.7 points: largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002 |
 | Uncertainty | 95% interval: −3.7 to 1.3 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. HELM ran each snapshot once, so answer changes with no update are not measured. |
+| Does not show | Exam-style questions, not patient data. Settled on 1,089 other medical questions by a second plan: a drop, shown in vendor-update-flash-mmlu. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flips"></a>
@@ -131,7 +131,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 8.8 %: share of the 1,000 questions that gemini-1.5-flash-001 got right and -002 got wrong (negative flip rate) |
 | Uncertainty | 95% interval: 7.1 to 10.7 % (Clopper-Pearson exact interval, questions treated as independent) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same HELM Lite MedQA answers. Plan fixed before the result was seen. |
-| Does not show | Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise. |
+| Does not show | Reruns with no update changed none of 6,000 answers (no-update-control), so the changes are the update's, as far as those reruns show. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flash-mmlu"></a>
