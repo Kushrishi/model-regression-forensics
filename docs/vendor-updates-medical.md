@@ -13,7 +13,7 @@ change with no update at all.
 Of 21 stored repeats (7 models sent the same MedQA, MedMCQA and HEAD-QA prompts
 in two MedHELM releases), 15 were copies: HELM recorded the same inference time
 for every question. The 6 real reruns (GPT-4o 2024-05-13, GPT-4o mini and
-Llama 3.3 70B, on MedQA and MedMCQA) changed **0 of 6,000 answers** (exact 95%
+Llama 3.3 70B, on MedQA and MedMCQA) changed 0 of 6,000 answers (exact 95%
 interval 0% to 0.06%). At temperature 0 with one output token, these models gave
 the same letter every time, so in these runs an answer that changes is the
 update's doing, not noise.
@@ -39,13 +39,17 @@ changed answers to be tested; 3,133 groups were searched per update.
 This script's scoring agreed with HELM's own `exact_match` on every question of
 every run, so HELM's published scores show the same accuracies.
 
-**Against the control (primary measure):** every update's negative flip rate is
+### Against the control (primary measure)
+
+Every update's negative flip rate is
 above the control's. The lower end of each update's interval (0.4% to 11.6%) is
 above the upper end of the control's: 0.18% for GPT-4o (its own 2,000 rerun
 answers) and 0.06% for the Gemini updates (all 6,000, since the Gemini 1.5 Pro
 repeats were copies).
 
-**Gemini 1.5 Flash 001 to 002.** On MedQA this update could not be checked. On
+### Gemini 1.5 Flash 001 to 002
+
+On MedQA this update could not be checked. On
 these questions it is shown to break the limit: accuracy fell 8.5 points, and
 148 questions the old snapshot answered correctly were now wrong. The drop sits
 in two subjects, both shown violated: college biology fell from 92.4% to 61.8%
@@ -53,7 +57,7 @@ in two subjects, both shown violated: college biology fell from 92.4% to 61.8%
 (−25.0 to −8.3). Clinical knowledge fell 4.2 points (inconclusive); anatomy moved less than a point, and college medicine and medical genetics rose. The group search also
 found 5 groups of similar questions that got worse.
 
-**Pooled with MedQA (2,089 questions):**
+### Pooled with MedQA (2,089 questions)
 
 | Update | Change, points (95% interval) | 1-point limit | Newly wrong | Negative flip rate |
 | --- | --- | --- | --- | --- |
@@ -63,16 +67,16 @@ found 5 groups of similar questions that got worse.
 
 ## What it shows
 
-- **A changed answer is the update's doing.** Reruns with no update changed
+- A changed answer is the update's doing. Reruns with no update changed
   none of 6,000 answers, so the 24 to 243 changed answers per update are not
   run-to-run noise.
-- **An inconclusive check was hiding a real drop.** The Flash update could not
+- An inconclusive check was hiding a real drop. The Flash update could not
   be judged on 1,000 MedQA questions. Checked on 1,089 different medical
   questions under a fixed plan, it lost 8.5 points, concentrated in two
   subjects. A single overall benchmark score would not show where.
-- **Gains can still break answers.** Gemini 1.5 Pro 002 gained 4.3 points but
+- Gains can still break answers. Gemini 1.5 Pro 002 gained 4.3 points but
   got 15 questions wrong that 001 had right.
-- **Two of five limits stay open.** The preview-to-release changes would need
+- Two of five limits stay open. The preview-to-release changes would need
   2,038 and 3,376 questions; these six subjects hold 1,089.
 
 ## What it cannot show

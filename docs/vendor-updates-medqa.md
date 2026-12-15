@@ -32,7 +32,7 @@ on every question of every run.
 
 ## What it shows
 
-- **Answers move far more than accuracy does.** The Gemini 1.5 Flash update
+- Answers move far more than accuracy does. The Gemini 1.5 Flash update
   changed 226 answers and turned 88 right answers wrong (8.8%), while accuracy
   moved by 1.2 points. Even GPT-4o, whose accuracy rose, got 17 questions wrong
   that it had answered correctly before.
