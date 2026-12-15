@@ -79,8 +79,8 @@ candidate,m1,card_lost</pre>
 <pre>case_id,baseline,candidate
 q1,pass,pass
 q2,pass,fail</pre>
-<p>The search example compares a search engine over 5,183 SciFact abstracts with a cheaper version that indexes only each abstract's first three sentences; a query passes when a cited abstract is in the top 10 (<a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
-<p>The optional metadata file has a <code>case_id</code> column and anything else you log per case (source, length, region). It is searched for groups where the candidate lost accuracy. Full details: <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/import-predictions.md">input format</a> and <a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/find-regressed-groups.md">group search</a>.</p>
+<p>The search example compares a search engine over 5,183 SciFact abstracts with a cheaper version that indexes only each abstract's first three sentences; a query passes when a cited abstract is in the top 10 (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
+<p>The optional metadata file has a <code>case_id</code> column and anything else you log per case (source, length, region). It is searched for groups where the candidate lost accuracy. Full details: <a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/import-predictions.md">input format</a> and <a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/find-regressed-groups.md">group search</a>.</p>
 </details>
 </section>
 
@@ -97,12 +97,12 @@ q2,pass,fail</pre>
 <iframe id="report" title="Full Prediction Diff report" sandbox="allow-scripts allow-downloads"></iframe>
 </section>
 
-<footer>Statistics: exact McNemar and Clopper-Pearson tests, Tango score intervals, and a group search with familywise error held at 5% (Tarone's method). Intervals assume independent cases. <a href="https://github.com/Kushrishi/model-regression-forensics">Source and method</a> · MIT License.</footer>
+<footer>Statistics: exact McNemar and Clopper-Pearson tests, Tango score intervals, and a group search with familywise error held at 5% (Tarone's method). Intervals assume independent cases. <a href="https://github.com/Kushrishi/prediction-diff">Source and method</a> · MIT License.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script>
 "use strict";
-const WHEEL = "model_regression_forensics-0.0.1-py3-none-any.whl";
+const WHEEL = "prediction_diff-0.0.1-py3-none-any.whl";
 const EXAMPLE = ["example/policy.json", "example/predictions.csv", "example/metadata.csv"];
 const SEARCH_EXAMPLE = ["example/search-outcomes.csv", "example/search-metadata.csv"];
 const $ = (id) => document.getElementById(id);

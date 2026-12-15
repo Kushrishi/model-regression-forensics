@@ -1,5 +1,5 @@
 [project]
-name = "model-regression-forensics"
+name = "prediction-diff"
 version = "0.0.1"
 description = "Saved-prediction classification-release comparison with portable evidence and explicit repair ambiguity."
 readme = "README.md"

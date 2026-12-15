@@ -6,7 +6,7 @@ authors:
   - family-names: Rishi
     given-names: Kush
     orcid: "https://orcid.org/0009-0005-5799-1268"
-repository-code: "https://github.com/Kushrishi/model-regression-forensics"
+repository-code: "https://github.com/Kushrishi/prediction-diff"
 url: "https://kushrishi.com"
 abstract: "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse."
 license: MIT

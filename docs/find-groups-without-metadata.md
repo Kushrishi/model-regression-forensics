@@ -11,7 +11,7 @@ reporting any group that did not truly get worse is held at 5%.
 From the input texts (CSV with `case_id,text`, or JSON `{case_id: text}`):
 
 ```bash
-pip install 'model-regression-forensics[discover]'   # adds NumPy
+pip install 'prediction-diff[discover]'   # adds NumPy
 mrf-discover policy.json predictions.csv --texts inputs.csv --json groups.json
 ```
 

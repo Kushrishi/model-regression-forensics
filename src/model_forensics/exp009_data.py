@@ -142,7 +142,7 @@ def load_banking77_train(cache_path: str | Path) -> tuple[Banking77Record, ...]:
         target.parent.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(
             BANKING77_TRAIN_URL,
-            headers={"User-Agent": "model-regression-forensics-exp009"},
+            headers={"User-Agent": "prediction-diff-exp009"},
         )
         with urllib.request.urlopen(request, timeout=60) as response:
             payload = response.read()

@@ -1,6 +1,6 @@
 # Prediction Diff
 
-[![CI](https://github.com/Kushrishi/model-regression-forensics/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/model-regression-forensics/actions/workflows/ci.yml)
+[![CI](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/prediction-diff/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 
@@ -71,7 +71,7 @@ mrf-outcomes outcomes.csv inputs && mrf-import inputs/policy.json inputs/predict
 **Run it in GitHub Actions.** The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
 
 ```yaml
-- uses: Kushrishi/model-regression-forensics@main
+- uses: Kushrishi/prediction-diff@main
   with:
     policy: eval/policy.json
     predictions: eval/predictions.csv
@@ -115,4 +115,4 @@ uv run ruff check .
 uv run pytest
 ```
 
-Cite with [CITATION.cff](CITATION.cff). The Python package is named `model-regression-forensics`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
+Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `model_forensics`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
