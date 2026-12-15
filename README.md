@@ -135,3 +135,5 @@ uv run pytest
 ```
 
 Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
+
+Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose).
