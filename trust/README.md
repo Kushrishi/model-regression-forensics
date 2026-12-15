@@ -14,6 +14,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?](#skin-lesion-other-hospitals) | Not shown | Level 4, independent data |
 | [When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?](#vendor-update-flash) | Not shown | Level 4, independent data |
 | [In the same update, did answers change much more than accuracy did?](#vendor-update-flips) | Shown | Level 4, independent data |
+| [On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?](#vendor-update-flash-mmlu) | Shown | Level 4, independent data |
+| [When a model was sent the same medical questions again with no update, did any answers change?](#no-update-control) | Shown | Level 4, independent data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
@@ -131,6 +133,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same HELM Lite MedQA answers. Plan fixed before the result was seen. |
 | Does not show | Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
+
+<a id="vendor-update-flash-mmlu"></a>
+
+## On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?
+
+**Shown.** Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.6% to 74.0%, and 148 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits.
+
+| | |
+| --- | --- |
+| Number | −8.5 points: accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions |
+| Uncertainty | 95% interval: −11.1 to −6.1 points (Tango score interval for paired accuracy change) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects. Plan fixed before the result was seen. |
+| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. |
+| Details | [docs/vendor-updates-medical.md](../docs/vendor-updates-medical.md) |
+
+<a id="no-update-control"></a>
+
+## When a model was sent the same medical questions again with no update, did any answers change?
+
+**Shown.** No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. Changed answers in these updates are the update's doing.
+
+| | |
+| --- | --- |
+| Number | 0.00 %: share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate) |
+| Uncertainty | 95% interval: 0.00 to 0.06 % (Clopper-Pearson exact interval, answers treated as independent) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded. Plan fixed before the result was seen. |
+| Does not show | The reruns used other questions and a different deployment from the updates. Three models, two question sets. |
+| Details | [docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update](../docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update) |
 
 <a id="false-alarms"></a>
 
