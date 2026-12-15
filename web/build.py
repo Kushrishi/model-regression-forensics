@@ -25,7 +25,7 @@ def build(output: Path) -> None:
         [sys.executable, "-m", "pip", "wheel", "--no-deps", "-q", "-w", str(output), str(ROOT)],
         check=True,
     )
-    wheels = list(output.glob("model_regression_forensics-*.whl"))
+    wheels = list(output.glob("prediction_diff-*.whl"))
     page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
     if len(wheels) != 1 or f'const WHEEL = "{wheels[0].name}";' not in page:
         raise SystemExit("web/index.html WHEEL constant does not match the built wheel")

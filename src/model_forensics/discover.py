@@ -32,7 +32,7 @@ by a truncated SVD: deterministic, no model download. Better embeddings (a
 sentence encoder, an image model, the classifier's own penultimate layer) can
 be passed in instead, as a CSV of ``case_id`` plus numeric columns.
 
-Requires NumPy (``pip install model-regression-forensics[discover]``).
+Requires NumPy (``pip install prediction-diff[discover]``).
 Cases are treated as independent; near-duplicate inputs make results too
 optimistic.
 """
@@ -65,7 +65,7 @@ def _numpy():
         import numpy
     except ImportError as error:  # pragma: no cover - exercised only without numpy
         raise SystemExit(
-            "mrf-discover needs NumPy: pip install 'model-regression-forensics[discover]'"
+            "mrf-discover needs NumPy: pip install 'prediction-diff[discover]'"
         ) from error
     return numpy
 
