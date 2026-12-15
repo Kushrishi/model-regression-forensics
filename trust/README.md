@@ -10,6 +10,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [In the same example, can any of the 77 per-intent limits be confirmed?](#per-intent-limits) | Not shown | Level 2, development data |
 | [When a skin-lesion classifier was retrained on twice the data, could the test set show that no patient group got worse?](#skin-lesion-plan) | Not shown | Level 3, held-out data |
 | [In the same update, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma) | Unclear | Level 3, held-out data |
+| [On melanomas from two other hospitals, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma-outside) | Shown | Level 4, independent data |
+| [Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?](#skin-lesion-other-hospitals) | Not shown | Level 4, independent data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
@@ -71,6 +73,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): the same HAM10000 comparison, 123 test melanomas. Plan fixed before the result was seen. |
 | Does not show | Says the test set is too small to tell, not that melanoma got worse. |
 | Details | [docs/medical-device-update.md](../docs/medical-device-update.md) |
+
+<a id="skin-lesion-melanoma-outside"></a>
+
+## On melanomas from two other hospitals, is a melanoma accuracy drop of more than 5 points ruled out?
+
+**Shown.** Yes. On 966 melanomas from BCN20000 and ISIC 2020, version 2 found 12.5% against version 1's 13.3%, and no drop larger than 3.1 points is left open. Version 2 also did not call more benign lesions melanoma.
+
+| | |
+| --- | --- |
+| Number | 3.1 points: largest melanoma accuracy drop not ruled out |
+| Uncertainty | 95% interval: −3.1 to 1.7 points (Tango score interval for paired accuracy change, simultaneous over the 2 declared limits) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 966 melanomas and 2,252 benign lesions from BCN20000 and ISIC 2020, after a duplicate screen against HAM10000; versions trained only on HAM10000. Plan fixed before the result was seen. |
+| Does not show | The duplicate screen catches near-identical images, not the same lesion photographed twice. Both versions find few of these melanomas, so the limit sits on a low base. |
+| Details | [docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals](../docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals) |
+
+<a id="skin-lesion-other-hospitals"></a>
+
+## Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?
+
+**Not shown.** No. Version 1 called 13.3% of 966 outside melanomas melanoma, against 48.8% on HAM10000 test lesions, and called most of the rest a mole. The update's change plan set no minimum, so it passed anyway.
+
+| | |
+| --- | --- |
+| Number | 13.3 %: share of outside melanomas that version 1 called melanoma |
+| Uncertainty | 95% interval: 11.2 to 15.6 % (Clopper-Pearson interval, lesions treated as independent) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 966 melanomas from BCN20000 and ISIC 2020. Plan fixed before the result was seen. |
+| Does not show | A small demonstration model on frozen MobileNetV2 features, not a clinical tool. |
+| Details | [docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals](../docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals) |
 
 <a id="false-alarms"></a>
 
