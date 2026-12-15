@@ -12,6 +12,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [In the same update, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma) | Unclear | Level 3, held-out data |
 | [On melanomas from two other hospitals, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma-outside) | Shown | Level 4, independent data |
 | [Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?](#skin-lesion-other-hospitals) | Not shown | Level 4, independent data |
+| [When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?](#vendor-update-flash) | Not shown | Level 4, independent data |
+| [In the same update, did answers change much more than accuracy did?](#vendor-update-flips) | Shown | Level 4, independent data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
@@ -101,6 +103,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 966 melanomas from BCN20000 and ISIC 2020. Plan fixed before the result was seen. |
 | Does not show | A small demonstration model on frozen MobileNetV2 features, not a clinical tool. |
 | Details | [docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals](../docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals) |
+
+<a id="vendor-update-flash"></a>
+
+## When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?
+
+**Not shown.** No. Accuracy on HELM's 1,000 MedQA questions went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling the 1-point limit at these rates would take about 157,813 questions; MedQA has about 12,700.
+
+| | |
+| --- | --- |
+| Number | 3.7 points: largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002 |
+| Uncertainty | 95% interval: −3.7 to 1.3 points (Tango score interval for paired accuracy change) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison. Plan fixed before the result was seen. |
+| Does not show | Exam-style questions, not patient data. HELM ran each snapshot once, so answer changes with no update are not measured. |
+| Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
+
+<a id="vendor-update-flips"></a>
+
+## In the same update, did answers change much more than accuracy did?
+
+**Shown.** Yes. Accuracy moved 1.2 points, but 226 of 1,000 answers changed and 88 questions the old snapshot got right were now wrong. In the four other vendor updates checked, 0 to 228 answers changed.
+
+| | |
+| --- | --- |
+| Number | 8.8 %: share of the 1,000 questions that gemini-1.5-flash-001 got right and -002 got wrong (negative flip rate) |
+| Uncertainty | 95% interval: 7.1 to 10.7 % (Clopper-Pearson exact interval, questions treated as independent) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same HELM Lite MedQA answers. Plan fixed before the result was seen. |
+| Does not show | Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise. |
+| Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="false-alarms"></a>
 
