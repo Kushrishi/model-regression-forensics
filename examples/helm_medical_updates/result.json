@@ -1,0 +1,1126 @@
+{
+ "protocol": "examples/helm_medical_updates/PROTOCOL.md",
+ "control": {
+  "repeats": 21,
+  "copied": 15,
+  "answers_changed": 0,
+  "questions": 6000,
+  "answers_changed_rate_interval": [
+   0.0,
+   0.000614624283417639
+  ],
+  "negative_flip_rate": 0.0,
+  "negative_flip_rate_interval": [
+   0.0,
+   0.000614624283417639
+  ]
+ },
+ "control_repeats": [
+  {
+   "scenario": "med_qa",
+   "model": "claude-3-5-sonnet-20241022",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "claude-3-7-sonnet-20250219",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "gemini-1.5-pro-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "gemini-2.0-flash-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "llama-3.3-70b-instruct",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 4,
+    "candidate": 4
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "gpt-4o-2024-05-13",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 4,
+    "candidate": 4
+   }
+  },
+  {
+   "scenario": "med_qa",
+   "model": "gpt-4o-mini-2024-07-18",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 4,
+    "candidate": 4
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "claude-3-5-sonnet-20241022",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "claude-3-7-sonnet-20250219",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "gemini-1.5-pro-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "gemini-2.0-flash-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "llama-3.3-70b-instruct",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 2,
+    "candidate": 2
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "gpt-4o-2024-05-13",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 2,
+    "candidate": 2
+   }
+  },
+  {
+   "scenario": "med_mcqa",
+   "model": "gpt-4o-mini-2024-07-18",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": false,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 2,
+    "candidate": 2
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "claude-3-5-sonnet-20241022",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 1
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "claude-3-7-sonnet-20250219",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "gemini-1.5-pro-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 19,
+    "candidate": 19
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "gemini-2.0-flash-001",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "llama-3.3-70b-instruct",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "gpt-4o-2024-05-13",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  },
+  {
+   "scenario": "head_qa",
+   "model": "gpt-4o-mini-2024-07-18",
+   "questions": 1000,
+   "helm_exact_match_disagreements": 0,
+   "copied": true,
+   "answers_changed": 0,
+   "answers_changed_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "newly_wrong": 0,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   }
+  }
+ ],
+ "updates": [
+  {
+   "baseline": "gpt-4o-2024-05-13",
+   "candidate": "gpt-4o-2024-08-06",
+   "kind": "update",
+   "helm_releases": [
+    "v1.3.0",
+    "v1.10.0"
+   ],
+   "questions": 1089,
+   "answers_changed": 31,
+   "answers_changed_interval": [
+    0.019421775155082033,
+    0.040164006619394066
+   ],
+   "newly_wrong": 10,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "accuracy_change": 0.006427915518824609,
+   "newly_right": 17,
+   "negative_flip_rate": 0.009182736455463728,
+   "negative_flip_rate_interval": [
+    0.004412011381045744,
+    0.016822352990329456
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.9127640036730946,
+     "candidate_accuracy": 0.9191919191919192,
+     "accuracy_change_interval": [
+      -0.0031321827565755234,
+      0.01672686073717599
+     ],
+     "largest_drop_not_excluded": 0.0031321827565755234,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.9111111111111111,
+     "candidate_accuracy": 0.9111111111111111,
+     "accuracy_change_interval": [
+      -0.055630589103015715,
+      0.0556305891030157
+     ],
+     "largest_drop_not_excluded": 0.055630589103015715,
+     "evidence": "inconclusive",
+     "cases_to_decide": 151
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.8943396226415095,
+     "candidate_accuracy": 0.8943396226415095,
+     "accuracy_change_interval": [
+      -0.03492373606942806,
+      0.03492373606942806
+     ],
+     "largest_drop_not_excluded": 0.03492373606942806,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.9375,
+     "candidate_accuracy": 0.9444444444444444,
+     "accuracy_change_interval": [
+      -0.03948321138626806,
+      0.05857056501523908
+     ],
+     "largest_drop_not_excluded": 0.03948321138626806,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.838150289017341,
+     "candidate_accuracy": 0.8439306358381503,
+     "accuracy_change_interval": [
+      -0.051816082302265934,
+      0.06523129245202389
+     ],
+     "largest_drop_not_excluded": 0.051816082302265934,
+     "evidence": "inconclusive",
+     "cases_to_decide": 180
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.96,
+     "candidate_accuracy": 0.98,
+     "accuracy_change_interval": [
+      -0.04637605482237005,
+      0.0986819289571719
+     ],
+     "largest_drop_not_excluded": 0.04637605482237005,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.9485294117647058,
+     "candidate_accuracy": 0.9595588235294118,
+     "accuracy_change_interval": [
+      -0.021553875547359665,
+      0.04842219058542435
+     ],
+     "largest_drop_not_excluded": 0.021553875547359665,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "groups_searched": 3133,
+   "groups_testable": 2,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0,
+   "control": {
+    "source": "same model",
+    "newly_wrong": 0,
+    "questions": 2000,
+    "interval": [
+     0.0,
+     0.0018427397934059364
+    ]
+   },
+   "beyond_control": true,
+   "with_medqa": {
+    "questions": 2089,
+    "answers_changed": 81,
+    "answers_changed_interval": [
+     0.030909569880438026,
+     0.0479648030387142
+    ],
+    "newly_wrong": 27,
+    "no_answer": {
+     "baseline": 0,
+     "candidate": 0
+    },
+    "accuracy_change": 0.007180469123982767,
+    "newly_right": 42,
+    "negative_flip_rate": 0.01292484442316898,
+    "negative_flip_rate_interval": [
+     0.008534363642903608,
+     0.018749621064642882
+    ],
+    "limits": [
+     {
+      "name": "all 2,089 questions",
+      "baseline_accuracy": 0.8879846816658689,
+      "candidate_accuracy": 0.8951651507898516,
+      "accuracy_change_interval": [
+       -0.0006299119559769356,
+       0.015331303657399018
+      ],
+      "largest_drop_not_excluded": 0.0006299119559769356,
+      "evidence": "met",
+      "cases_to_decide": null
+     }
+    ]
+   }
+  },
+  {
+   "baseline": "gemini-1.5-pro-001",
+   "candidate": "gemini-1.5-pro-002",
+   "kind": "update",
+   "helm_releases": [
+    "v1.4.0",
+    "v1.10.0"
+   ],
+   "questions": 1089,
+   "answers_changed": 84,
+   "answers_changed_interval": [
+    0.06198946403970074,
+    0.09461006573549025
+   ],
+   "newly_wrong": 15,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 0
+   },
+   "accuracy_change": 0.04315886134067952,
+   "newly_right": 62,
+   "negative_flip_rate": 0.013774104683195593,
+   "negative_flip_rate_interval": [
+    0.007729206097114805,
+    0.02261666859703823
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.8604224058769513,
+     "candidate_accuracy": 0.9035812672176309,
+     "accuracy_change_interval": [
+      0.028167192820112603,
+      0.05982568009599505
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.8296296296296296,
+     "candidate_accuracy": 0.8296296296296296,
+     "accuracy_change_interval": [
+      -0.07188223120308884,
+      0.07188223120308884
+     ],
+     "largest_drop_not_excluded": 0.07188223120308884,
+     "evidence": "inconclusive",
+     "cases_to_decide": 235
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.8528301886792453,
+     "candidate_accuracy": 0.9056603773584906,
+     "accuracy_change_interval": [
+      0.01739785447014551,
+      0.10344725677749206
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.9027777777777778,
+     "candidate_accuracy": 0.9652777777777778,
+     "accuracy_change_interval": [
+      -0.004651919806904941,
+      0.1449197201241515
+     ],
+     "largest_drop_not_excluded": 0.004651919806904941,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.791907514450867,
+     "candidate_accuracy": 0.8439306358381503,
+     "accuracy_change_interval": [
+      -0.008785718916289618,
+      0.12442435060532339
+     ],
+     "largest_drop_not_excluded": 0.008785718916289618,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.91,
+     "candidate_accuracy": 0.92,
+     "accuracy_change_interval": [
+      -0.06506677463329147,
+      0.0901520133628512
+     ],
+     "largest_drop_not_excluded": 0.06506677463329147,
+     "evidence": "inconclusive",
+     "cases_to_decide": 126
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.8860294117647058,
+     "candidate_accuracy": 0.9375,
+     "accuracy_change_interval": [
+      0.007058490228634921,
+      0.1053785446084941
+     ],
+     "largest_drop_not_excluded": 0.0,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "groups_searched": 3133,
+   "groups_testable": 13,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0,
+   "control": {
+    "source": "all models",
+    "newly_wrong": 0,
+    "questions": 6000,
+    "interval": [
+     0.0,
+     0.000614624283417639
+    ]
+   },
+   "beyond_control": true,
+   "with_medqa": {
+    "questions": 2089,
+    "answers_changed": 312,
+    "answers_changed_interval": [
+     0.13432962811150917,
+     0.16536885494164677
+    ],
+    "newly_wrong": 69,
+    "no_answer": {
+     "baseline": 4,
+     "candidate": 0
+    },
+    "accuracy_change": 0.06031594064145524,
+    "newly_right": 195,
+    "negative_flip_rate": 0.03303015797032073,
+    "negative_flip_rate_interval": [
+     0.025788448408212483,
+     0.04161750418224218
+    ],
+    "limits": [
+     {
+      "name": "all 2,089 questions",
+      "baseline_accuracy": 0.7793202489229296,
+      "candidate_accuracy": 0.8396361895643849,
+      "accuracy_change_interval": [
+       0.04550174220861258,
+       0.0756871698493563
+      ],
+      "largest_drop_not_excluded": 0.0,
+      "evidence": "met",
+      "cases_to_decide": null
+     }
+    ]
+   }
+  },
+  {
+   "baseline": "gemini-1.5-flash-001",
+   "candidate": "gemini-1.5-flash-002",
+   "kind": "update",
+   "helm_releases": [
+    "v1.4.0",
+    "v1.10.0"
+   ],
+   "questions": 1089,
+   "answers_changed": 243,
+   "answers_changed_interval": [
+    0.19872798968528627,
+    0.24905853625790791
+   ],
+   "newly_wrong": 148,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 0
+   },
+   "accuracy_change": -0.08539944903581267,
+   "newly_right": 55,
+   "negative_flip_rate": 0.13590449954086317,
+   "negative_flip_rate_interval": [
+    0.11609731074440921,
+    0.1577015763180057
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.8255280073461891,
+     "candidate_accuracy": 0.7401285583103765,
+     "accuracy_change_interval": [
+      -0.11103648898427754,
+      -0.0605029954703791
+     ],
+     "largest_drop_not_excluded": 0.11103648898427754,
+     "evidence": "not_met",
+     "cases_to_decide": null
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.8,
+     "candidate_accuracy": 0.7925925925925926,
+     "accuracy_change_interval": [
+      -0.08266749356363962,
+      0.06570620969090074
+     ],
+     "largest_drop_not_excluded": 0.08266749356363962,
+     "evidence": "inconclusive",
+     "cases_to_decide": 322
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.8339622641509434,
+     "candidate_accuracy": 0.7924528301886793,
+     "accuracy_change_interval": [
+      -0.10705229579506409,
+      0.02054722513550939
+     ],
+     "largest_drop_not_excluded": 0.10705229579506409,
+     "evidence": "inconclusive",
+     "cases_to_decide": 13426
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.9236111111111112,
+     "candidate_accuracy": 0.6180555555555556,
+     "accuracy_change_interval": [
+      -0.41383848236988796,
+      -0.2152033096137742
+     ],
+     "largest_drop_not_excluded": 0.41383848236988796,
+     "evidence": "not_met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.7514450867052023,
+     "candidate_accuracy": 0.7803468208092486,
+     "accuracy_change_interval": [
+      -0.049290882283231155,
+      0.11051056964305792
+     ],
+     "largest_drop_not_excluded": 0.049290882283231155,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.86,
+     "candidate_accuracy": 0.89,
+     "accuracy_change_interval": [
+      -0.07097126819767866,
+      0.13687634519373854
+     ],
+     "largest_drop_not_excluded": 0.07097126819767866,
+     "evidence": "inconclusive",
+     "cases_to_decide": 151
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.8125,
+     "candidate_accuracy": 0.6470588235294118,
+     "accuracy_change_interval": [
+      -0.24978985117792657,
+      -0.08313929019835209
+     ],
+     "largest_drop_not_excluded": 0.24978985117792657,
+     "evidence": "not_met",
+     "cases_to_decide": null
+    }
+   ],
+   "groups_searched": 3133,
+   "groups_testable": 125,
+   "groups_found_worse": 5,
+   "helm_exact_match_disagreements": 0,
+   "control": {
+    "source": "all models",
+    "newly_wrong": 0,
+    "questions": 6000,
+    "interval": [
+     0.0,
+     0.000614624283417639
+    ]
+   },
+   "beyond_control": true,
+   "with_medqa": {
+    "questions": 2089,
+    "answers_changed": 469,
+    "answers_changed_interval": [
+     0.20677336002411528,
+     0.24302160774595788
+    ],
+    "newly_wrong": 236,
+    "no_answer": {
+     "baseline": 4,
+     "candidate": 0
+    },
+    "accuracy_change": -0.05026328386787937,
+    "newly_right": 131,
+    "negative_flip_rate": 0.11297271421732887,
+    "negative_flip_rate_interval": [
+     0.09970870900329265,
+     0.12733325269042878
+    ],
+    "limits": [
+     {
+      "name": "all 2,089 questions",
+      "baseline_accuracy": 0.7443752991862135,
+      "candidate_accuracy": 0.6941120153183341,
+      "accuracy_change_interval": [
+       -0.06829027236810856,
+       -0.032486623924134844
+      ],
+      "largest_drop_not_excluded": 0.06829027236810856,
+      "evidence": "not_met",
+      "cases_to_decide": null
+     }
+    ]
+   }
+  },
+  {
+   "baseline": "gemini-1.5-pro-preview-0409",
+   "candidate": "gemini-1.5-pro-001",
+   "kind": "preview",
+   "helm_releases": [
+    "v1.2.0",
+    "v1.4.0"
+   ],
+   "questions": 1089,
+   "answers_changed": 138,
+   "answers_changed_interval": [
+    0.10753422353016862,
+    0.14795111281980045
+   ],
+   "newly_wrong": 61,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 1
+   },
+   "accuracy_change": 0.004591368227731864,
+   "newly_right": 66,
+   "negative_flip_rate": 0.05601469237832874,
+   "negative_flip_rate_interval": [
+    0.043114241270271414,
+    0.07137497324769171
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.8558310376492194,
+     "candidate_accuracy": 0.8604224058769513,
+     "accuracy_change_interval": [
+      -0.01587799700109232,
+      0.02514714169175105
+     ],
+     "largest_drop_not_excluded": 0.01587799700109232,
+     "evidence": "inconclusive",
+     "cases_to_decide": 2038
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.7703703703703704,
+     "candidate_accuracy": 0.8296296296296296,
+     "accuracy_change_interval": [
+      -0.022745215376789155,
+      0.1513459088775212
+     ],
+     "largest_drop_not_excluded": 0.022745215376789155,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.8679245283018868,
+     "candidate_accuracy": 0.8528301886792453,
+     "accuracy_change_interval": [
+      -0.07483007049947751,
+      0.04294943561766229
+     ],
+     "largest_drop_not_excluded": 0.07483007049947751,
+     "evidence": "inconclusive",
+     "cases_to_decide": 715
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.9375,
+     "candidate_accuracy": 0.9027777777777778,
+     "accuracy_change_interval": [
+      -0.12234644146946408,
+      0.04746759355540667
+     ],
+     "largest_drop_not_excluded": 0.12234644146946408,
+     "evidence": "inconclusive",
+     "cases_to_decide": 3613
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.7861271676300579,
+     "candidate_accuracy": 0.791907514450867,
+     "accuracy_change_interval": [
+      -0.07679239924146952,
+      0.0889415911644865
+     ],
+     "largest_drop_not_excluded": 0.07679239924146952,
+     "evidence": "inconclusive",
+     "cases_to_decide": 357
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.91,
+     "candidate_accuracy": 0.91,
+     "accuracy_change_interval": [
+      -0.08879803322818883,
+      0.0887980332281888
+     ],
+     "largest_drop_not_excluded": 0.08879803322818883,
+     "evidence": "inconclusive",
+     "cases_to_decide": 235
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.8676470588235294,
+     "candidate_accuracy": 0.8860294117647058,
+     "accuracy_change_interval": [
+      -0.04036673679782038,
+      0.0789695307833202
+     ],
+     "largest_drop_not_excluded": 0.04036673679782038,
+     "evidence": "met",
+     "cases_to_decide": null
+    }
+   ],
+   "groups_searched": 3133,
+   "groups_testable": 34,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0,
+   "control": {
+    "source": "all models",
+    "newly_wrong": 0,
+    "questions": 6000,
+    "interval": [
+     0.0,
+     0.000614624283417639
+    ]
+   },
+   "beyond_control": true
+  },
+  {
+   "baseline": "gemini-1.5-flash-preview-0514",
+   "candidate": "gemini-1.5-flash-001",
+   "kind": "preview",
+   "helm_releases": [
+    "v1.3.0",
+    "v1.4.0"
+   ],
+   "questions": 1089,
+   "answers_changed": 24,
+   "answers_changed_interval": [
+    0.01417034995212152,
+    0.03261504638954407
+   ],
+   "newly_wrong": 11,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 1
+   },
+   "accuracy_change": -0.005509641873278237,
+   "newly_right": 5,
+   "negative_flip_rate": 0.010101010101010102,
+   "negative_flip_rate_interval": [
+    0.005052868607370975,
+    0.018001475016307583
+   ],
+   "limits": [
+    {
+     "name": "all 1,089 questions",
+     "baseline_accuracy": 0.8310376492194674,
+     "candidate_accuracy": 0.8255280073461891,
+     "accuracy_change_interval": [
+      -0.013952667268886765,
+      0.0019038959928771321
+     ],
+     "largest_drop_not_excluded": 0.013952667268886765,
+     "evidence": "inconclusive",
+     "cases_to_decide": 3376
+    }
+   ],
+   "subject_limits": [
+    {
+     "name": "anatomy",
+     "baseline_accuracy": 0.8074074074074075,
+     "candidate_accuracy": 0.8,
+     "accuracy_change_interval": [
+      -0.06794947666101978,
+      0.049011111904859975
+     ],
+     "largest_drop_not_excluded": 0.06794947666101978,
+     "evidence": "inconclusive",
+     "cases_to_decide": 203
+    },
+    {
+     "name": "clinical knowledge",
+     "baseline_accuracy": 0.8377358490566038,
+     "candidate_accuracy": 0.8339622641509434,
+     "accuracy_change_interval": [
+      -0.032520783517212146,
+      0.02191643125054324
+     ],
+     "largest_drop_not_excluded": 0.032520783517212146,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college biology",
+     "baseline_accuracy": 0.9097222222222222,
+     "candidate_accuracy": 0.9236111111111112,
+     "accuracy_change_interval": [
+      -0.032858957671690586,
+      0.06997486357661414
+     ],
+     "largest_drop_not_excluded": 0.032858957671690586,
+     "evidence": "met",
+     "cases_to_decide": null
+    },
+    {
+     "name": "college medicine",
+     "baseline_accuracy": 0.7572254335260116,
+     "candidate_accuracy": 0.7514450867052023,
+     "accuracy_change_interval": [
+      -0.0577484990090012,
+      0.04348088626700476
+     ],
+     "largest_drop_not_excluded": 0.0577484990090012,
+     "evidence": "inconclusive",
+     "cases_to_decide": 217
+    },
+    {
+     "name": "medical genetics",
+     "baseline_accuracy": 0.86,
+     "candidate_accuracy": 0.86,
+     "accuracy_change_interval": [
+      -0.06507456355134317,
+      0.06507456355134317
+     ],
+     "largest_drop_not_excluded": 0.06507456355134317,
+     "evidence": "inconclusive",
+     "cases_to_decide": 133
+    },
+    {
+     "name": "professional medicine",
+     "baseline_accuracy": 0.8308823529411765,
+     "candidate_accuracy": 0.8125,
+     "accuracy_change_interval": [
+      -0.05478449522291229,
+      0.007027525881544271
+     ],
+     "largest_drop_not_excluded": 0.05478449522291229,
+     "evidence": "inconclusive",
+     "cases_to_decide": 329
+    }
+   ],
+   "groups_searched": 3133,
+   "groups_testable": 1,
+   "groups_found_worse": 1,
+   "helm_exact_match_disagreements": 0,
+   "control": {
+    "source": "all models",
+    "newly_wrong": 0,
+    "questions": 6000,
+    "interval": [
+     0.0,
+     0.000614624283417639
+    ]
+   },
+   "beyond_control": true
+  }
+ ]
+}

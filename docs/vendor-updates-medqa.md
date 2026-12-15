@@ -61,3 +61,11 @@ fully deterministic at temperature 0, and the changed answers include any such
 noise. The runs of the GPT-4o and Gemini pairs were months apart, so a vendor
 may also have changed a model behind the same name in between. No pair is
 combined with or ranked against another.
+
+## Follow-up
+
+A second study, fixed before its answers were downloaded, checked the same Flash
+update on 1,089 medical MMLU questions and found an 8.5-point drop (95% interval
+−11.1 to −6.1). It also found that reruns with no update changed none of 6,000
+answers. See [vendor-updates-medical.md](vendor-updates-medical.md).
+
