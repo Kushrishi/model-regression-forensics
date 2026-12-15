@@ -9,7 +9,7 @@ merged in #128).
 **Short answer:** version 2 was more accurate overall and no group was shown to
 be worse. But under the plan fixed in advance it would not ship, because for 9 of
 the 21 groups the test set was too small to show it was not worse. Melanoma is
-the clearest case: accuracy was the same in both versions, yet 22 of 123 answers
+the clearest case: accuracy was the same in both versions, yet 27 of 123 answers
 changed, and ruling out a 5-point drop would take about 693 test melanomas. The
 whole dataset has 614.
 
@@ -83,9 +83,9 @@ planning estimate: the group size at which the interval would settle if the
 observed rates held.
 
 **Melanoma.** Both versions got 60 of 123 melanomas right, but not the same 60:
-11 became wrong (9 of them now called a mole) and 11 became right. The
-unchanged score hides that 18% of melanoma answers changed, and 123 lesions cannot rule
-out a drop of almost 13 points.
+11 became wrong (9 of them now called a mole), 11 became right, and 5 moved from
+one wrong answer to another. The unchanged score hides that 27 of 123 melanoma
+answers (22%) changed, and 123 lesions cannot rule out a drop of almost 13 points.
 
 **Cancer referral** (secondary). Among the 234 test lesions that were cancers or
 precancers (melanoma, basal cell carcinoma, actinic keratosis or intraepithelial

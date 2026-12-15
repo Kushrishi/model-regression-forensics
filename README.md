@@ -33,7 +33,7 @@ A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the
 
 - **Version 2 was more accurate:** 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
 - **It would still fail the plan.** Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
-- **Melanoma accuracy did not move (48.8%), yet 22 of 123 melanoma answers changed.** Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
+- **Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed.** Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
 
 Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 

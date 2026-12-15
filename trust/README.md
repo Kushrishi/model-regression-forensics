@@ -62,7 +62,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## In the same update, is a melanoma accuracy drop of more than 5 points ruled out?
 
-**Unclear.** No. Melanoma accuracy stayed at 48.8%, but 22 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.
+**Unclear.** No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.
 
 | | |
 | --- | --- |

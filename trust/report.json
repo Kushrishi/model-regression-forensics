@@ -58,7 +58,7 @@
       "id": "skin-lesion-melanoma",
       "question": "In the same update, is a melanoma accuracy drop of more than 5 points ruled out?",
       "status": "unclear",
-      "answer": "No. Melanoma accuracy stayed at 48.8%, but 22 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.",
+      "answer": "No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.",
       "measure": "largest melanoma accuracy drop not ruled out",
       "unit": "points",
       "value": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/largest_drop_not_excluded", "shown": 12.8, "digits": 1, "scale": 100},

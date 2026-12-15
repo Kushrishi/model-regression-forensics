@@ -444,6 +444,154 @@
    "newly_right": 20
   }
  },
+ "melanoma_grid": {
+  "order": "image ID ascending",
+  "codes": "wfwwrwrrwfwwrrrbrwrfrxwwwrbrrfwwxbrbwxfwrrwwwrrrbwrwwwwwrrrxrwfxwwwrrrrwwrwbwrfrbwrrrrwrwfrrrwrfwwrrrwwrwrwbwwfrrrbfrwbwrwb",
+  "changed": [
+   {
+    "index": 1,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 9,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 15,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 19,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 21,
+    "before": "bkl",
+    "after": "bcc"
+   },
+   {
+    "index": 26,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 29,
+    "before": "akiec",
+    "after": "mel"
+   },
+   {
+    "index": 32,
+    "before": "nv",
+    "after": "bkl"
+   },
+   {
+    "index": 33,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 35,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 37,
+    "before": "bkl",
+    "after": "nv"
+   },
+   {
+    "index": 38,
+    "before": "bkl",
+    "after": "mel"
+   },
+   {
+    "index": 48,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 59,
+    "before": "nv",
+    "after": "bkl"
+   },
+   {
+    "index": 62,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 63,
+    "before": "bkl",
+    "after": "bcc"
+   },
+   {
+    "index": 75,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 78,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 80,
+    "before": "mel",
+    "after": "bkl"
+   },
+   {
+    "index": 89,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 95,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 107,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 110,
+    "before": "bkl",
+    "after": "mel"
+   },
+   {
+    "index": 114,
+    "before": "mel",
+    "after": "bcc"
+   },
+   {
+    "index": 115,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 118,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 122,
+    "before": "mel",
+    "after": "nv"
+   }
+  ],
+  "key": {
+   "r": "right in both",
+   "w": "wrong in both, same answer",
+   "x": "wrong in both, answer changed",
+   "f": "became right",
+   "b": "became wrong"
+  }
+ },
  "group_search": {
   "metadata_groups": 106,
   "metadata_groups_testable": 52,

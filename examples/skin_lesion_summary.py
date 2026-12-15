@@ -12,6 +12,7 @@ HAM10000 is CC BY-NC 4.0.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -35,6 +36,36 @@ def limits(report: dict) -> list[dict]:
         row["newly_right"] = len(item["improved_case_ids"])
         rows.append(row)
     return rows
+
+
+def melanoma_grid(out: Path) -> dict:
+    """What version 2 did to each test melanoma, in image-ID order, without the IDs."""
+    policy = json.loads((out / "policy.json").read_text())
+    expected = {case["case_id"]: case["expected"] for case in policy["cases"]}
+    predicted: dict[str, dict[str, str]] = {}
+    with (out / "predictions.csv").open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            predicted.setdefault(row["case_id"], {})[row["release_id"]] = row["observed"]
+    codes, changed = [], []
+    for case_id in sorted(c for c, label in expected.items() if label == "mel"):
+        before, after = predicted[case_id]["baseline"], predicted[case_id]["candidate"]
+        right = (before == "mel", after == "mel")
+        code = {(True, True): "r", (False, False): "w", (False, True): "f", (True, False): "b"}
+        codes.append(code[right] if before == after or right != (False, False) else "x")
+        if before != after:
+            changed.append({"index": len(codes) - 1, "before": before, "after": after})
+    return {
+        "order": "image ID ascending",
+        "codes": "".join(codes),
+        "changed": changed,
+        "key": {
+            "r": "right in both",
+            "w": "wrong in both, same answer",
+            "x": "wrong in both, answer changed",
+            "f": "became right",
+            "b": "became wrong",
+        },
+    }
 
 
 def main() -> None:
@@ -78,6 +109,7 @@ def main() -> None:
             "newly_caught": referral["candidate"]["paired_outcomes"]["positive_flips"],
             "limit": limits(referral)[0],
         },
+        "melanoma_grid": melanoma_grid(out),
         "group_search": {
             "metadata_groups": slices["groups_enumerated"],
             "metadata_groups_testable": slices["groups_testable"],
