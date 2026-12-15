@@ -42,6 +42,38 @@
       "details": "docs/deployment-comparison.md"
     },
     {
+      "id": "skin-lesion-plan",
+      "question": "When a skin-lesion classifier was retrained on twice the data, could the test set show that no patient group got worse?",
+      "status": "not shown",
+      "answer": "Not for every group. Version 2 was more accurate overall and no group was shown worse, but 9 of 21 group limits could not be settled with 1,493 test lesions, so the update fails a plan that needs all of them shown met.",
+      "measure": "group limits left inconclusive, out of 21",
+      "value": {"from": "examples/skin_lesion_update/result.json#/primary/limits_inconclusive", "shown": 9, "count": true},
+      "range": null,
+      "no_range_because": "this is a count of limits, not an estimate",
+      "evidence": {"level": 3, "data": "HAM10000 dermoscopy, 1,493 test lesions kept aside by lesion; versions built here, not a real product", "plan_fixed_first": true},
+      "limits": ["One public dataset from two centres, mostly light skin, no skin-tone labels", "Some patients have several lesions, so test cases are not fully independent"],
+      "details": "docs/medical-device-update.md"
+    },
+    {
+      "id": "skin-lesion-melanoma",
+      "question": "In the same update, is a melanoma accuracy drop of more than 5 points ruled out?",
+      "status": "unclear",
+      "answer": "No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.",
+      "measure": "largest melanoma accuracy drop not ruled out",
+      "unit": "points",
+      "value": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/largest_drop_not_excluded", "shown": 12.8, "digits": 1, "scale": 100},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/0", "shown": -12.8, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_update/result.json#/primary/limits/17/accuracy_change_interval/1", "shown": 12.8, "digits": 1, "scale": 100},
+        "method": "Tango score interval for paired accuracy change, simultaneous over all 21 declared limits"
+      },
+      "evidence": {"level": 3, "data": "the same HAM10000 comparison, 123 test melanomas", "plan_fixed_first": true},
+      "limits": ["Says the test set is too small to tell, not that melanoma got worse"],
+      "details": "docs/medical-device-update.md"
+    },
+    {
       "id": "false-alarms",
       "question": "When nothing got worse, how often does the group search raise a false alarm?",
       "status": "shown",

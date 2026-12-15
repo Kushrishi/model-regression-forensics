@@ -8,6 +8,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- | --- |
 | [In the Banking77 example, is a drop of more than 1 point in overall accuracy ruled out?](#overall-limit) | Shown | Level 2, development data |
 | [In the same example, can any of the 77 per-intent limits be confirmed?](#per-intent-limits) | Not shown | Level 2, development data |
+| [When a skin-lesion classifier was retrained on twice the data, could the test set show that no patient group got worse?](#skin-lesion-plan) | Not shown | Level 3, held-out data |
+| [In the same update, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma) | Unclear | Level 3, held-out data |
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
@@ -41,6 +43,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same Banking77 comparison. Plan not fixed in advance. |
 | Does not show | Says the test set is too small to tell, not that any intent got worse. |
 | Details | [docs/deployment-comparison.md](../docs/deployment-comparison.md) |
+
+<a id="skin-lesion-plan"></a>
+
+## When a skin-lesion classifier was retrained on twice the data, could the test set show that no patient group got worse?
+
+**Not shown.** Not for every group. Version 2 was more accurate overall and no group was shown worse, but 9 of 21 group limits could not be settled with 1,493 test lesions, so the update fails a plan that needs all of them shown met.
+
+| | |
+| --- | --- |
+| Number | 9: group limits left inconclusive, out of 21 |
+| Uncertainty | None given: this is a count of limits, not an estimate |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): HAM10000 dermoscopy, 1,493 test lesions kept aside by lesion; versions built here, not a real product. Plan fixed before the result was seen. |
+| Does not show | One public dataset from two centres, mostly light skin, no skin-tone labels. Some patients have several lesions, so test cases are not fully independent. |
+| Details | [docs/medical-device-update.md](../docs/medical-device-update.md) |
+
+<a id="skin-lesion-melanoma"></a>
+
+## In the same update, is a melanoma accuracy drop of more than 5 points ruled out?
+
+**Unclear.** No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.
+
+| | |
+| --- | --- |
+| Number | 12.8 points: largest melanoma accuracy drop not ruled out |
+| Uncertainty | 95% interval: −12.8 to 12.8 points (Tango score interval for paired accuracy change, simultaneous over all 21 declared limits) |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): the same HAM10000 comparison, 123 test melanomas. Plan fixed before the result was seen. |
+| Does not show | Says the test set is too small to tell, not that melanoma got worse. |
+| Details | [docs/medical-device-update.md](../docs/medical-device-update.md) |
 
 <a id="false-alarms"></a>
 

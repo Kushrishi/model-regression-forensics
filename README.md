@@ -8,7 +8,7 @@
 
 When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Comparison with other tools](docs/comparison.md)
 
 ![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
 
@@ -26,6 +26,16 @@ A Banking77 intent classifier (77 customer-support intents) was quantized from 3
 That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)).
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
+
+## Medical example: a skin-lesion classifier update
+
+A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the data, the kind of planned update the US FDA's change control plan guidance covers. Every rule was fixed before testing ([protocol](examples/skin_lesion_update/PROTOCOL.md)). On 1,493 test lesions:
+
+- **Version 2 was more accurate:** 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
+- **It would still fail the plan.** Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
+- **Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed.** Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
+
+Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 
 ## Try it
 

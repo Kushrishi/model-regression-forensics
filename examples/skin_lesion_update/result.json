@@ -1,0 +1,603 @@
+{
+ "protocol": "examples/skin_lesion_update/PROTOCOL.md",
+ "provenance": {
+  "protocol": "examples/skin_lesion_update/PROTOCOL.md",
+  "metadata_sha256": "06aee5e603d313ba69de38263053c792a1dff030eb9c44a96ceb477ceefb99a5",
+  "model_sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+  "lesions": {
+   "develop": 4482,
+   "half_a": 2241,
+   "half_b": 2241,
+   "tune": 1495,
+   "test": 1493
+  },
+  "releases": {
+   "baseline": {
+    "training_images": 3026,
+    "training_lesions": 2241,
+    "C": 0.01,
+    "tune_accuracy": 0.796,
+    "onnx_sha256": "bc2c140fe3c89564b7fa2a061c3ba62556043ad55d0b0773b50d7d47dad14c15"
+   },
+   "candidate": {
+    "training_images": 6001,
+    "training_lesions": 4482,
+    "C": 0.01,
+    "tune_accuracy": 0.8181,
+    "onnx_sha256": "5a90d5aa71f69f6b116460c04e8bec172cfb197059b1db179013df29f3e805a1"
+   },
+   "reference": {
+    "training_images": 2975,
+    "training_lesions": 2241,
+    "C": 0.01,
+    "tune_accuracy": 0.8033,
+    "onnx_sha256": "59534683590807bcb0ee4164ecc6b1b8ee2b4896a4431bd204a35510e3192670"
+   }
+  },
+  "test_lesions": 1493,
+  "test_accuracy": {
+   "baseline": 0.8078,
+   "candidate": 0.8225,
+   "reference": 0.8024
+  }
+ },
+ "primary": {
+  "test_lesions": 1493,
+  "newly_wrong": 45,
+  "newly_right": 67,
+  "accuracy_change": 0.014735432016075016,
+  "accuracy_change_interval_95": [
+   0.0008560614613952148,
+   0.02899173252271233
+  ],
+  "mcnemar_exact_p": 0.04673506819395985,
+  "limits_declared": 21,
+  "limits_met": [
+   "age band: 30 to 49",
+   "age band: 50 to 69",
+   "age band: 70 and over",
+   "all test lesions",
+   "body site: head and neck",
+   "body site: legs and feet",
+   "body site: trunk",
+   "confirmation: follow-up, consensus or confocal",
+   "confirmation: histopathology",
+   "diagnosis: melanocytic nevus",
+   "sex: female",
+   "sex: male"
+  ],
+  "limits_violated": [],
+  "limits_inconclusive": [
+   "age band: under 30",
+   "body site: arms and hands",
+   "body site: other or unknown",
+   "diagnosis: actinic keratosis or intraepithelial carcinoma",
+   "diagnosis: basal cell carcinoma",
+   "diagnosis: benign keratosis",
+   "diagnosis: dermatofibroma",
+   "diagnosis: melanoma",
+   "diagnosis: vascular lesion"
+  ],
+  "passes_plan": false,
+  "limits": [
+   {
+    "name": "age band: 30 to 49",
+    "count": 550,
+    "baseline_accuracy": 0.9109090909090909,
+    "candidate_accuracy": 0.9236363636363636,
+    "accuracy_change_interval": [
+     -0.015258274058087901,
+     0.044038525916979834
+    ],
+    "largest_drop_not_excluded": 0.015258274058087901,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 7,
+    "newly_right": 14
+   },
+   {
+    "name": "age band: 50 to 69",
+    "count": 569,
+    "baseline_accuracy": 0.7926186291739895,
+    "candidate_accuracy": 0.7996485061511424,
+    "accuracy_change_interval": [
+     -0.030086862501192434,
+     0.04507825009630788
+    ],
+    "largest_drop_not_excluded": 0.030086862501192434,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 19,
+    "newly_right": 23
+   },
+   {
+    "name": "age band: 70 and over",
+    "count": 288,
+    "baseline_accuracy": 0.6354166666666666,
+    "candidate_accuracy": 0.6701388888888888,
+    "accuracy_change_interval": [
+     -0.03490883204037633,
+     0.10769971097018091
+    ],
+    "largest_drop_not_excluded": 0.03490883204037633,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 15,
+    "newly_right": 25
+   },
+   {
+    "name": "age band: under 30",
+    "count": 78,
+    "baseline_accuracy": 0.8076923076923077,
+    "candidate_accuracy": 0.8205128205128205,
+    "accuracy_change_interval": [
+     -0.13454965692279847,
+     0.16262189284764011
+    ],
+    "largest_drop_not_excluded": 0.13454965692279847,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 312,
+    "newly_wrong": 4,
+    "newly_right": 5
+   },
+   {
+    "name": "all test lesions",
+    "count": 1493,
+    "baseline_accuracy": 0.8077695914266577,
+    "candidate_accuracy": 0.8225050234427328,
+    "accuracy_change_interval": [
+     -0.007056271830535393,
+     0.03738243204099834
+    ],
+    "largest_drop_not_excluded": 0.007056271830535393,
+    "maximum_accuracy_drop": 0.01,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 45,
+    "newly_right": 67
+   },
+   {
+    "name": "body site: arms and hands",
+    "count": 168,
+    "baseline_accuracy": 0.7797619047619048,
+    "candidate_accuracy": 0.7916666666666666,
+    "accuracy_change_interval": [
+     -0.06915323727393269,
+     0.09584741534336186
+    ],
+    "largest_drop_not_excluded": 0.06915323727393269,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 256,
+    "newly_wrong": 6,
+    "newly_right": 8
+   },
+   {
+    "name": "body site: head and neck",
+    "count": 128,
+    "baseline_accuracy": 0.5625,
+    "candidate_accuracy": 0.640625,
+    "accuracy_change_interval": [
+     -0.033572635147298954,
+     0.19988596720001273
+    ],
+    "largest_drop_not_excluded": 0.033572635147298954,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 5,
+    "newly_right": 15
+   },
+   {
+    "name": "body site: legs and feet",
+    "count": 393,
+    "baseline_accuracy": 0.8727735368956743,
+    "candidate_accuracy": 0.8727735368956743,
+    "accuracy_change_interval": [
+     -0.0422094128370155,
+     0.0422094128370155
+    ],
+    "largest_drop_not_excluded": 0.0422094128370155,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 11,
+    "newly_right": 11
+   },
+   {
+    "name": "body site: other or unknown",
+    "count": 46,
+    "baseline_accuracy": 0.8913043478260869,
+    "candidate_accuracy": 0.8695652173913043,
+    "accuracy_change_interval": [
+     -0.20137539871877763,
+     0.1490116070360311
+    ],
+    "largest_drop_not_excluded": 0.20137539871877763,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 551,
+    "newly_wrong": 1,
+    "newly_right": 0
+   },
+   {
+    "name": "body site: trunk",
+    "count": 758,
+    "baseline_accuracy": 0.816622691292876,
+    "candidate_accuracy": 0.8311345646437994,
+    "accuracy_change_interval": [
+     -0.0163533877040613,
+     0.04695059872142719
+    ],
+    "largest_drop_not_excluded": 0.0163533877040613,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 22,
+    "newly_right": 33
+   },
+   {
+    "name": "confirmation: follow-up, consensus or confocal",
+    "count": 884,
+    "baseline_accuracy": 0.9411764705882353,
+    "candidate_accuracy": 0.9389140271493213,
+    "accuracy_change_interval": [
+     -0.022704563320967104,
+     0.01765654521215744
+    ],
+    "largest_drop_not_excluded": 0.022704563320967104,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 14,
+    "newly_right": 12
+   },
+   {
+    "name": "confirmation: histopathology",
+    "count": 609,
+    "baseline_accuracy": 0.6141215106732348,
+    "candidate_accuracy": 0.6535303776683087,
+    "accuracy_change_interval": [
+     -0.007171729717424864,
+     0.0880918898886793
+    ],
+    "largest_drop_not_excluded": 0.007171729717424864,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 31,
+    "newly_right": 55
+   },
+   {
+    "name": "diagnosis: actinic keratosis or intraepithelial carcinoma",
+    "count": 45,
+    "baseline_accuracy": 0.3111111111111111,
+    "candidate_accuracy": 0.4,
+    "accuracy_change_interval": [
+     -0.09643934283357455,
+     0.2955344443362429
+    ],
+    "largest_drop_not_excluded": 0.09643934283357455,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 62,
+    "newly_wrong": 0,
+    "newly_right": 4
+   },
+   {
+    "name": "diagnosis: basal cell carcinoma",
+    "count": 66,
+    "baseline_accuracy": 0.6060606060606061,
+    "candidate_accuracy": 0.6212121212121212,
+    "accuracy_change_interval": [
+     -0.14582950708815745,
+     0.17919045782235654
+    ],
+    "largest_drop_not_excluded": 0.14582950708815745,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 283,
+    "newly_wrong": 3,
+    "newly_right": 4
+   },
+   {
+    "name": "diagnosis: benign keratosis",
+    "count": 146,
+    "baseline_accuracy": 0.4863013698630137,
+    "candidate_accuracy": 0.5273972602739726,
+    "accuracy_change_interval": [
+     -0.07973311771052755,
+     0.16433491653747972
+    ],
+    "largest_drop_not_excluded": 0.07973311771052755,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 236,
+    "newly_wrong": 12,
+    "newly_right": 18
+   },
+   {
+    "name": "diagnosis: dermatofibroma",
+    "count": 14,
+    "baseline_accuracy": 0.14285714285714285,
+    "candidate_accuracy": 0.35714285714285715,
+    "accuracy_change_interval": [
+     -0.26818439570696684,
+     0.6102695003559881
+    ],
+    "largest_drop_not_excluded": 0.26818439570696684,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 35,
+    "newly_wrong": 0,
+    "newly_right": 3
+   },
+   {
+    "name": "diagnosis: melanocytic nevus",
+    "count": 1080,
+    "baseline_accuracy": 0.9351851851851852,
+    "candidate_accuracy": 0.9407407407407408,
+    "accuracy_change_interval": [
+     -0.014359877316579013,
+     0.026295522158644412
+    ],
+    "largest_drop_not_excluded": 0.014359877316579013,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 19,
+    "newly_right": 25
+   },
+   {
+    "name": "diagnosis: melanoma",
+    "count": 123,
+    "baseline_accuracy": 0.4878048780487805,
+    "candidate_accuracy": 0.4878048780487805,
+    "accuracy_change_interval": [
+     -0.1283967415377692,
+     0.1283967415377692
+    ],
+    "largest_drop_not_excluded": 0.1283967415377692,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 693,
+    "newly_wrong": 11,
+    "newly_right": 11
+   },
+   {
+    "name": "diagnosis: vascular lesion",
+    "count": 19,
+    "baseline_accuracy": 0.47368421052631576,
+    "candidate_accuracy": 0.5789473684210527,
+    "accuracy_change_interval": [
+     -0.2561077665621899,
+     0.45215502099421423
+    ],
+    "largest_drop_not_excluded": 0.2561077665621899,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "inconclusive",
+    "cases_to_decide": 56,
+    "newly_wrong": 0,
+    "newly_right": 2
+   },
+   {
+    "name": "sex: female",
+    "count": 674,
+    "baseline_accuracy": 0.8219584569732937,
+    "candidate_accuracy": 0.8353115727002968,
+    "accuracy_change_interval": [
+     -0.019708605782090625,
+     0.04800066488803706
+    ],
+    "largest_drop_not_excluded": 0.019708605782090625,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 20,
+    "newly_right": 29
+   },
+   {
+    "name": "sex: male",
+    "count": 810,
+    "baseline_accuracy": 0.7938271604938272,
+    "candidate_accuracy": 0.8098765432098766,
+    "accuracy_change_interval": [
+     -0.014619996812941499,
+     0.048239318197073736
+    ],
+    "largest_drop_not_excluded": 0.014619996812941499,
+    "maximum_accuracy_drop": 0.05,
+    "evidence": "met",
+    "cases_to_decide": null,
+    "newly_wrong": 25,
+    "newly_right": 38
+   }
+  ]
+ },
+ "rerun": {
+  "newly_wrong": 94,
+  "answers_changed": 0.15472203616878769,
+  "update_answers_changed": 0.09109176155391828
+ },
+ "referral": {
+  "malignant_test_lesions": 234,
+  "newly_missed": 14,
+  "newly_caught": 20,
+  "limit": {
+   "name": "all",
+   "count": 234,
+   "baseline_accuracy": 0.5897435897435898,
+   "candidate_accuracy": 0.6153846153846154,
+   "accuracy_change_interval": [
+    -0.02422564282053056,
+    0.07688132678589163
+   ],
+   "largest_drop_not_excluded": 0.02422564282053056,
+   "maximum_accuracy_drop": 0.02,
+   "evidence": "inconclusive",
+   "cases_to_decide": 287,
+   "newly_wrong": 14,
+   "newly_right": 20
+  }
+ },
+ "melanoma_grid": {
+  "order": "image ID ascending",
+  "codes": "wfwwrwrrwfwwrrrbrwrfrxwwwrbrrfwwxbrbwxfwrrwwwrrrbwrwwwwwrrrxrwfxwwwrrrrwwrwbwrfrbwrrrrwrwfrrrwrfwwrrrwwrwrwbwwfrrrbfrwbwrwb",
+  "changed": [
+   {
+    "index": 1,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 9,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 15,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 19,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 21,
+    "before": "bkl",
+    "after": "bcc"
+   },
+   {
+    "index": 26,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 29,
+    "before": "akiec",
+    "after": "mel"
+   },
+   {
+    "index": 32,
+    "before": "nv",
+    "after": "bkl"
+   },
+   {
+    "index": 33,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 35,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 37,
+    "before": "bkl",
+    "after": "nv"
+   },
+   {
+    "index": 38,
+    "before": "bkl",
+    "after": "mel"
+   },
+   {
+    "index": 48,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 59,
+    "before": "nv",
+    "after": "bkl"
+   },
+   {
+    "index": 62,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 63,
+    "before": "bkl",
+    "after": "bcc"
+   },
+   {
+    "index": 75,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 78,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 80,
+    "before": "mel",
+    "after": "bkl"
+   },
+   {
+    "index": 89,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 95,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 107,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 110,
+    "before": "bkl",
+    "after": "mel"
+   },
+   {
+    "index": 114,
+    "before": "mel",
+    "after": "bcc"
+   },
+   {
+    "index": 115,
+    "before": "nv",
+    "after": "mel"
+   },
+   {
+    "index": 118,
+    "before": "mel",
+    "after": "nv"
+   },
+   {
+    "index": 122,
+    "before": "mel",
+    "after": "nv"
+   }
+  ],
+  "key": {
+   "r": "right in both",
+   "w": "wrong in both, same answer",
+   "x": "wrong in both, answer changed",
+   "f": "became right",
+   "b": "became wrong"
+  }
+ },
+ "group_search": {
+  "metadata_groups": 106,
+  "metadata_groups_testable": 52,
+  "metadata_groups_shown_worse": 0,
+  "similarity_groups": 4616,
+  "similarity_groups_testable": 38,
+  "similarity_groups_shown_worse": 0
+ }
+}
