@@ -10,9 +10,9 @@ When you replace a classifier with a new version, overall accuracy can stay the 
 
 [Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Comparison with other tools](docs/comparison.md)
 
-![A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.](docs/assets/overview.png)
+![A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.](docs/assets/overview.png)
 
-*Every test question in the Banking77 comparison, one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.*
+*Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.*
 
 ## Example result
 
