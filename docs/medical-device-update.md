@@ -177,6 +177,60 @@ without skin-tone labels. The two versions are small demonstration models, not
 clinical tools. Aggregates are in
 [result.json](../examples/skin_lesion_external/result.json).
 
+## Follow-up 2: a version 3 trained on three hospitals
+
+The outside test left one obvious next step: train on more than one hospital.
+Version 3 kept the same frozen backbone and changed three things: it was trained
+on HAM10000, BCN20000 and the ISIC 2020 images (16,596 images, all already used,
+so development data now), with shades-of-grey colour correction and colour
+jitter. Its plan was fixed before it was trained and before any version saw the
+test images ([protocol](../examples/skin_lesion_v3/PROTOCOL.md), merged in #146).
+The test source is new to every version: ISIC 2019 lesions from neither
+HAM10000 nor BCN20000 (Memorial Sloan Kettering and the older ISIC Archive).
+After a duplicate screen that dropped 332 images, it held 476 melanomas and 2,077
+benign lesions.
+
+**Version 3 did not pass its plan.** Of the three conditions, it met two:
+
+| Condition | Version 1 | Version 3 | Result |
+| --- | --- | --- | --- |
+| Finds more melanomas | 18.5% (88 of 476) | 58.0% (276 of 476) | Shown: +39.5 points, 95% interval +34.4 to +44.5 |
+| At least 40% of melanomas found | | 58.0% (53.4 to 62.5) | Met |
+| Benign lesions not called melanoma, no more than 5 points lower | 95.2% | 67.3% (65.2 to 69.3) | Shown violated: 27.9 points lower |
+
+Version 3 found three times as many melanomas, but it also called one in three
+benign lesions melanoma, against one in twenty for version 1. Version 2 behaved
+like version 1 (18.9% and 95.6%). The gain held in every group by sex, age band
+and body site, and in both sources (`MSK` 12.5% to 79.3%; untagged 22.3% to
+44.5%).
+
+**Post hoc check** (not part of the plan;
+[script](../examples/skin_lesion_v3_posthoc.py),
+[numbers](../examples/skin_lesion_v3/posthoc.json)): does version 3 separate
+melanoma from benign lesions better, or does it only say melanoma more often?
+Ranked by melanoma probability, version 1's area under the ROC curve was 0.712
+(lesion bootstrap 0.687 to 0.738) and version 3's 0.680 (0.655 to 0.705); the
+difference, −0.062 to −0.002, favours version 1. With a cut-off set on the tuning
+set so that 95% of benign tuning lesions were not called melanoma, version 3
+still called 30.2% of the test's benign lesions melanoma and found 54.8% of its
+melanomas. Version 3 learned to say melanoma more often, likely because its
+training data held twice the share of melanomas; it did not learn to tell them
+apart better on this source.
+
+This is the outcome the plan exists for. Judged on melanomas found, the measure
+the outside test made look worst, version 3 is a large improvement. The plan's
+benign limit, set in advance, shows that the improvement is a moved threshold
+and that the update should not ship. Fixing that needs a model that separates
+the classes better, not more melanoma calls; the frozen 2018-era backbone is a
+likely limit.
+
+### Limits of this follow-up
+
+The test images are older and less well documented than BCN20000; untagged
+images may include repeat photos of one lesion that the hash missed. Version 3
+changed three things at once, so the study cannot say which caused what. The
+post hoc check was chosen after the result was seen.
+
 ## What this shows and does not show
 
 - It shows that a plan with per-group limits needs per-group sample sizes to

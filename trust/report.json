@@ -112,6 +112,44 @@
       "details": "docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
     },
     {
+      "id": "skin-lesion-v3",
+      "question": "Did a version 3 trained on three hospitals pass its change plan on a fourth source?",
+      "status": "not shown",
+      "answer": "No. On 476 melanomas no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of 2,077 benign lesions melanoma against 4.8%, breaking the plan's 5-point limit.",
+      "measure": "benign lesions not called melanoma by version 3",
+      "unit": "%",
+      "value": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/rate", "shown": 67.3, "digits": 1, "scale": 100},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/0", "shown": 65.2, "digits": 1, "scale": 100},
+        "high": {"from": "examples/skin_lesion_v3/result.json#/benign_not_called_melanoma/version 3/interval_95/1", "shown": 69.3, "digits": 1, "scale": 100},
+        "method": "Clopper-Pearson interval, lesions treated as independent"
+      },
+      "evidence": {"level": 4, "data": "ISIC 2019 lesions from neither HAM10000 nor BCN20000 (476 melanomas, 2,077 benign) after a duplicate screen", "plan_fixed_first": true},
+      "limits": ["A small demonstration model on frozen MobileNetV2 features, not a clinical tool", "Version 3 changed three things at once"],
+      "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
+    },
+    {
+      "id": "skin-lesion-v3-separation",
+      "question": "Does version 3 tell melanoma from benign lesions apart better than version 1?",
+      "status": "not shown",
+      "answer": "No. Its area under the ROC curve on the new source was 0.680 against version 1's 0.712; it finds more melanomas because it calls melanoma more often.",
+      "measure": "area under the ROC curve of version 3's melanoma probability, melanoma against benign test lesions",
+      "unit": "",
+      "value": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/value", "shown": 0.680, "digits": 3, "scale": 1},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/0", "shown": 0.655, "digits": 3, "scale": 1},
+        "high": {"from": "examples/skin_lesion_v3/posthoc.json#/auc/version 3/bootstrap_95/1", "shown": 0.705, "digits": 3, "scale": 1},
+        "method": "lesion bootstrap, 2,000 draws"
+      },
+      "evidence": {"level": 4, "data": "the same 476 melanomas and 2,077 benign lesions", "plan_fixed_first": false},
+      "limits": ["Chosen after the plan's result was seen"],
+      "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
+    },
+    {
       "id": "vendor-update-flash",
       "question": "When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?",
       "status": "not shown",

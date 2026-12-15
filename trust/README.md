@@ -12,6 +12,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [In the same update, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma) | Unclear | Level 3, held-out data |
 | [On melanomas from two other hospitals, is a melanoma accuracy drop of more than 5 points ruled out?](#skin-lesion-melanoma-outside) | Shown | Level 4, independent data |
 | [Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?](#skin-lesion-other-hospitals) | Not shown | Level 4, independent data |
+| [Did a version 3 trained on three hospitals pass its change plan on a fourth source?](#skin-lesion-v3) | Not shown | Level 4, independent data |
+| [Does version 3 tell melanoma from benign lesions apart better than version 1?](#skin-lesion-v3-separation) | Not shown | Level 4, independent data |
 | [When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?](#vendor-update-flash) | Not shown | Level 4, independent data |
 | [In the same update, did answers change much more than accuracy did?](#vendor-update-flips) | Shown | Level 4, independent data |
 | [On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?](#vendor-update-flash-mmlu) | Shown | Level 4, independent data |
@@ -105,6 +107,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 966 melanomas from BCN20000 and ISIC 2020. Plan fixed before the result was seen. |
 | Does not show | A small demonstration model on frozen MobileNetV2 features, not a clinical tool. |
 | Details | [docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals](../docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals) |
+
+<a id="skin-lesion-v3"></a>
+
+## Did a version 3 trained on three hospitals pass its change plan on a fourth source?
+
+**Not shown.** No. On 476 melanomas no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of 2,077 benign lesions melanoma against 4.8%, breaking the plan's 5-point limit.
+
+| | |
+| --- | --- |
+| Number | 67.3 %: benign lesions not called melanoma by version 3 |
+| Uncertainty | 95% interval: 65.2 to 69.3 % (Clopper-Pearson interval, lesions treated as independent) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): ISIC 2019 lesions from neither HAM10000 nor BCN20000 (476 melanomas, 2,077 benign) after a duplicate screen. Plan fixed before the result was seen. |
+| Does not show | A small demonstration model on frozen MobileNetV2 features, not a clinical tool. Version 3 changed three things at once. |
+| Details | [docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals](../docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals) |
+
+<a id="skin-lesion-v3-separation"></a>
+
+## Does version 3 tell melanoma from benign lesions apart better than version 1?
+
+**Not shown.** No. Its area under the ROC curve on the new source was 0.680 against version 1's 0.712; it finds more melanomas because it calls melanoma more often.
+
+| | |
+| --- | --- |
+| Number | 0.680: area under the ROC curve of version 3's melanoma probability, melanoma against benign test lesions |
+| Uncertainty | 95% interval: 0.655 to 0.705 (lesion bootstrap, 2,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 476 melanomas and 2,077 benign lesions. Plan not fixed in advance. |
+| Does not show | Chosen after the plan's result was seen. |
+| Details | [docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals](../docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals) |
 
 <a id="vendor-update-flash"></a>
 

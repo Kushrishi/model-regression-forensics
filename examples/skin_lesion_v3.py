@@ -277,18 +277,30 @@ def develop(args: argparse.Namespace) -> None:
     scale[scale == 0] = 1.0
     best = None
     for c in C_GRID:
-        model = LogisticRegression(C=c, max_iter=3000)
-        model.fit((x - mean) / scale, y)
-        score = balanced_accuracy(y_tune, model.predict((x_tune - mean) / scale))
+        saved = args.out / "cache" / f"head_C{c}.npz"
+        if not saved.exists():  # each fit is saved, so a stopped run resumes
+            model = LogisticRegression(C=c, max_iter=3000)
+            model.fit((x - mean) / scale, y)
+            score = balanced_accuracy(y_tune, model.predict((x_tune - mean) / scale))
+            np.savez(
+                saved,
+                coef=model.coef_,
+                intercept=model.intercept_,
+                classes=np.array(model.classes_),
+                score=score,
+            )
+        with np.load(saved) as head:
+            coef, intercept = head["coef"], head["intercept"]
+            classes, score = list(head["classes"]), float(head["score"])
         print(f"C={c} tune balanced accuracy {score:.4f}", flush=True)
         if best is None or score > best[0]:
-            best = (score, c, model)
+            best = (score, c, coef, intercept, classes)
     assert best is not None
-    score, c, model = best
-    if list(model.classes_) != list(CLASSES):
-        raise SystemExit(f"unexpected classes {model.classes_}")
-    weight = (model.coef_ / scale).astype(np.float32)
-    bias = (model.intercept_ - weight @ mean).astype(np.float32)
+    score, c, coef, intercept, classes = best
+    if classes != list(CLASSES):
+        raise SystemExit(f"unexpected classes {classes}")
+    weight = (coef / scale).astype(np.float32)
+    bias = (intercept - weight @ mean).astype(np.float32)
     path = args.out / "version3.onnx"
     write_onnx(args.model, weight, bias, path)
     provenance = {
