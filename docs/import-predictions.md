@@ -80,7 +80,9 @@ treat cases as independent; duplicated or correlated cases make them too narrow.
 exact classification labels, not probability calibration, free-text generation,
 ranking, or regression metrics.
 
-**Plan review.** The report also reviews the policy itself. If no slice sets
+### Plan review
+
+The report also reviews the policy itself. If no slice sets
 `minimum_accuracy`, or a slice without one had baseline accuracy below 50%, it
 says so in `candidate.plan_review`, the HTML report and the Markdown summary. A
 drop limit alone lets a candidate pass in a group where the baseline was already
