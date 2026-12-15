@@ -77,7 +77,8 @@ def fetch(args: argparse.Namespace) -> None:
         folder = args.out / f"{short(old)}__{short(new)}"
         folder.mkdir(parents=True, exist_ok=True)
         rows, mismatches = [], 0
-        for role, release, model in (("baseline", old_release, old), ("candidate", new_release, new)):
+        roles = (("baseline", old_release, old), ("candidate", new_release, new))
+        for role, release, model in roles:
             seen = set()
             for item in get(release, model, "display_predictions.json"):
                 key = item["instance_id"]
