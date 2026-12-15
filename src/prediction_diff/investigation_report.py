@@ -332,7 +332,8 @@ def render(directory: Path, output: Path) -> None:
     page = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Model release investigation</title>
-<meta name="description" content="Case-by-case comparison of two model releases, recomputed from saved predictions.">
+<meta name="description"
+ content="Case-by-case comparison of two model releases, recomputed from saved predictions.">
 <style>body{font:16px system-ui;max-width:1400px;margin:40px auto;padding:0 24px;
 color:#17212b}
 table{border-collapse:collapse;width:100%;margin:20px 0;display:block;
