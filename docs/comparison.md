@@ -22,20 +22,20 @@ an interactive tool for slicing and comparing many models.
 
 ## Where Prediction Diff is stronger
 
-- **Slice decisions carry their uncertainty.** A per-slice gate on point estimates
+- Slice decisions carry their uncertainty. A per-slice gate on point estimates
   passes a slice of 20 cases with no changed prediction as readily as a slice of
   2,000. Prediction Diff reports the first as inconclusive when its interval still
   includes drops larger than the limit. In the bundled Banking77 example, all 78
   declared limits pass on observed values, but only the all-case limit is shown met.
-- **Overlapping slices are handled.** The Bonferroni split holds the familywise
+- Overlapping slices are handled. The Bonferroni split holds the familywise
   level without assuming that slices are disjoint or independent.
-- **No model access is needed.** Anyone with the CSV and policy can reproduce the
+- No model access is needed. Anyone with the CSV and policy can reproduce the
   result, and the retained source hashes show whether those files changed.
-- **Flips are compared with a rerun of the baseline.** With a `reference_release`,
+- Flips are compared with a rerun of the baseline. With a `reference_release`,
   the candidate's negative flips are tested against those of the baseline retrained
   with another seed, paired by case. In the bundled digits example this flags a
   compressed model whose observed limits and McNemar test all pass.
-- **Backward compatibility scores** (BTC and BEC, Srivastava et al., KDD 2020) and a
+- Backward compatibility scores (BTC and BEC, Srivastava et al., KDD 2020) and a
   table of where new errors went sit beside the flip rates.
 
 ## Where other tools are stronger

@@ -30,20 +30,20 @@ the group. `--fail-on-regression` makes the exit status 1 when a group is found.
 
 ## How it decides
 
-1. **Embed.** Texts become TF-IDF vectors of words, word pairs and character
+1. Embed. Texts become TF-IDF vectors of words, word pairs and character
    3- to 5-grams, reduced to 128 dimensions with a truncated SVD. This needs no
    model download and gives the same result every time. Supplied embeddings are
    used as they are, centred and scaled to unit length.
-2. **List groups of similar inputs from the embedding alone**, before any
+2. List groups of similar inputs from the embedding alone, before any
    prediction is read: the cells of k-means clusterings with 8, 16, 32, 64 and 128
    clusters (cosine distance), and the 15, 25 and 40 nearest neighbours of every
    case. Duplicates are dropped, as are groups under 15 cases. On Banking77 this
    gives about 6,000 groups.
-3. **Test and correct** exactly as `prediction-diff slices` does: an exact one-sided McNemar
+3. Test and correct exactly as `prediction-diff slices` does: an exact one-sided McNemar
    test per group, and Tarone's correction for the search. Most neighbourhoods
    contain too few changed answers to ever reach significance, so they do not
    weaken the correction.
-4. **Merge** findings that overlap: a group more than half inside a stronger
+4. Merge findings that overlap: a group more than half inside a stronger
    reported group is dropped.
 
 Because the groups are fixed before the outcomes are looked at, the familywise
@@ -69,7 +69,7 @@ mark, first word. 500 runs per row ([results](assets/discover-benchmark.json)).
 | Messages with one word, 40% | 65.6% | 19.6% |
 | Messages with one word, 60% | 84.0% | 45.6% |
 
-**Runs with at least one false report:** 2.0% when nothing changed (`prediction-diff slices`
+Runs with at least one false report: 2.0% when nothing changed (`prediction-diff slices`
 0.4%), and at most 0.6% in every planted scenario. A planted group counts as found
 when a reported group has at least half of its new errors inside it.
 
