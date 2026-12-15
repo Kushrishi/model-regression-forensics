@@ -181,6 +181,44 @@ def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -
     }
 
 
+LOW_ACCURACY = 0.5
+
+
+def plan_review(rows: list[dict]) -> dict:
+    """Say when the plan bounds only change, so a weak group can pass unchanged.
+
+    A maximum-drop limit compares the candidate with the baseline. If the baseline
+    already gets most of a group wrong, the candidate can do the same and still
+    pass. Only a ``minimum_accuracy`` floor guards against that. This review
+    changes no result; it lists groups without a floor whose baseline accuracy is
+    below 50%.
+    """
+    floors = sum("minimum_accuracy" in row for row in rows)
+    weak = [
+        {"name": row["name"], "baseline_accuracy": row["baseline_accuracy"]}
+        for row in rows
+        if "minimum_accuracy" not in row and row["baseline_accuracy"] < LOW_ACCURACY
+    ]
+    notes = []
+    if not floors:
+        notes.append(
+            "No limit sets a minimum accuracy, so the plan only bounds how much each "
+            "group may change. The candidate can pass while still getting most of a "
+            "group wrong, if the baseline did too."
+        )
+    if weak:
+        notes.append(
+            f"{len(weak)} group{'' if len(weak) == 1 else 's'} without a minimum "
+            f"accuracy had baseline accuracy below {LOW_ACCURACY:.0%}."
+        )
+    return {
+        "limits_with_minimum_accuracy": floors,
+        "low_accuracy_threshold": LOW_ACCURACY,
+        "groups_below_threshold_without_minimum": weak,
+        "notes": notes,
+    }
+
+
 def compare_releases(spec: Comparison) -> dict:
     """Report exact-label changes on declared slices, with explicit tolerances.
 
@@ -246,6 +284,7 @@ def compare_releases(spec: Comparison) -> dict:
         "paired_outcomes": flip_metrics(expected, baseline, candidate),
         "causal_attribution": "not_assessed",
         "limit_evidence": limit_evidence,
+        "plan_review": plan_review(rows),
         "statistical_significance": (
             "all-case exact McNemar; declared slice limits checked with simultaneous "
             "confidence intervals"

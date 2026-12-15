@@ -171,6 +171,19 @@ def _evidence_overview(candidate: dict, esc) -> str:
             "observed values. For each inconclusive limit the slice table estimates how "
             "many cases would settle it if the observed rates held.</p>"
         )
+    review = candidate.get("plan_review")
+    if review and review["notes"]:
+        weak = review["groups_below_threshold_without_minimum"]
+        listed = "; ".join(
+            f"{esc(str(item['name']))} ({item['baseline_accuracy']:.1%})" for item in weak[:10]
+        )
+        more = f"; and {len(weak) - 10} more" if len(weak) > 10 else ""
+        text += (
+            '<p id="plan-review"><strong>Plan review:</strong> '
+            + " ".join(esc(note) for note in review["notes"])
+            + (f" Groups: {listed}{more}." if weak else "")
+            + " This changes no result above.</p>"
+        )
     transitions = flips.get("negative_flip_transitions") or []
     if transitions:
         rows = "".join(
