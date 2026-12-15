@@ -18,11 +18,11 @@ When you replace a classifier with a new version, overall accuracy can stay the 
 
 A Banking77 intent classifier (77 customer-support intents) was quantized from 32-bit floats to 8-bit integers. On 1,969 test cases:
 
-- **Accuracy was unchanged:** 1,734 correct for both versions (88.07%).
-- **8 predictions changed:** 3 fixed an error, 3 introduced an error, 2 moved between two wrong labels. The report lists all eight.
-- **Negative flip rate 0.15%** (3 of 1,969; exact 95% interval 0.03% to 0.44%): the share of cases the old version got right and the new one gets wrong, as defined by Yan et al. ([CVPR 2021](https://doi.org/10.1109/CVPR46437.2021.01407)). The report also gives backward trust and error compatibility (Srivastava et al., [KDD 2020](https://doi.org/10.1145/3394486.3403379)); see [metrics](docs/metrics.md).
-- **The overall limit is shown met:** a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
-- **None of the 77 per-intent limits can be confirmed.** With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
+- Accuracy was unchanged: 1,734 correct for both versions (88.07%).
+- 8 predictions changed: 3 fixed an error, 3 introduced an error, 2 moved between two wrong labels. The report lists all eight.
+- Negative flip rate 0.15% (3 of 1,969; exact 95% interval 0.03% to 0.44%): the share of cases the old version got right and the new one gets wrong, as defined by Yan et al. ([CVPR 2021](https://doi.org/10.1109/CVPR46437.2021.01407)). The report also gives backward trust and error compatibility (Srivastava et al., [KDD 2020](https://doi.org/10.1145/3394486.3403379)); see [metrics](docs/metrics.md).
+- The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
+- None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
 
 That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)).
 
@@ -32,11 +32,11 @@ Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecom
 
 A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the data, the kind of planned update the US FDA's change control plan guidance covers. Every rule was fixed before testing ([protocol](examples/skin_lesion_update/PROTOCOL.md)). On 1,493 test lesions:
 
-- **Version 2 was more accurate:** 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
-- **It would still fail the plan.** Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
-- **Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed.** Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
+- Version 2 was more accurate: 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
+- It would still fail the plan. Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
+- Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed. Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
 
-- **A second test on 966 melanomas from two other hospitals** ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
+- A second test on 966 melanomas from two other hospitals ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
 
 Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
 
@@ -46,15 +46,19 @@ Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 
 Model vendors replace dated snapshots of their models. Using Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions, five such updates were compared under a plan fixed before any answer was downloaded ([protocol](examples/helm_medqa_updates/PROTOCOL.md)). Nothing was run here except the comparison.
 
-- **Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit.** Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
-- **Answers moved far more than accuracy.** The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
+- Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit. Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
+- Answers moved far more than accuracy. The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
 - The other four 1-point limits were met, though claude-instant-v1 and claude-instant-1.2 gave the same letter on all 1,000 questions, so that pair likely compares one model with itself. Details: [docs/vendor-updates-medqa.md](docs/vendor-updates-medqa.md).
 
 ## Try it
 
-**In the browser, nothing to install.** [Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](web/).
+### In the browser, nothing to install
 
-**From the command line.** Python 3.12 or later, from a checkout:
+[Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](web/).
+
+### From the command line
+
+Python 3.12 or later, from a checkout:
 
 ```bash
 python -m pip install .
@@ -72,26 +76,34 @@ Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` su
 | `violation` | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 
-**Find which groups got worse.** Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
+### Find which groups got worse
+
+Give a CSV of per-case metadata (source, length, region, anything you log). `prediction-diff slices` searches every group it defines for ones where the new model lost accuracy, and keeps the chance of any false report at 5%. In a 1,000-run benchmark on real Banking77 messages, a point-estimate rule flagged about 10 unaffected groups per run. This search flagged one in 1.4% of runs, and found small planted regressions 1.3 to 5.7 times as often as a Bonferroni search ([method and benchmark](docs/find-regressed-groups.md)).
 
 ```bash
 prediction-diff slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
 ```
 
-**No metadata? Search groups of similar inputs.** `prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
+### No metadata? Search groups of similar inputs
+
+`prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
 
 ```bash
 pip install '.[discover]'
 prediction-diff discover examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv --texts examples/deployment_comparison/case_inputs.json
 ```
 
-**Not a classifier? Use pass or fail outcomes.** Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `prediction-diff outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](docs/pass-fail-outcomes.md)).
+### Not a classifier? Use pass or fail outcomes
+
+Search hits, graded chatbot answers and test results work too: give one row per case with a pass or fail for each version, or a numeric grade with `--pass-at`. `prediction-diff outcomes` turns it into the inputs above, so the report, the gate and both group searches all apply, with accuracy read as pass rate. In a worked search example on SciFact, adding stemming raised top-10 hits from 80.7% to 83.0% and the 21 lost queries did not cluster in any group; indexing only the first three sentences of each abstract cut hits to 70.1%, worst for groups of claims whose key evidence sits later in the paper ([guide and example](docs/pass-fail-outcomes.md)).
 
 ```bash
 prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/policy.json inputs/predictions.csv report
 ```
 
-**Run it in GitHub Actions.** The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
+### Run it in GitHub Actions
+
+The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
 
 ```yaml
 - uses: Kushrishi/prediction-diff@main
@@ -102,16 +114,18 @@ prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/po
     fail-on: violation
 ```
 
-**Compare against retraining noise.** Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
+### Compare against retraining noise
+
+Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
 ![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
 
 ## How it works
 
-1. **Align** the two prediction sets case by case and reject evaluation records that do not line up.
-2. **Classify every change** as a fix, a new error or a wrong-to-wrong switch, and compute the negative flip rate, an exact McNemar test and backward-compatibility scores.
-3. **Check each declared limit twice:** against observed accuracy, and against a confidence interval that holds jointly across all limits. Each limit is reported as shown met, shown violated or inconclusive.
-4. **Write the report**, keeping the source files' hashes so the result can be traced.
+1. Align the two prediction sets case by case and reject evaluation records that do not line up.
+2. Classify every change as a fix, a new error or a wrong-to-wrong switch, and compute the negative flip rate, an exact McNemar test and backward-compatibility scores.
+3. Check each declared limit twice: against observed accuracy, and against a confidence interval that holds jointly across all limits. Each limit is reported as shown met, shown violated or inconclusive.
+4. Write the report, keeping the source files' hashes so the result can be traced.
 
 Definitions and references for every metric: [docs/metrics.md](docs/metrics.md). Intervals assume independent cases; duplicated or correlated cases make them too narrow. The tool does not measure drift, calibration or non-classification metrics.
 
