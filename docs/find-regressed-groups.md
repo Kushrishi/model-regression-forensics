@@ -47,17 +47,17 @@ training randomness only, it reports no group.
 
 ## How it decides
 
-1. **List groups from the metadata alone.** Every value of every column, and every
+1. List groups from the metadata alone. Every value of every column, and every
    pair of values from two columns, with at least 20 cases. Numeric columns with
    more than 12 distinct values are split at their quartiles. The list is fixed
    before any prediction is looked at.
-2. **Test each group.** Count new errors and fixes inside it. An exact one-sided
+2. Test each group. Count new errors and fixes inside it. An exact one-sided
    McNemar test asks whether new errors outnumber fixes by more than chance.
-3. **Correct for the search.** Tarone's method (Biometrics, 1990): a group with *d*
+3. Correct for the search. Tarone's method (Biometrics, 1990): a group with *d*
    changed answers can never reach a p-value below 0.5<sup>*d*</sup>, so groups
    that could not be significant are not counted. This keeps the familywise error
    at 5% and is never less powerful than Bonferroni.
-4. **Report** each group found with its accuracy change and a Tango score interval
+4. Report each group found with its accuracy change and a Tango score interval
    at the same familywise level.
 
 Settings: `--alpha` (default 0.05), `--min-support` (20), `--max-depth` (1 or 2),
@@ -76,7 +76,7 @@ regression: each case the baseline got right is made wrong with probability 20% 
 40%. A reported group that shares no case with the planted group is a false report.
 1,000 runs per row ([results](assets/slice-benchmark.json)).
 
-**Runs with at least one false report** (lower is better):
+Runs with at least one false report (lower is better):
 
 | Scenario | This tool | Bonferroni | No correction | Observed drop ≥ 5 pts |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ regression: each case the baseline got right is made wrong with probability 20% 
 | Messages with a digit (46 cases), 40% | 0.8% | 0.2% | 24.9% | 100% |
 | Shortest 10% of messages (196 cases), 40% | 0.4% | 0.2% | 23.0% | 85.0% |
 
-**Runs where the planted group was found** (higher is better):
+Runs where the planted group was found (higher is better):
 
 | Scenario | This tool | Bonferroni | No correction | Observed drop ≥ 5 pts |
 | --- | ---: | ---: | ---: | ---: |

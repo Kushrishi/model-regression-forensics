@@ -10,12 +10,12 @@ example. It is about checking a research model, not about any clinical product.
 
 ## Three questions a plan has to answer
 
-1. **Did any group get worse?** A largest acceptable drop per group
+1. Did any group get worse? A largest acceptable drop per group
    (`maximum_accuracy_drop`). This compares the new version with the old one on
    the same cases.
-2. **Is each group good enough?** A minimum accuracy per group
+2. Is each group good enough? A minimum accuracy per group
    (`minimum_accuracy`). This looks at the new version alone.
-3. **Is the test set big enough to tell?** Prediction Diff passes a limit only
+3. Is the test set big enough to tell? Prediction Diff passes a limit only
    when its interval shows the limit met. For a limit it cannot settle, it gives
    `cases_to_decide`, the number of cases that would settle it if the observed
    rates held.
@@ -37,7 +37,9 @@ and no minimum. On 966 melanomas from two other hospitals:
 The update passed. Both versions call only about 1 in 8 of these melanomas
 melanoma, and the plan had no limit that could fail them for it.
 
-**With a minimum.** The same predictions, run again with one added limit, show
+### With a minimum
+
+The same predictions, run again with one added limit, show
 what a floor does. The added limit is a minimum melanoma accuracy of 40%, a
 number picked here only to show the mechanics. This run is an illustration made
 after the data had been seen, not a test of the update:
@@ -65,18 +67,18 @@ first HAM10000 test, it names five diagnoses, melanoma (48.8%) among them.
 
 ## Writing the limits
 
-- **Pick the groups that matter clinically first,** such as each cancer
+- Pick the groups that matter clinically first, such as each cancer
   diagnosis, then the groups the data records (sex, age, body site). Each group
   is one more limit, and the simultaneous intervals widen with the number of
   limits.
-- **Give critical groups a floor as well as a drop limit.** The floor should
+- Give critical groups a floor as well as a drop limit. The floor should
   come from what the use needs, set before testing, not from what the model
   happens to score.
-- **Check the size before testing.** On HAM10000, ruling out a 5-point melanoma
+- Check the size before testing: on HAM10000, ruling out a 5-point melanoma
   drop needed about 693 test melanomas when the whole dataset had 614. If a
   limit cannot be settled by the data you have, the plan should say where more
   cases will come from.
-- **Test on data from other sites.** Both skin-lesion versions found 48.8% of
+- Test on data from other sites. Both skin-lesion versions found 48.8% of
   HAM10000 melanomas and about 13% of melanomas from other hospitals. A test set
   from the training source alone would not have shown that.
 

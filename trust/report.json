@@ -127,7 +127,7 @@
         "method": "Tango score interval for paired accuracy change"
       },
       "evidence": {"level": 4, "data": "Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison", "plan_fixed_first": true},
-      "limits": ["Exam-style questions, not patient data", "HELM ran each snapshot once, so answer changes with no update are not measured"],
+      "limits": ["Exam-style questions, not patient data", "Settled on 1,089 other medical questions by a second plan: a drop, shown in vendor-update-flash-mmlu"],
       "details": "docs/vendor-updates-medqa.md"
     },
     {
@@ -146,8 +146,46 @@
         "method": "Clopper-Pearson exact interval, questions treated as independent"
       },
       "evidence": {"level": 4, "data": "the same HELM Lite MedQA answers", "plan_fixed_first": true},
-      "limits": ["Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise"],
+      "limits": ["Reruns with no update changed none of 6,000 answers (no-update-control), so the changes are the update's, as far as those reruns show"],
       "details": "docs/vendor-updates-medqa.md"
+    },
+    {
+      "id": "vendor-update-flash-mmlu",
+      "question": "On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?",
+      "status": "shown",
+      "answer": "Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.6% to 74.0%, and 148 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits.",
+      "measure": "accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions",
+      "unit": "points",
+      "value": {"from": "examples/helm_medical_updates/result.json#/updates/2/accuracy_change", "shown": -8.5, "digits": 1, "scale": 100},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/0", "shown": -11.1, "digits": 1, "scale": 100},
+        "high": {"from": "examples/helm_medical_updates/result.json#/updates/2/limits/0/accuracy_change_interval/1", "shown": -6.1, "digits": 1, "scale": 100},
+        "method": "Tango score interval for paired accuracy change"
+      },
+      "evidence": {"level": 4, "data": "HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects", "plan_fixed_first": true},
+      "limits": ["Exam-style questions, not patient data", "Why college biology dropped so much is not known"],
+      "details": "docs/vendor-updates-medical.md"
+    },
+    {
+      "id": "no-update-control",
+      "question": "When a model was sent the same medical questions again with no update, did any answers change?",
+      "status": "shown",
+      "answer": "No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. Changed answers in these updates are the update's doing.",
+      "measure": "share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate)",
+      "unit": "%",
+      "value": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate", "shown": 0.0, "digits": 2, "scale": 100},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/0", "shown": 0.0, "digits": 2, "scale": 100},
+        "high": {"from": "examples/helm_medical_updates/result.json#/control/negative_flip_rate_interval/1", "shown": 0.06, "digits": 2, "scale": 100},
+        "method": "Clopper-Pearson exact interval, answers treated as independent"
+      },
+      "evidence": {"level": 4, "data": "6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded", "plan_fixed_first": true},
+      "limits": ["The reruns used other questions and a different deployment from the updates", "Three models, two question sets"],
+      "details": "docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update"
     },
     {
       "id": "false-alarms",

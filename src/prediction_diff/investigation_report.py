@@ -332,6 +332,8 @@ def render(directory: Path, output: Path) -> None:
     page = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Model release investigation</title>
+<meta name="description"
+ content="Case-by-case comparison of two model releases, recomputed from saved predictions.">
 <style>body{font:16px system-ui;max-width:1400px;margin:40px auto;padding:0 24px;
 color:#17212b}
 table{border-collapse:collapse;width:100%;margin:20px 0;display:block;
@@ -360,6 +362,7 @@ label{display:inline-flex;flex-direction:column;margin-right:12px}
 summary{cursor:pointer;font-weight:600}
 h1,h2{line-height:1.2}
 </style>
+<main>
 <h1>Model release investigation</h1>
 <p>Recomputed from saved predictions. Repair success does not identify a unique
 historical cause. Slices may overlap. Policy results compare observed values with the
@@ -505,7 +508,7 @@ that treat cases as independent.</p>
         page = page.replace("</html>", "") + f"<h2>Input attribution</h2><p>{esc(notice)}</p>"
     page = (
         page.replace("</html>", "")
-        + """
+        + """</main>
 <script>
 const rows = [...document.querySelectorAll('#cases tbody tr')];
 // Decode the escaped display once; HTML parsing must never rewrite original IDs.
