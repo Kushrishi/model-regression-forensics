@@ -109,6 +109,27 @@ def _change_interval(row: dict) -> str:
     return f"{_points(bounds[0])} to {_points(bounds[1])}" if bounds else "Not computed"
 
 
+def _release_names(candidate: dict, esc) -> str:
+    """Name the two releases, unless they carry the default names."""
+    names = (candidate["baseline_release_id"], candidate["candidate_release_id"])
+    if names == ("baseline", "candidate"):
+        return ""
+    return f"Comparing {esc(names[0])} (baseline) with {esc(names[1])} (candidate). "
+
+
+def _limits_checked(evidence: dict) -> str:
+    """How the declared limits were checked, in words that fit one limit or many."""
+    count = evidence["declared_limits"]
+    level = f"{evidence['familywise_confidence']:.0%}"
+    if count == 1:
+        return f"The declared limit, checked against a {level} interval"
+    each = f"{evidence['per_limit_confidence'] * 100:.4g}%"
+    return (
+        f"The {count} declared limits, checked against {level} intervals that hold "
+        f"together (Bonferroni, {each} each)"
+    )
+
+
 def _evidence_overview(candidate: dict, esc) -> str:
     """Interval evidence and compatibility scores; older records without them show nothing."""
     flips = candidate["paired_outcomes"]
@@ -125,19 +146,23 @@ def _evidence_overview(candidate: dict, esc) -> str:
         trust = flips["backward_trust_compatibility"]
         error = flips["backward_error_compatibility"]
         text += (
-            "<p>Backward trust compatibility: "
-            + (f"{trust:.2%}" if trust is not None else "undefined (baseline had no correct cases)")
-            + " of the cases the baseline got right are still right. Backward error "
-            "compatibility: "
-            + (f"{error:.2%}" if error is not None else "undefined (candidate made no errors)")
-            + " of the candidate's errors were already baseline errors.</p>"
+            "<p>"
+            + (
+                f"Of the cases the baseline got right, {trust:.2%} are still right "
+                "(backward trust compatibility). "
+                if trust is not None
+                else "The baseline got no case right. "
+            )
+            + (
+                f"Of the candidate's errors, {error:.2%} were errors the baseline also made "
+                "(backward error compatibility).</p>"
+                if error is not None
+                else "The candidate made no errors.</p>"
+            )
         )
     if evidence:
         text += (
-            '<p id="limit-evidence">Statistical evidence for the '
-            f"{evidence['declared_limits']} declared limits, with simultaneous "
-            f"{evidence['familywise_confidence']:.0%} intervals (Bonferroni, "
-            f"{evidence['per_limit_confidence']:.4%} each): "
+            '<p id="limit-evidence">' + _limits_checked(evidence) + ": "
             f"{len(evidence['met'])} shown met, {len(evidence['not_met'])} shown violated, "
             f"{len(evidence['inconclusive'])} inconclusive. "
             f"Shown violated: {esc(', '.join(evidence['not_met']) or 'None')}. "
@@ -359,8 +384,7 @@ that treat cases as independent.</p>
     # Count each case once across the entire input, never pool overlapping slices.
     overview = (
         '<section id="decision-overview"><h2>Release decision</h2>'
-        f"<p>Baseline: {esc(candidate['baseline_release_id'])}; "
-        f"candidate: {esc(candidate['candidate_release_id'])}. "
+        f"<p>{_release_names(candidate, esc)}"
         f"Candidate policy result: {'Pass' if candidate['passed'] else 'Fail'}.</p>"
         f"<p>{len(candidate['slices']) - len(failed)} of {len(candidate['slices'])} "
         "declared slices passed their accuracy-drop limits and any accuracy floors. "

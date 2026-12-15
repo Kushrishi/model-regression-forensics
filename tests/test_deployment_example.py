@@ -100,7 +100,7 @@ def test_saved_deployment_case_counts_and_policy(tmp_path):
     assert evidence["met"] == ["all"]
     assert "All-case accuracy change (candidate minus baseline): +0.00 pp, 95% CI -0.31 pp" in page
     assert "1 shown met, 0 shown violated, 77 inconclusive" in page
-    assert "Backward trust compatibility: 99.83%" in page
+    assert "99.83% are still right (backward trust compatibility)" in page
     assert "exact 95% CI 0.03% to 0.44%" in page
     assert "Negative flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page
     assert "positive flip rate: 3/1969 (0.15%; exact 95% CI 0.03% to 0.44%)" in page
