@@ -219,24 +219,26 @@ def version3_views(path: Path, copies: int, seed_key: str) -> list[np.ndarray]:
     return views
 
 
-def features(session: ort.InferenceSession, paths: list[Path], copies: int) -> np.ndarray:
-    rows = []
-    batch: list[np.ndarray] = []
-
-    def flush() -> None:
-        if batch:
-            pooled = session.run(["464"], {"input": np.stack(batch)})[0]
-            rows.extend(pooled.reshape(len(batch), -1).astype(np.float32))
-            batch.clear()
-
-    for count, path in enumerate(paths, 1):
-        batch.extend(version3_views(path, copies, path.stem))
-        if len(batch) >= 48:
-            flush()
-        if count % 2000 == 0:
-            print(f"features {count}/{len(paths)}", flush=True)
-    flush()
-    return np.stack(rows)
+def features(
+    session: ort.InferenceSession, paths: list[Path], copies: int, cache: Path
+) -> np.ndarray:
+    """Pooled backbone features of every view, saved in chunks so a stopped run resumes."""
+    cache.mkdir(parents=True, exist_ok=True)
+    chunks = []
+    for start in range(0, len(paths), 1000):
+        part = cache / f"{start:06d}.npy"
+        if not part.exists():
+            views = [
+                v for p in paths[start : start + 1000] for v in version3_views(p, copies, p.stem)
+            ]
+            pooled = [
+                session.run(["464"], {"input": np.stack(views[k : k + 48])})[0]
+                for k in range(0, len(views), 48)
+            ]
+            np.save(part, np.concatenate(pooled).reshape(len(views), -1).astype(np.float32))
+            print(f"features {min(start + 1000, len(paths))}/{len(paths)}", flush=True)
+        chunks.append(np.load(part))
+    return np.concatenate(chunks)
 
 
 # ---------------------------------------------------------------- version 3
@@ -266,9 +268,9 @@ def develop(args: argparse.Namespace) -> None:
     ]
     tune += [(args.images / f"{i}.jpg", y) for i, y in selection["bcn_tune"]]
     session = feature_session(args.model)
-    x = features(session, [p for p, _ in train], JITTER_COPIES)
+    x = features(session, [p for p, _ in train], JITTER_COPIES, args.out / "cache" / "train")
     y = np.repeat(np.array([label for _, label in train]), 1 + JITTER_COPIES)
-    x_tune = features(session, [p for p, _ in tune], 0)
+    x_tune = features(session, [p for p, _ in tune], 0, args.out / "cache" / "tune")
     y_tune = np.array([label for _, label in tune])
     mean = x.mean(axis=0)
     scale = x.std(axis=0)
