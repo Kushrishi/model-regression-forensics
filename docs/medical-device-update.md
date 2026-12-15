@@ -6,14 +6,14 @@ runs that check on a public dermatology dataset, with every rule fixed before
 any test result was seen ([protocol](../examples/skin_lesion_update/PROTOCOL.md),
 merged in #128).
 
-**Short answer:** version 2 was more accurate overall and no group was shown to
+Version 2 was more accurate overall and no group was shown to
 be worse. But under the plan fixed in advance it would not ship, because for 9 of
 the 21 groups the test set was too small to show it was not worse. Melanoma is
 the clearest case: accuracy was the same in both versions, yet 27 of 123 answers
 changed, and ruling out a 5-point drop would take about 693 test melanomas. The
 whole dataset has 614.
 
-**Follow-up (15 December 2026):** a second test, planned in advance, used 966
+A follow-up test on 15 December 2026, planned in advance, used 966
 melanomas from two other hospitals and ruled out a 5-point melanoma drop. It
 also showed that both versions find only about 1 in 8 of those melanomas. See
 [Follow-up: melanomas from other hospitals](#follow-up-melanomas-from-other-hospitals).
@@ -35,17 +35,17 @@ regulator is involved.
 
 ## Setup
 
-- **Data:** HAM10000 (Tschandl, Rosendahl and Kittler, *Scientific Data* 5,
+- Data: HAM10000 (Tschandl, Rosendahl and Kittler, *Scientific Data* 5,
   180161, 2018; CC BY-NC 4.0), 10,015 dermoscopic images of 7,470 lesions in 7
   diagnoses. Split by lesion: 4,482 for training, 1,495 for tuning, 1,493 for
   testing, one image per test lesion.
-- **Model:** frozen MobileNetV2 features (ONNX Model Zoo, pinned by hash) with a
+- Model: frozen MobileNetV2 features (ONNX Model Zoo, pinned by hash) with a
   logistic regression output layer, saved as one ONNX file per version.
-- **Version 1** (the cleared product): trained on half of the training lesions.
-  **Version 2** (the planned update): trained on all of them. **Rerun:** version
+- Version 1 (the cleared product): trained on half of the training lesions.
+  Version 2 (the planned update): trained on all of them. Rerun: version
   1's recipe on the other half, to show how many answers change from the training
   sample alone.
-- **Acceptance:** 21 limits on the largest acceptable accuracy drop: 1 point
+- Acceptance: 21 limits on the largest acceptable accuracy drop: 1 point
   overall, 5 points in each group by sex, age band, body site, how the diagnosis
   was confirmed and true diagnosis. Simultaneous 95% intervals across all 21.
 
@@ -65,7 +65,7 @@ The rerun, which only swapped the training sample, made 94 answers wrong that
 version 1 had right and changed 15.5% of all answers. The update changed 9.1%. So
 the update churned less than a retrain on different data of the same size.
 
-**Acceptance limits: 12 shown met, 0 shown violated, 9 inconclusive.** The plan
+Acceptance limits: 12 shown met, 0 shown violated, 9 inconclusive. The plan
 needs all 21 shown met, so version 2 does not pass.
 
 | Group | Test lesions | Version 1 | Version 2 | Largest drop not ruled out | Result | Lesions needed |
@@ -87,18 +87,24 @@ feet, both confirmation types, melanocytic nevus) were shown met. Every row is i
 planning estimate: the group size at which the interval would settle if the
 observed rates held.
 
-**Melanoma.** Both versions got 60 of 123 melanomas right, but not the same 60:
+### Melanoma
+
+Both versions got 60 of 123 melanomas right, but not the same 60:
 11 became wrong (9 of them now called a mole), 11 became right, and 5 moved from
 one wrong answer to another. The unchanged score hides that 27 of 123 melanoma
 answers (22%) changed, and 123 lesions cannot rule out a drop of almost 13 points.
 
-**Cancer referral** (secondary). Among the 234 test lesions that were cancers or
+### Cancer referral (secondary)
+
+Among the 234 test lesions that were cancers or
 precancers (melanoma, basal cell carcinoma, actinic keratosis or intraepithelial
 carcinoma), version 2 flagged 61.5% as one of those three, against 59.0%: 20 newly
 caught, 14 newly missed. A drop of up to 2.4 points is not ruled out, so the
 2-point limit is inconclusive; about 287 such lesions would settle it.
 
-**Group searches** (secondary). Searching 106 groups and pairs of groups from the
+### Group searches (secondary)
+
+Searching 106 groups and pairs of groups from the
 metadata, and 4,616 groups of similar-looking lesions built from the image
 features, found none that lost accuracy beyond chance (5% chance of any false
 report). Most groups were too small to test: 52 and 38 were testable.
@@ -111,31 +117,31 @@ merged before any prediction was made on them
 ([protocol](../examples/skin_lesion_external/PROTOCOL.md), #133). Same three ONNX
 files, nothing retrained.
 
-- **Data:** BCN20000 (Hospital Clínic de Barcelona, from the ISIC 2019 training
+- Data: BCN20000 (Hospital Clínic de Barcelona, from the ISIC 2019 training
   set) and ISIC 2020, one image per lesion. Selected: 1,105 melanoma lesions and
   2,711 benign ones (every BCN20000 nevus, benign keratosis, dermatofibroma and
   vascular lesion, and 1,000 random benign ISIC 2020 lesions). Both are CC BY-NC.
   No image or lesion ID is committed.
-- **Duplicate screen:** 598 selected images were within 4 bits of a HAM10000
+- Duplicate screen: 598 selected images were within 4 bits of a HAM10000
   image (592) or a kept BCN20000 image (6) on a 64-bit difference hash, and were
   dropped. That left 966 melanomas (443 BCN20000, 523 ISIC 2020) and 2,252 benign
   lesions. The hash is coarse (a 9 by 8 thumbnail), so many of the dropped images
   probably only look alike, for example because of the dark round edge that many
   dermoscopes leave. The screen cost cases. An extra run without it, which the
   plan did not include, is reported below.
-- **Acceptance:** two limits, each a drop of at most 5 points, with simultaneous
+- Acceptance: two limits, each a drop of at most 5 points, with simultaneous
   95% intervals (97.5% each). On melanomas, a pass is predicting melanoma. On
   benign lesions, a pass is not predicting melanoma, so version 2 could not pass
   by calling more lesions melanoma.
 
-**Both limits were shown met, so version 2 passes this plan.**
+Both limits were shown met, so version 2 passes this plan.
 
 | Limit | Lesions | Version 1 | Version 2 | Change (simultaneous interval) | Result |
 | --- | --- | --- | --- | --- | --- |
 | Melanoma called melanoma | 966 | 13.3% | 12.5% | −0.7 points (−3.1 to +1.7) | met |
 | Benign not called melanoma | 2,252 | 96.0% | 96.4% | +0.5 points (−0.4 to +1.4) | met |
 
-**The bigger finding is how few melanomas either version finds here.** On
+The bigger finding is how few melanomas either version finds here. On
 HAM10000 test lesions, both versions called 48.8% of melanomas melanoma. On these
 966 from other hospitals, version 1 found 128 (13.3%, 95% interval 11.2% to
 15.6%) and version 2 found 121 (12.5%). Version 1 called 646 of them (67%) a
@@ -162,7 +168,9 @@ than the update did. Not in the plan: without the HAM10000 screen (1,077
 melanomas and 2,658 benign lesions), both limits are still shown met, with
 melanoma at −0.7 points (−3.0 to +1.5).
 
-**Limits of this follow-up.** The screen only catches near-identical images; the
+### Limits of this follow-up
+
+The screen only catches near-identical images; the
 same lesion photographed twice, or one patient in both HAM10000 and ISIC 2020,
 would get through. BCN20000 has no patient IDs. Both sets are mostly light skin,
 without skin-tone labels. The two versions are small demonstration models, not
