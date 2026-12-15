@@ -13,6 +13,11 @@ the clearest case: accuracy was the same in both versions, yet 27 of 123 answers
 changed, and ruling out a 5-point drop would take about 693 test melanomas. The
 whole dataset has 614.
 
+**Follow-up (15 December 2026):** a second test, planned in advance, used 966
+melanomas from two other hospitals and ruled out a 5-point melanoma drop. It
+also showed that both versions find only about 1 in 8 of those melanomas. See
+[Follow-up: melanomas from other hospitals](#follow-up-melanomas-from-other-hospitals).
+
 ## Why this matters
 
 The US FDA's guidance on predetermined change control plans (PCCPs) for
@@ -97,6 +102,72 @@ caught, 14 newly missed. A drop of up to 2.4 points is not ruled out, so the
 metadata, and 4,616 groups of similar-looking lesions built from the image
 features, found none that lost accuracy beyond chance (5% chance of any false
 report). Most groups were too small to test: 52 and 38 were testable.
+
+## Follow-up: melanomas from other hospitals
+
+HAM10000 has too few melanomas to settle the melanoma limit, so a second test
+asked the same question on images that neither version had seen. The plan was
+merged before any prediction was made on them
+([protocol](../examples/skin_lesion_external/PROTOCOL.md), #133). Same three ONNX
+files, nothing retrained.
+
+- **Data:** BCN20000 (Hospital Clínic de Barcelona, from the ISIC 2019 training
+  set) and ISIC 2020, one image per lesion. Selected: 1,105 melanoma lesions and
+  2,711 benign ones (every BCN20000 nevus, benign keratosis, dermatofibroma and
+  vascular lesion, and 1,000 random benign ISIC 2020 lesions). Both are CC BY-NC.
+  No image or lesion ID is committed.
+- **Duplicate screen:** 598 selected images were within 4 bits of a HAM10000
+  image (592) or a kept BCN20000 image (6) on a 64-bit difference hash, and were
+  dropped. That left 966 melanomas (443 BCN20000, 523 ISIC 2020) and 2,252 benign
+  lesions. The hash is coarse (a 9 by 8 thumbnail), so many of the dropped images
+  probably only look alike, for example because of the dark round edge that many
+  dermoscopes leave. The screen cost cases. An extra run without it, which the
+  plan did not include, is reported below.
+- **Acceptance:** two limits, each a drop of at most 5 points, with simultaneous
+  95% intervals (97.5% each). On melanomas, a pass is predicting melanoma. On
+  benign lesions, a pass is not predicting melanoma, so version 2 could not pass
+  by calling more lesions melanoma.
+
+**Both limits were shown met, so version 2 passes this plan.**
+
+| Limit | Lesions | Version 1 | Version 2 | Change (simultaneous interval) | Result |
+| --- | --- | --- | --- | --- | --- |
+| Melanoma called melanoma | 966 | 13.3% | 12.5% | −0.7 points (−3.1 to +1.7) | met |
+| Benign not called melanoma | 2,252 | 96.0% | 96.4% | +0.5 points (−0.4 to +1.4) | met |
+
+**The bigger finding is how few melanomas either version finds here.** On
+HAM10000 test lesions, both versions called 48.8% of melanomas melanoma. On these
+966 from other hospitals, version 1 found 128 (13.3%, 95% interval 11.2% to
+15.6%) and version 2 found 121 (12.5%). Version 1 called 646 of them (67%) a
+mole (melanocytic nevus). Both versions lose most of their melanoma accuracy on
+images from other cameras and hospitals. The plan only limited the change between
+versions, so it passed an update to a model that misses most melanomas from other
+hospitals. A plan that also set a minimum accuracy on outside data would have
+failed both versions. Prediction Diff supports that kind of limit
+(`minimum_accuracy`), but this plan did not set one.
+
+Other measures fixed in the plan:
+
+| Measure | Result |
+| --- | --- |
+| Melanoma answers that changed | 199 of 966 (20.6%; 22% on HAM10000) |
+| Melanoma, BCN20000 only | 17.2% to 16.0%, −1.1 points (95% interval −4.6 to +2.3) |
+| Melanoma, ISIC 2020 only | 9.9% to 9.6%, −0.4 points (−3.0 to +2.2) |
+| Melanoma change, resampling patients instead of lesions | 95% interval −2.8 to +1.3 (−2.8 to +1.4 treating lesions as independent) |
+| Rerun against version 1, melanoma | −2.1 points (95% interval −4.6 to +0.4) |
+| Rerun against version 1, benign not called melanoma | +1.6 points (95% interval +0.6 to +2.5) |
+
+The rerun, which only swapped the training sample, moved melanoma accuracy more
+than the update did. Not in the plan: without the HAM10000 screen (1,077
+melanomas and 2,658 benign lesions), both limits are still shown met, with
+melanoma at −0.7 points (−3.0 to +1.5).
+
+**Limits of this follow-up.** The screen only catches near-identical images; the
+same lesion photographed twice, or one patient in both HAM10000 and ISIC 2020,
+would get through. BCN20000 has no patient IDs. Both sets are mostly light skin,
+without skin-tone labels. The two versions are small demonstration models, not
+clinical tools. Aggregates are in
+[result.json](../examples/skin_lesion_external/result.json).
 
 ## What this shows and does not show
 
