@@ -1,0 +1,130 @@
+# A skin-lesion classifier update, checked group by group
+
+A medical AI product is cleared, then retrained on more data. Before the new
+version ships, can its maker show that no patient group got worse? This study
+runs that check on a public dermatology dataset, with every rule fixed before
+any test result was seen ([protocol](../examples/skin_lesion_update/PROTOCOL.md),
+merged in #128).
+
+**Short answer:** version 2 was more accurate overall and no group was shown to
+be worse. But under the plan fixed in advance it would not ship, because for 9 of
+the 21 groups the test set was too small to show it was not worse. Melanoma is
+the clearest case: accuracy was the same in both versions, yet 22 of 123 answers
+changed, and ruling out a 5-point drop would take about 693 test melanomas. The
+whole dataset has 614.
+
+## Why this matters
+
+The US FDA's guidance on predetermined change control plans (PCCPs) for
+AI-enabled device software, issued 4 December 2024, lets a maker agree a planned
+change in advance, such as retraining on new data. The plan has to fix the test
+data, acceptance criteria and statistical tests before the change, and the
+guidance asks whether identifiable subgroups are adequately represented. A
+typical acceptance check compares observed accuracy against a limit. That passes
+a small group whenever its observed accuracy looks fine, even when the group is
+far too small to tell. Prediction Diff passes a limit only when its interval
+shows the limit is met, and says how many more cases would settle the rest.
+
+This is a demonstration of the method on public data. No product, maker or
+regulator is involved.
+
+## Setup
+
+- **Data:** HAM10000 (Tschandl, Rosendahl and Kittler, *Scientific Data* 5,
+  180161, 2018; CC BY-NC 4.0), 10,015 dermoscopic images of 7,470 lesions in 7
+  diagnoses. Split by lesion: 4,482 for training, 1,495 for tuning, 1,493 for
+  testing, one image per test lesion.
+- **Model:** frozen MobileNetV2 features (ONNX Model Zoo, pinned by hash) with a
+  logistic regression output layer, saved as one ONNX file per version.
+- **Version 1** (the cleared product): trained on half of the training lesions.
+  **Version 2** (the planned update): trained on all of them. **Rerun:** version
+  1's recipe on the other half, to show how many answers change from the training
+  sample alone.
+- **Acceptance:** 21 limits on the largest acceptable accuracy drop: 1 point
+  overall, 5 points in each group by sex, age band, body site, how the diagnosis
+  was confirmed and true diagnosis. Simultaneous 95% intervals across all 21.
+
+Tuning picked C = 0.01 for all three versions, the smallest value in the fixed
+grid. The grid was not widened after the fact.
+
+## Results
+
+| Measure | Version 1 | Version 2 |
+| --- | --- | --- |
+| Accuracy, 1,493 test lesions | 80.8% | 82.3% |
+| Change (95% interval) | | +1.5 points (+0.1 to +2.9) |
+| Answers that became right | | 67 |
+| Answers that became wrong | | 45 |
+
+The rerun, which only swapped the training sample, made 94 answers wrong that
+version 1 had right and changed 15.5% of all answers. The update changed 9.1%. So
+the update churned less than a retrain on different data of the same size.
+
+**Acceptance limits: 12 shown met, 0 shown violated, 9 inconclusive.** The plan
+needs all 21 shown met, so version 2 does not pass.
+
+| Group | Test lesions | Version 1 | Version 2 | Largest drop not ruled out | Result | Lesions needed |
+| --- | --- | --- | --- | --- | --- | --- |
+| All test lesions | 1,493 | 80.8% | 82.3% | 0.7 | met | |
+| Melanoma | 123 | 48.8% | 48.8% | 12.8 | inconclusive | about 693 |
+| Basal cell carcinoma | 66 | 60.6% | 62.1% | 14.6 | inconclusive | about 283 |
+| Actinic keratosis or intraepithelial carcinoma | 45 | 31.1% | 40.0% | 9.6 | inconclusive | about 62 |
+| Benign keratosis | 146 | 48.6% | 52.7% | 8.0 | inconclusive | about 236 |
+| Dermatofibroma | 14 | 14.3% | 35.7% | 26.8 | inconclusive | about 35 |
+| Vascular lesion | 19 | 47.4% | 57.9% | 25.6 | inconclusive | about 56 |
+| Age under 30 | 78 | 80.8% | 82.1% | 13.5 | inconclusive | about 312 |
+| Arms and hands | 168 | 78.0% | 79.2% | 6.9 | inconclusive | about 256 |
+| Other or unknown body site | 46 | 89.1% | 87.0% | 20.1 | inconclusive | about 551 |
+
+The other 11 groups (both sexes, ages 30 and over, head and neck, trunk, legs and
+feet, both confirmation types, melanocytic nevus) were shown met. Every row is in
+[result.json](../examples/skin_lesion_update/result.json). "Lesions needed" is a
+planning estimate: the group size at which the interval would settle if the
+observed rates held.
+
+**Melanoma.** Both versions got 60 of 123 melanomas right, but not the same 60:
+11 became wrong (9 of them now called a mole) and 11 became right. The
+unchanged score hides that 18% of melanoma answers changed, and 123 lesions cannot rule
+out a drop of almost 13 points.
+
+**Cancer referral** (secondary). Among the 234 test lesions that were cancers or
+precancers (melanoma, basal cell carcinoma, actinic keratosis or intraepithelial
+carcinoma), version 2 flagged 61.5% as one of those three, against 59.0%: 20 newly
+caught, 14 newly missed. A drop of up to 2.4 points is not ruled out, so the
+2-point limit is inconclusive; about 287 such lesions would settle it.
+
+**Group searches** (secondary). Searching 106 groups and pairs of groups from the
+metadata, and 4,616 groups of similar-looking lesions built from the image
+features, found none that lost accuracy beyond chance (5% chance of any false
+report). Most groups were too small to test: 52 and 38 were testable.
+
+## What this shows and does not show
+
+- It shows that a plan with per-group limits needs per-group sample sizes to
+  match. Rare diagnoses decide the test set size, not the overall count.
+- It does not show that version 2 is worse for any group. Nothing was shown worse.
+- One public dataset from two centres, mostly light skin, with no skin-tone
+  labels: it says nothing about groups the data does not record.
+- Version 1 and 2 were built here, not taken from a real product. Some patients
+  have several lesions, which the dataset does not identify, so test cases are not
+  fully independent.
+
+## Reproduce
+
+Needs the HAM10000 images (Zenodo record 7895907), Python 3.12+, and NumPy,
+scikit-learn, onnx, onnxruntime and Pillow 12.3.0. Run here with scikit-learn
+1.10.0, onnxruntime 1.30.0 and NumPy 2.5.5 on a 4-core x86-64 Linux container.
+
+```bash
+python examples/skin_lesion_update.py IMAGES HAM10000_metadata.csv mobilenetv2-12.onnx OUT --stage develop
+python examples/skin_lesion_update.py IMAGES HAM10000_metadata.csv mobilenetv2-12.onnx OUT --stage test
+mrf-import OUT/policy.json OUT/predictions.csv OUT/report
+mrf-slices OUT/policy.json OUT/predictions.csv OUT/metadata.csv --json OUT/slices.json
+mrf-outcomes OUT/referral.csv OUT/referral --max-drop 0.02 --reference reference
+mrf-import OUT/referral/policy.json OUT/referral/predictions.csv OUT/referral/report
+mrf-discover OUT/policy.json OUT/predictions.csv --embeddings OUT/embeddings.csv --json OUT/discover.json
+python examples/skin_lesion_summary.py OUT examples/skin_lesion_update/result.json
+```
+
+The version 2 file (`OUT/candidate.onnx`, SHA-256 `5a90d5aa...05a1`) is also
+the model in Navigation & Replay's dermoscopy check.
