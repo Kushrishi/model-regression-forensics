@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.diagnose import (
+from prediction_diff.diagnose import (
     dump_ranking,
     load_observed_regressions,
     rank_candidates_changed_lexical_overlap,
@@ -12,7 +12,7 @@ from model_forensics.diagnose import (
     rank_candidates_random,
     rank_candidates_selected_role_overlap,
 )
-from model_forensics.lineage import DiagnosticManifest
+from prediction_diff.lineage import DiagnosticManifest
 
 
 def parse_args() -> argparse.Namespace:

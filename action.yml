@@ -67,7 +67,7 @@ runs:
         FAIL_ON: ${{ inputs.fail-on }}
       run: |
         set +e
-        mrf-import "$POLICY" "$PREDICTIONS" "$OUTPUT" --fail-on "$FAIL_ON" \
+        prediction-diff import "$POLICY" "$PREDICTIONS" "$OUTPUT" --fail-on "$FAIL_ON" \
           --markdown "$RUNNER_TEMP/prediction-diff.md" > "$RUNNER_TEMP/prediction-diff.json"
         status=$?
         set -e
@@ -94,7 +94,7 @@ runs:
           echo "count=0" >> "$GITHUB_OUTPUT"
           exit 0
         fi
-        mrf-slices "$POLICY" "$PREDICTIONS" "$METADATA" --json "$OUTPUT/regressed-groups.json" \
+        prediction-diff slices "$POLICY" "$PREDICTIONS" "$METADATA" --json "$OUTPUT/regressed-groups.json" \
           --markdown "$RUNNER_TEMP/prediction-diff-groups.md" > /dev/null
         { echo; cat "$RUNNER_TEMP/prediction-diff-groups.md"; } >> "$GITHUB_STEP_SUMMARY"
         count=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["regressed_slices"]))' "$OUTPUT/regressed-groups.json")

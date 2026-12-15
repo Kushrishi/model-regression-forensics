@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from model_forensics.exp009_m4 import (
+from prediction_diff.exp009_m4 import (
     M4CheckpointRecord,
     ascii_tokens,
     deterministic_random_candidate_scores,
@@ -13,7 +13,7 @@ from model_forensics.exp009_m4 import (
     tracin_slot_suspiciousness,
     validate_m4_checkpoint_records,
 )
-from model_forensics.exp009_release import Exp009ReleaseSlot
+from prediction_diff.exp009_release import Exp009ReleaseSlot
 
 
 def _slot(slot_id: str, *, text: str, label: str) -> Exp009ReleaseSlot:

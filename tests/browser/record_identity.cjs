@@ -38,7 +38,7 @@ const csv = row => row.map(value => `"${value.replaceAll('"', '""')}"`).join(','
       for (const row of cases) rows.push([release, row[0], row[index]]);
     }
     fs.writeFileSync(predictions, rows.map(csv).join('\r\n') + '\r\n');
-    const imported = spawnSync('python', ['-m', 'model_forensics.import_predictions', policy, predictions, output], {encoding: 'utf8'});
+    const imported = spawnSync('python', ['-m', 'prediction_diff.import_predictions', policy, predictions, output], {encoding: 'utf8'});
     assert.equal(imported.status, 0, imported.stderr || imported.error?.message);
     browser = await chromium.launch({headless: true, executablePath: process.env.MRF_BROWSER_EXECUTABLE});
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});

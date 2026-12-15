@@ -4,13 +4,13 @@ from dataclasses import replace
 
 import pytest
 
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     Banking77Record,
     DevelopmentPartition,
     content_id_for_record,
 )
-from model_forensics.exp009_release import build_clean_release_slots
-from model_forensics.exp009_release_training import (
+from prediction_diff.exp009_release import build_clean_release_slots
+from prediction_diff.exp009_release_training import (
     _collect_eval_logits,
     behavior_slice_metrics,
     validate_release_alignment,

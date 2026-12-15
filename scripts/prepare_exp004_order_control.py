@@ -6,8 +6,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.task import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.task import (
     EXP004_SHARD_IDS,
     build_exp004_data,
     build_exp004_intervention_train,

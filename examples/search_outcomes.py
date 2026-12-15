@@ -18,15 +18,15 @@ The script downloads the data from the dataset's own S3 bucket (or reads
 * ``outcomes.csv``: case_id,baseline,candidate as hit or miss
 * ``metadata.csv``: per-query columns fixed before any result was seen
   (claim_words, has_number, has_acronym, cited_abstracts, split)
-* ``texts.csv``: the claim text, for ``mrf-discover`` (CC BY-NC 2.0; not
+* ``texts.csv``: the claim text, for ``prediction-diff discover`` (CC BY-NC 2.0; not
   committed to this repository)
 
 Then, as in docs/pass-fail-outcomes.md::
 
-    mrf-outcomes OUT/outcomes.csv OUT/inputs
-    mrf-import OUT/inputs/policy.json OUT/inputs/predictions.csv OUT/report
-    mrf-slices OUT/inputs/policy.json OUT/inputs/predictions.csv OUT/metadata.csv
-    mrf-discover OUT/inputs/policy.json OUT/inputs/predictions.csv --texts OUT/texts.csv
+    prediction-diff outcomes OUT/outcomes.csv OUT/inputs
+    prediction-diff import OUT/inputs/policy.json OUT/inputs/predictions.csv OUT/report
+    prediction-diff slices OUT/inputs/policy.json OUT/inputs/predictions.csv OUT/metadata.csv
+    prediction-diff discover OUT/inputs/policy.json OUT/inputs/predictions.csv --texts OUT/texts.csv
 
 Requires NumPy and NLTK (``pip install numpy nltk``); runs in about a minute.
 """

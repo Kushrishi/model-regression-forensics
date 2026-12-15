@@ -5,8 +5,8 @@ import json
 import pytest
 from test_exp009_release_training import _partition
 
-from model_forensics.exp009_release import build_clean_release_slots
-from model_forensics.exp009_release_training import (
+from prediction_diff.exp009_release import build_clean_release_slots
+from prediction_diff.exp009_release_training import (
     _prepare_epoch_checkpoint_root,
     train_versioned_classifier_pilot,
 )
@@ -24,9 +24,9 @@ def test_checkpoint_root_rejects_existing_evidence(tmp_path):
 def test_epoch_capture_accepts_zero_warmup_and_keeps_final_producing_lr(tmp_path, monkeypatch):
     torch = pytest.importorskip("torch")
     pytest.importorskip("transformers")
-    from model_forensics import exp009_release_training as training
-    from model_forensics.exp009_classifier import Exp009ClassifierPilotConfig, _tensor_state_sha256
-    from model_forensics.exp009_m4 import M4CheckpointRecord, validate_m4_checkpoint_records
+    from prediction_diff import exp009_release_training as training
+    from prediction_diff.exp009_classifier import Exp009ClassifierPilotConfig, _tensor_state_sha256
+    from prediction_diff.exp009_m4 import M4CheckpointRecord, validate_m4_checkpoint_records
 
     class ToyModel(torch.nn.Module):
         def __init__(self):

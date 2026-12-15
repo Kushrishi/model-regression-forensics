@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from model_forensics.import_predictions import import_predictions
+from prediction_diff.import_predictions import import_predictions
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "deployment_comparison"
 

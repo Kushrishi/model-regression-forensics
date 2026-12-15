@@ -6,12 +6,12 @@ from dataclasses import replace
 
 import pytest
 
-from model_forensics.exp009_candidates import (
+from prediction_diff.exp009_candidates import (
     build_opaque_candidate_manifests,
     candidate_slots_from_manifest,
 )
-from model_forensics.exp009_data import content_id_for_record
-from model_forensics.exp009_release import Exp009ReleaseSlot
+from prediction_diff.exp009_data import content_id_for_record
+from prediction_diff.exp009_release import Exp009ReleaseSlot
 
 
 def _slot(slot_id: str, label: str, text: str) -> Exp009ReleaseSlot:

@@ -118,11 +118,11 @@ scikit-learn, onnx, onnxruntime and Pillow 12.3.0. Run here with scikit-learn
 ```bash
 python examples/skin_lesion_update.py IMAGES HAM10000_metadata.csv mobilenetv2-12.onnx OUT --stage develop
 python examples/skin_lesion_update.py IMAGES HAM10000_metadata.csv mobilenetv2-12.onnx OUT --stage test
-mrf-import OUT/policy.json OUT/predictions.csv OUT/report
-mrf-slices OUT/policy.json OUT/predictions.csv OUT/metadata.csv --json OUT/slices.json
-mrf-outcomes OUT/referral.csv OUT/referral --max-drop 0.02 --reference reference
-mrf-import OUT/referral/policy.json OUT/referral/predictions.csv OUT/referral/report
-mrf-discover OUT/policy.json OUT/predictions.csv --embeddings OUT/embeddings.csv --json OUT/discover.json
+prediction-diff import OUT/policy.json OUT/predictions.csv OUT/report
+prediction-diff slices OUT/policy.json OUT/predictions.csv OUT/metadata.csv --json OUT/slices.json
+prediction-diff outcomes OUT/referral.csv OUT/referral --max-drop 0.02 --reference reference
+prediction-diff import OUT/referral/policy.json OUT/referral/predictions.csv OUT/referral/report
+prediction-diff discover OUT/policy.json OUT/predictions.csv --embeddings OUT/embeddings.csv --json OUT/discover.json
 python examples/skin_lesion_summary.py OUT examples/skin_lesion_update/result.json
 ```
 

@@ -4,18 +4,18 @@ import hashlib
 import json
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp007 import build_exp007_data
-from model_forensics.exp008 import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp007 import build_exp007_data
+from prediction_diff.exp008 import (
     EXP008_FROZEN_MANIFEST_SHA256,
     EXP008_WORLD_COUNT,
     build_exp008_data,
     build_exp008_plan,
     exp008_internal_examples_sha256,
 )
-from model_forensics.task import sft_examples_sha256
+from prediction_diff.task import sft_examples_sha256
 
-MANIFEST = Path("src/model_forensics/data/exp008_frozen_worlds.json")
+MANIFEST = Path("src/prediction_diff/data/exp008_frozen_worlds.json")
 
 
 def test_exp008_manifest_hash_is_pinned() -> None:

@@ -5,7 +5,7 @@
   "next_check": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
   "runs": {
     "banking77": {
-      "command": ["python", "-m", "model_forensics.import_predictions", "examples/deployment_comparison/policy.json", "examples/deployment_comparison/predictions.csv", "{out}/report"]
+      "command": ["python", "-m", "prediction_diff.import_predictions", "examples/deployment_comparison/policy.json", "examples/deployment_comparison/predictions.csv", "{out}/report"]
     }
   },
   "claims": [
@@ -106,7 +106,7 @@
       "question": "When the group that got worse is not a column anyone logged, does the similarity search find it?",
       "status": "shown",
       "answer": "Often. When one intent lost 60% of its correct answers and the intent was not logged, the similarity search found it in 74.2% of runs; a search over the columns that were logged found it in 3.6%.",
-      "measure": "share of 500 simulated runs in which the planted intent was found by mrf-discover",
+      "measure": "share of 500 simulated runs in which the planted intent was found by prediction-diff discover",
       "unit": "%",
       "value": {"from": "docs/assets/discover-benchmark.json#/results/2/discover/found", "shown": 74.2, "digits": 1, "scale": 100},
       "range": null,

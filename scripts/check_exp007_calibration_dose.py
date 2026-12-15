@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from model_forensics.config import load_experiment_config
-from model_forensics.exp007 import EXP007_TARGET_DOSES
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp007 import EXP007_TARGET_DOSES
 
 
 def _load(path: str) -> dict[str, Any]:

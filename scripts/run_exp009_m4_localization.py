@@ -9,39 +9,39 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from model_forensics.exp009_attribution import (
+from prediction_diff.exp009_attribution import (
     aggregate_candidate_suspiciousness,
     rank_candidate_scores,
     target_pair_margin_summary,
 )
-from model_forensics.exp009_classifier import (
+from prediction_diff.exp009_classifier import (
     Exp009ClassifierPilotConfig,
     _tensor_state_sha256,
     label_vocabulary,
     select_device,
     validate_frozen_development_partition,
 )
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_graddot import (
+from prediction_diff.exp009_graddot import (
     last_layer_grad_dot_influence,
     suspiciousness_from_influence,
 )
-from model_forensics.exp009_m4 import (
+from prediction_diff.exp009_m4 import (
     M4CheckpointRecord,
     deterministic_random_candidate_scores,
     lexical_overlap_candidate_scores,
     target_label_overlap_candidate_scores,
     validate_m4_checkpoint_records,
 )
-from model_forensics.exp009_m4_authorization import verify_authorization
-from model_forensics.exp009_m4_bundle import load_m4_blind_world_bundle
-from model_forensics.exp009_release import Exp009ReleaseSlot, release_sha256
-from model_forensics.exp009_release_training import train_versioned_classifier_pilot
-from model_forensics.exp009_tracin import (
+from prediction_diff.exp009_m4_authorization import verify_authorization
+from prediction_diff.exp009_m4_bundle import load_m4_blind_world_bundle
+from prediction_diff.exp009_release import Exp009ReleaseSlot, release_sha256
+from prediction_diff.exp009_release_training import train_versioned_classifier_pilot
+from prediction_diff.exp009_tracin import (
     LastLayerCheckpointView,
     checkpointed_last_layer_influence,
 )

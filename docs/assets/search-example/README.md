@@ -10,6 +10,6 @@ tool outputs are kept here; claim texts are left out.
 | --- | --- |
 | `metadata.csv` | Per-claim columns fixed before either change was run |
 | `<change>/outcomes.csv` | Hit or miss in the top 10 for baseline and candidate |
-| `<change>/report.md` | `mrf-import` summary |
-| `<change>/slices.json` | `mrf-slices` result |
-| `<change>/discover.json` | `mrf-discover` result, example texts removed |
+| `<change>/report.md` | `prediction-diff import` summary |
+| `<change>/slices.json` | `prediction-diff slices` result |
+| `<change>/discover.json` | `prediction-diff discover` result, example texts removed |

@@ -7,8 +7,8 @@ from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.task import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.task import (
     EXP003_SLOT_IDS,
     EXP003D_POLICY,
     EXP003D_POLICY_TEXT,

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from model_forensics.config import SensitivityCalibrationConfig, load_experiment_config
+from prediction_diff.config import SensitivityCalibrationConfig, load_experiment_config
 
 
 def test_exp007_config_freezes_model_training_and_calibration_scaffold() -> None:

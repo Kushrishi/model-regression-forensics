@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from model_forensics.certification import evaluate_exp007_candidate_gate
-from model_forensics.config import load_experiment_config
-from model_forensics.exp007 import (
+from prediction_diff.certification import evaluate_exp007_candidate_gate
+from prediction_diff.config import load_experiment_config
+from prediction_diff.exp007 import (
     EXP007_FROZEN_MANIFEST_SHA256,
     derive_exp007_world_seed,
 )

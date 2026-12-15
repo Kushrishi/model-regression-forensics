@@ -1,6 +1,6 @@
 import pytest
 
-from model_forensics.eval import (
+from prediction_diff.eval import (
     EvalCase,
     ProtocolThresholds,
     RunScores,

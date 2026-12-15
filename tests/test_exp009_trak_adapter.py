@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from model_forensics.exp009_trak import (
+from prediction_diff.exp009_trak import (
     DISTILBERT_HEAD_PARAMETER_NAMES,
     configure_distilbert_for_trak,
     correct_class_log_odds_margin,

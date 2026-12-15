@@ -1,4 +1,4 @@
-"""Can mrf-discover find a group that got worse when no metadata column names it?
+"""Can prediction-diff discover find a group that got worse when no metadata column names it?
 
 Semi-synthetic benchmark on the 1,969 real Banking77 test messages, labels and
 baseline predictions in examples/deployment_comparison, simulated exactly as in
@@ -15,7 +15,7 @@ in the metadata:
 Methods:
 
 * ``discover``: this tool on the message texts (TF-IDF embedding), defaults;
-* ``slices``: mrf-slices on what a team might log without the intent: word
+* ``slices``: prediction-diff slices on what a team might log without the intent: word
   count, has a digit, ends with a question mark, first word (Tarone).
 
 A reported group sharing no case with the planted group is a false report. The
@@ -38,8 +38,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from slice_benchmark import load, simulate  # noqa: E402
 
-from model_forensics.discover import _unit_rows, discover_regressed_groups, text_embeddings
-from model_forensics.slice_finder import _upper_tail, enumerate_slices, tarone_threshold
+from prediction_diff.discover import _unit_rows, discover_regressed_groups, text_embeddings
+from prediction_diff.slice_finder import _upper_tail, enumerate_slices, tarone_threshold
 
 STOP = set(
     "a an the i my me to is it of in on for and or can do how what why when this that was "

@@ -5,13 +5,13 @@ images whose total ink is below a threshold. The threshold was set too high, so 
 thirds of the training images, the fainter ones, disappear. Overall accuracy falls
 about 4 points, which says that something broke but not where. The metadata a team
 would log per test image (true digit, total ink, drawn width) is enough for
-``mrf-slices`` to point at the digit 1 and at faint images.
+``prediction-diff slices`` to point at the digit 1 and at faint images.
 
 Requires scikit-learn; no download is needed.
 
     python examples/slice_finder.py examples/slice_finder
-    mrf-slices examples/slice_finder/policy.json examples/slice_finder/predictions.csv \\
-        examples/slice_finder/metadata.csv
+    prediction-diff slices examples/slice_finder/policy.json \\
+        examples/slice_finder/predictions.csv examples/slice_finder/metadata.csv
 """
 
 import argparse

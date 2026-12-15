@@ -116,9 +116,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt
 const GLUE = `
 import json, shutil
 from pathlib import Path
-from model_forensics.import_predictions import import_predictions, gate_failed
-from model_forensics.slice_finder import find_regressed_slices, parse_metadata_csv
-from model_forensics.outcomes import parse_outcomes_csv, to_inputs
+from prediction_diff.import_predictions import import_predictions, gate_failed
+from prediction_diff.slice_finder import find_regressed_slices, parse_metadata_csv
+from prediction_diff.outcomes import parse_outcomes_csv, to_inputs
 
 def convert_outcomes():
     work = Path("/work")

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from model_forensics.exp009_data import Banking77Record, DevelopmentPartition, content_id_for_record
-from model_forensics.exp009_matched_benchmark import (
+from prediction_diff.exp009_data import Banking77Record, DevelopmentPartition, content_id_for_record
+from prediction_diff.exp009_matched_benchmark import (
     MATCHED_CANDIDATES_PER_WORLD,
     MATCHED_CHANGED_SLOT_COUNT,
     MATCHED_PER_DIRECTION,
@@ -11,7 +11,7 @@ from model_forensics.exp009_matched_benchmark import (
     rank_matched_pairs,
     select_matched_worlds,
 )
-from model_forensics.exp009_release import build_clean_release_slots, changed_slot_ids
+from prediction_diff.exp009_release import build_clean_release_slots, changed_slot_ids
 
 
 def _record(label: str, index: int) -> Banking77Record:

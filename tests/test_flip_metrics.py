@@ -3,7 +3,7 @@ from math import log, sqrt
 
 import pytest
 
-from model_forensics.flip_metrics import (
+from prediction_diff.flip_metrics import (
     clopper_pearson,
     compatibility_metrics,
     flip_metrics,

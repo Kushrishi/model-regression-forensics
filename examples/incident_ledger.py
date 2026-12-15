@@ -9,8 +9,8 @@ from pathlib import Path
 
 from ambiguous_repairs import WEIGHTS, comparison, predictions, reverse
 
-from model_forensics.incidents import Ledger, Truth, digest, summarize
-from model_forensics.specificity import assess_repairs
+from prediction_diff.incidents import Ledger, Truth, digest, summarize
+from prediction_diff.specificity import assess_repairs
 
 
 def artifact(identity, value):

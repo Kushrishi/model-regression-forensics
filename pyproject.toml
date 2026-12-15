@@ -12,10 +12,12 @@ dependencies = [
 ]
 
 [project.scripts]
-mrf-import = "model_forensics.import_predictions:main"
-mrf-slices = "model_forensics.slice_finder:main"
-mrf-discover = "model_forensics.discover:main"
-mrf-outcomes = "model_forensics.outcomes:main"
+prediction-diff = "prediction_diff.cli:main"
+# Old command names, kept working with a notice.
+mrf-import = "prediction_diff.cli:mrf_import"
+mrf-slices = "prediction_diff.cli:mrf_slices"
+mrf-discover = "prediction_diff.cli:mrf_discover"
+mrf-outcomes = "prediction_diff.cli:mrf_outcomes"
 
 [project.optional-dependencies]
 discover = [
@@ -39,7 +41,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/model_forensics"]
+packages = ["src/prediction_diff", "src/model_forensics"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

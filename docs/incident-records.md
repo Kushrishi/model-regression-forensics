@@ -62,7 +62,7 @@ specified data; no fabricated value is emitted.
 ```bash
 uv sync --extra dev
 uv run python examples/incident_ledger.py --out /tmp/mrf-incident-fixture
-uv run python -m model_forensics.incidents \
+uv run python -m prediction_diff.incidents \
   /tmp/mrf-incident-fixture/ledger.json \
   --truth /tmp/mrf-incident-fixture/truth.json \
   --out /tmp/mrf-incident-replay.json

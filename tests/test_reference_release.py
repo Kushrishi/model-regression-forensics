@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.flip_metrics import paired_difference_interval, reference_comparison
-from model_forensics.import_predictions import import_predictions
-from model_forensics.investigation_report import render, reopen
+from prediction_diff.flip_metrics import paired_difference_interval, reference_comparison
+from prediction_diff.import_predictions import import_predictions
+from prediction_diff.investigation_report import render, reopen
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "seed_reference"
 

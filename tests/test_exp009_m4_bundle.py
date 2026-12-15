@@ -4,13 +4,13 @@ from dataclasses import replace
 
 import pytest
 
-from model_forensics.exp009_candidates import build_opaque_candidate_manifests
-from model_forensics.exp009_data import content_id_for_record
-from model_forensics.exp009_m4_bundle import (
+from prediction_diff.exp009_candidates import build_opaque_candidate_manifests
+from prediction_diff.exp009_data import content_id_for_record
+from prediction_diff.exp009_m4_bundle import (
     build_m4_blind_world_bundle,
     validate_m4_blind_world_bundle,
 )
-from model_forensics.exp009_release import Exp009ReleaseSlot
+from prediction_diff.exp009_release import Exp009ReleaseSlot
 
 
 def _slot(slot_id: str, *, text: str, label: str) -> Exp009ReleaseSlot:

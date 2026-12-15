@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.import_predictions import import_predictions
-from model_forensics.investigation_report import render, reopen
+from prediction_diff.import_predictions import import_predictions
+from prediction_diff.investigation_report import render, reopen
 
 
 def test_saved_deployment_case_counts_and_policy(tmp_path):

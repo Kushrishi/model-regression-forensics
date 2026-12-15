@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from model_forensics.diagnose import (
+from prediction_diff.diagnose import (
     RegressionCase,
     dump_ranking,
     load_observed_regressions,
@@ -15,8 +15,8 @@ from model_forensics.diagnose import (
     score_ranking,
     selected_role_descriptor,
 )
-from model_forensics.lineage import ArtifactChange, DiagnosticManifest, LineageManifest
-from model_forensics.task import (
+from prediction_diff.lineage import ArtifactChange, DiagnosticManifest, LineageManifest
+from prediction_diff.task import (
     EXP002_SHARD_IDS,
     EXP003_SHARD_IDS,
     build_exp002_data,

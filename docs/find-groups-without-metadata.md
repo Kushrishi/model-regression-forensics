@@ -1,8 +1,8 @@
 # Find groups that got worse without metadata
 
-[`mrf-slices`](find-regressed-groups.md) searches the groups your metadata spells
+[`prediction-diff slices`](find-regressed-groups.md) searches the groups your metadata spells
 out. A regression often sits in a group nobody logged: one kind of request, one
-phrasing, one sort of image. `mrf-discover` looks for those groups among inputs
+phrasing, one sort of image. `prediction-diff discover` looks for those groups among inputs
 that are similar to each other, and keeps the same guarantee: the chance of
 reporting any group that did not truly get worse is held at 5%.
 
@@ -12,7 +12,7 @@ From the input texts (CSV with `case_id,text`, or JSON `{case_id: text}`):
 
 ```bash
 pip install 'prediction-diff[discover]'   # adds NumPy
-mrf-discover policy.json predictions.csv --texts inputs.csv --json groups.json
+prediction-diff discover policy.json predictions.csv --texts inputs.csv --json groups.json
 ```
 
 From your own embeddings, for images, audio or anything else (CSV with `case_id`
@@ -20,7 +20,7 @@ and one column per dimension, for example a sentence encoder's output or the
 classifier's last hidden layer):
 
 ```bash
-mrf-discover policy.json predictions.csv --embeddings embeddings.csv --describe-texts inputs.csv
+prediction-diff discover policy.json predictions.csv --embeddings embeddings.csv --describe-texts inputs.csv
 ```
 
 It prints a Markdown table. For each group it gives the words that set it apart,
@@ -39,7 +39,7 @@ the group. `--fail-on-regression` makes the exit status 1 when a group is found.
    clusters (cosine distance), and the 15, 25 and 40 nearest neighbours of every
    case. Duplicates are dropped, as are groups under 15 cases. On Banking77 this
    gives about 6,000 groups.
-3. **Test and correct** exactly as `mrf-slices` does: an exact one-sided McNemar
+3. **Test and correct** exactly as `prediction-diff slices` does: an exact one-sided McNemar
    test per group, and Tarone's correction for the search. Most neighbourhoods
    contain too few changed answers to ever reach significance, so they do not
    weaken the correction.
@@ -58,22 +58,22 @@ candidate simulated exactly as in the [metadata benchmark](find-regressed-groups
 The planted group is one a team would not have as a column: every message of one
 intent (about 25 messages), or every message containing one content word found
 in 30 to 120 messages (for example "refund"). Each case the baseline got right is
-made wrong with probability 40% or 60%. `mrf-slices` is given the columns a team
+made wrong with probability 40% or 60%. `prediction-diff slices` is given the columns a team
 might log without the intent: word count, has a digit, ends with a question
 mark, first word. 500 runs per row ([results](assets/discover-benchmark.json)).
 
-| Scenario | Found by `mrf-discover` | Found by `mrf-slices` on logged columns |
+| Scenario | Found by `prediction-diff discover` | Found by `prediction-diff slices` on logged columns |
 | --- | ---: | ---: |
 | One intent, 40% | 45.0% | 0.8% |
 | One intent, 60% | 74.2% | 3.6% |
 | Messages with one word, 40% | 65.6% | 19.6% |
 | Messages with one word, 60% | 84.0% | 45.6% |
 
-**Runs with at least one false report:** 2.0% when nothing changed (`mrf-slices`
+**Runs with at least one false report:** 2.0% when nothing changed (`prediction-diff slices`
 0.4%), and at most 0.6% in every planted scenario. A planted group counts as found
 when a reported group has at least half of its new errors inside it.
 
-When the regression follows a column you logged, `mrf-slices` is more powerful
+When the regression follows a column you logged, `prediction-diff slices` is more powerful
 and its groups are easier to name; use both. The TF-IDF embedding groups texts by
 shared words and spellings, not meaning: two ways of asking the same thing with
 different words can fall in different groups. A sentence encoder passed with
@@ -87,7 +87,7 @@ metadata at all:
 
 ```bash
 python examples/discover_digits.py examples/slice_finder /tmp/digits-embeddings.csv
-mrf-discover examples/slice_finder/policy.json examples/slice_finder/predictions.csv \
+prediction-diff discover examples/slice_finder/policy.json examples/slice_finder/predictions.csv \
     --embeddings /tmp/digits-embeddings.csv
 ```
 
@@ -102,6 +102,6 @@ and naming them takes a look at the examples.
 
 Domino (Eyuboglu et al., ICLR 2022) and LADDER (2024) discover groups where one
 model errs, in cross-modal embeddings, and describe them in words. They rank
-groups and do not bound false reports. `mrf-discover` asks the narrower release
+groups and do not bound false reports. `prediction-diff discover` asks the narrower release
 question, where the candidate is worse than the baseline on the same cases, and
 makes the false-report bound the default.

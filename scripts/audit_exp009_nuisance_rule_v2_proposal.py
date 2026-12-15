@@ -7,17 +7,17 @@ from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
 
-from model_forensics.exp009_classifier import validate_frozen_development_partition
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_classifier import validate_frozen_development_partition
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_nuisance import (
+from prediction_diff.exp009_nuisance import (
     build_balanced_cross_intent_refresh,
     nuisance_refresh_audit,
 )
-from model_forensics.exp009_release import (
+from prediction_diff.exp009_release import (
     build_clean_release_slots,
     build_symmetric_label_swap_candidate,
     changed_slot_ids,

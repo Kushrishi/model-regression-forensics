@@ -6,8 +6,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.task import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.task import (
     EXP003C_EVAL_CONTEXTS,
     EXP003C_SLOT_IDS,
     EXP003C_TRAIN_CONTEXTS,

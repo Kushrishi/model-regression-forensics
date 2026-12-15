@@ -8,14 +8,14 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from model_forensics.exp009_attribution import rank_candidate_scores
-from model_forensics.exp009_m4 import (
+from prediction_diff.exp009_attribution import rank_candidate_scores
+from prediction_diff.exp009_m4 import (
     M4_TRAJECTORIES,
     M4CheckpointRecord,
     mean_trajectory_candidate_scores,
     validate_m4_checkpoint_records,
 )
-from model_forensics.exp009_m4_authorization import verify_authorization
+from prediction_diff.exp009_m4_authorization import verify_authorization
 
 METHODS = (
     "B0_deterministic_random",

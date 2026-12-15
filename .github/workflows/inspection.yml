@@ -2,7 +2,7 @@ name: Investigation browser
 on:
   pull_request:
     paths:
-      - 'src/model_forensics/**'
+      - 'src/prediction_diff/**'
       - 'examples/investigations/**'
       - 'examples/initial_comparison/**'
       - 'examples/deployment_comparison/**'
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e .
-      - run: python -m model_forensics.investigation_report examples/investigations/digits examples/investigations/digits/current.html
+      - run: python -m prediction_diff.investigation_report examples/investigations/digits examples/investigations/digits/current.html
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium --only-shell
       - name: Check exact record display and exported IDs
@@ -40,14 +40,14 @@ jobs:
         env:
           MRF_REPORT_HTML: current.html
           MRF_ARTIFACT_PREFIX: inspection-digits-current
-      - run: mrf-import examples/initial_comparison/policy.json examples/initial_comparison/predictions.csv /tmp/mrf-initial
+      - run: prediction-diff import examples/initial_comparison/policy.json examples/initial_comparison/predictions.csv /tmp/mrf-initial
       - run: node tests/browser/investigation.cjs
         env:
           MRF_ARTIFACT_PREFIX: inspection-initial
           MRF_REPORT_DIR: /tmp/mrf-initial
-      - run: mrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv /tmp/mrf-deployment
+      - run: prediction-diff import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv /tmp/mrf-deployment
       - run: python -c "import shutil; shutil.copyfile('examples/deployment_comparison/case_inputs.json', '/tmp/mrf-deployment/case_inputs.json')"
-      - run: python -m model_forensics.investigation_report /tmp/mrf-deployment /tmp/mrf-deployment/with-inputs.html
+      - run: python -m prediction_diff.investigation_report /tmp/mrf-deployment /tmp/mrf-deployment/with-inputs.html
       - run: node tests/browser/investigation.cjs
         env:
           MRF_ARTIFACT_PREFIX: inspection-deployment

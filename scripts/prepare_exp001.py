@@ -4,9 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.config import load_experiment_config
-from model_forensics.lineage import ArtifactChange, LineageManifest
-from model_forensics.task import (
+from prediction_diff.config import load_experiment_config
+from prediction_diff.lineage import ArtifactChange, LineageManifest
+from prediction_diff.task import (
     EXP001_CHANGED_SHARD_IDS,
     EXP001_SHARD_BY_SLICE,
     TARGET_SLICE_ID,

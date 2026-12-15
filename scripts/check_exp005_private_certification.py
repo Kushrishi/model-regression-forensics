@@ -5,14 +5,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from model_forensics.certification import (
+from prediction_diff.certification import (
     evaluate_exp005_candidate_gate,
     evaluate_exp005_causal_certification,
     evaluate_exp005_order_control,
     exp005_public_certification_payload,
 )
-from model_forensics.config import load_experiment_config
-from model_forensics.task import EXP005_SHARD_IDS
+from prediction_diff.config import load_experiment_config
+from prediction_diff.task import EXP005_SHARD_IDS
 
 
 def parse_args() -> argparse.Namespace:

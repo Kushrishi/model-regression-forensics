@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from model_forensics.exp009_m4_authorization import verify_authorization
+from prediction_diff.exp009_m4_authorization import verify_authorization
 
 METHODS = (
     "B0_deterministic_random",

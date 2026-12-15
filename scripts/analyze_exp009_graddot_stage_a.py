@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from model_forensics.exp009_attribution import rank_candidate_scores
+from prediction_diff.exp009_attribution import rank_candidate_scores
 
 TRAJECTORIES = (0, 1, 2)
 

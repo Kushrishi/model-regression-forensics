@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.certification import evaluate_exp005_candidate_gate
-from model_forensics.config import load_experiment_config
+from prediction_diff.certification import evaluate_exp005_candidate_gate
+from prediction_diff.config import load_experiment_config
 
 
 def parse_args() -> argparse.Namespace:

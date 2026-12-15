@@ -1,4 +1,4 @@
-"""mrf-discover: groups of similar inputs, built without looking at outcomes."""
+"""prediction-diff discover: groups of similar inputs, built without looking at outcomes."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import random
 import numpy as np
 import pytest
 
-from model_forensics.discover import (
+from prediction_diff.discover import (
     discover_regressed_groups,
     embedding_groups,
     main,

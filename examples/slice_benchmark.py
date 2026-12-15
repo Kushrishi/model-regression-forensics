@@ -35,7 +35,7 @@ import random
 import re
 from pathlib import Path
 
-from model_forensics.slice_finder import (
+from prediction_diff.slice_finder import (
     _upper_tail,
     enumerate_slices,
     tarone_threshold,

@@ -4,9 +4,9 @@ import sys
 
 import pytest
 
-from model_forensics.flip_metrics import clopper_pearson, paired_difference_interval
-from model_forensics.import_predictions import import_predictions, main
-from model_forensics.investigation_report import reopen
+from prediction_diff.flip_metrics import clopper_pearson, paired_difference_interval
+from prediction_diff.import_predictions import import_predictions, main
+from prediction_diff.investigation_report import reopen
 
 
 def inputs(tmp_path):
@@ -60,7 +60,9 @@ def test_import_roundtrip_and_unknown_cost(tmp_path):
 def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypatch, capsys):
     policy, predictions = inputs(tmp_path)
     output = tmp_path / "output"
-    monkeypatch.setattr(sys, "argv", ["mrf-import", str(policy), str(predictions), str(output)])
+    monkeypatch.setattr(
+        sys, "argv", ["prediction-diff import", str(policy), str(predictions), str(output)]
+    )
     assert main() == 0
     printed = json.loads(capsys.readouterr().out)
     assert printed["paired_outcomes"] == {
@@ -94,7 +96,7 @@ def test_fail_on_gate_sets_exit_status_after_writing_report(
 ):
     policy, predictions = inputs(tmp_path)
     output = tmp_path / "output"
-    argv = ["mrf-import", str(policy), str(predictions), str(output), "--fail-on", gate]
+    argv = ["prediction-diff import", str(policy), str(predictions), str(output), "--fail-on", gate]
     monkeypatch.setattr(sys, "argv", argv)
     # The candidate fails its observed limit, but two cases cannot show a violation.
     assert main() == status

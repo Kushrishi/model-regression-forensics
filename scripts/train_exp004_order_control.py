@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import argparse
 
-from model_forensics.config import load_experiment_config
-from model_forensics.task import EXP004_SHARD_IDS
-from model_forensics.training import train_lora_sft_run
+from prediction_diff.config import load_experiment_config
+from prediction_diff.task import EXP004_SHARD_IDS
+from prediction_diff.training import train_lora_sft_run
 
 TRAIN_SPLITS = (
     "baseline_permuted_train",

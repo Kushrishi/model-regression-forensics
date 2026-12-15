@@ -108,7 +108,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | | |
 | --- | --- |
-| Number | 74.2 %: share of 500 simulated runs in which the planted intent was found by mrf-discover |
+| Number | 74.2 %: share of 500 simulated runs in which the planted intent was found by prediction-diff discover |
 | Uncertainty | None given: the simulation error of 500 runs is not reported |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs. Plan not fixed in advance. |
 | Does not show | The candidate model is simulated. The built-in text embedding groups by shared words, not meaning. Found in 45.0% of runs at 40%. |

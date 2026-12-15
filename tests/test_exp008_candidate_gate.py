@@ -1,6 +1,6 @@
 import pytest
 
-from model_forensics.certification import evaluate_exp008_candidate_gate
+from prediction_diff.certification import evaluate_exp008_candidate_gate
 
 
 def _scores(*, target: float = 1.0) -> dict[str, float]:

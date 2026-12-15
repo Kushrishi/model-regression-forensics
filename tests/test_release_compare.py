@@ -4,8 +4,8 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from model_forensics.flip_metrics import clopper_pearson, paired_difference_interval
-from model_forensics.release_compare import Comparison, compare_releases
+from prediction_diff.flip_metrics import clopper_pearson, paired_difference_interval
+from prediction_diff.release_compare import Comparison, compare_releases
 
 
 @pytest.fixture
@@ -194,7 +194,7 @@ def test_accuracy_floor_evidence_uses_clopper_pearson_and_counts_as_a_limit():
 
 
 def test_cases_to_decide_estimates_the_size_that_settles_a_slice():
-    from model_forensics.release_compare import _projected_evidence, cases_to_decide
+    from prediction_diff.release_compare import _projected_evidence, cases_to_decide
 
     level = 1 - 0.05 / 3
     quiet = {

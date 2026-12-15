@@ -6,8 +6,8 @@ import sys
 
 import pytest
 
-from model_forensics.outcomes import main, outcome, parse_outcomes_csv, to_inputs
-from model_forensics.prediction_sources import parse_prediction_csv
+from prediction_diff.outcomes import main, outcome, parse_outcomes_csv, to_inputs
+from prediction_diff.prediction_sources import parse_prediction_csv
 
 
 def test_words_and_numbers_map_to_pass_or_fail():
@@ -79,7 +79,7 @@ def test_converted_outcomes_run_through_the_group_search(tmp_path):
         [
             sys.executable,
             "-m",
-            "model_forensics.slice_finder",
+            "prediction_diff.slice_finder",
             str(tmp_path / "in" / "policy.json"),
             str(tmp_path / "in" / "predictions.csv"),
             str(tmp_path / "metadata.csv"),

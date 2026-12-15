@@ -6,19 +6,19 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from model_forensics.exp009_classifier import validate_frozen_development_partition
-from model_forensics.exp009_data import (
+from prediction_diff.exp009_classifier import validate_frozen_development_partition
+from prediction_diff.exp009_data import (
     build_development_partition,
     load_banking77_train,
     validate_banking77_duplicate_profile,
 )
-from model_forensics.exp009_matched_benchmark import (
+from prediction_diff.exp009_matched_benchmark import (
     MATCHED_BENCHMARK_NAMESPACE,
     build_matched_world,
     rank_matched_pairs,
     select_matched_worlds,
 )
-from model_forensics.exp009_release import build_clean_release_slots, release_sha256
+from prediction_diff.exp009_release import build_clean_release_slots, release_sha256
 
 CLEAN_RUN_IDS = {
     0: "clean_t0000_e7_bs32_lr2e5",

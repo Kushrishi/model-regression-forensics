@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from model_forensics.inference import (
+from prediction_diff.inference import (
     GenerationRecord,
     baseline_gate_payload,
     load_eval_inputs,
@@ -100,8 +100,8 @@ def test_load_eval_inputs_rejects_missing_required_field(tmp_path) -> None:
 
 
 def test_evaluate_lora_adapter_run_rejects_missing_adapter(tmp_path) -> None:
-    from model_forensics.config import load_experiment_config
-    from model_forensics.inference import evaluate_lora_adapter_run
+    from prediction_diff.config import load_experiment_config
+    from prediction_diff.inference import evaluate_lora_adapter_run
 
     with pytest.raises(FileNotFoundError, match="adapter not found"):
         evaluate_lora_adapter_run(

@@ -1,4 +1,4 @@
-from model_forensics.config import load_experiment_config
+from prediction_diff.config import load_experiment_config
 
 
 def test_exp000_config_loads() -> None:

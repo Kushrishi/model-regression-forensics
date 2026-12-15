@@ -4,7 +4,7 @@ import os
 import platform
 from types import SimpleNamespace
 
-from model_forensics.training import _runtime_execution_metadata
+from prediction_diff.training import _runtime_execution_metadata
 
 
 class _FakeMPS:

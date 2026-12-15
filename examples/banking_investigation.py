@@ -68,9 +68,9 @@ def worker(csv_path, output):
     from sklearn.metrics import accuracy_score, recall_score
     from threadpoolctl import threadpool_limits
 
-    from model_forensics.investigation import run_investigation
-    from model_forensics.investigation_report import render
-    from model_forensics.release_compare import Case, Prediction, Slice
+    from prediction_diff.investigation import run_investigation
+    from prediction_diff.investigation_report import render
+    from prediction_diff.release_compare import Case, Prediction, Slice
 
     train, evaluation = partition(csv_path)
     ids = tuple(r["id"] for r in evaluation)

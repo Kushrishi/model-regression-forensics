@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from model_forensics.diagnose import score_ranking
-from model_forensics.lineage import LineageManifest
+from prediction_diff.diagnose import score_ranking
+from prediction_diff.lineage import LineageManifest
 
 
 def parse_args() -> argparse.Namespace:

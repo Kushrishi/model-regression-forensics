@@ -4,7 +4,7 @@ import copy
 
 import pytest
 
-from model_forensics.exp009_graddot import (
+from prediction_diff.exp009_graddot import (
     PairwiseMarginLoss,
     last_layer_grad_dot_influence,
     suspiciousness_from_influence,

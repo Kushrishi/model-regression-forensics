@@ -27,11 +27,11 @@ never receives that truth.
 
 ## Evaluate saved repair predictions
 
-`python -m model_forensics.repair_compare repairs.json` accepts a JSON object with
+`python -m prediction_diff.repair_compare repairs.json` accepts a JSON object with
 `regressed` and `repairs` fields. `regressed` is a release-comparison input;
 `repairs` maps intervention names to release-comparison inputs. Each input contains
 `cases`, `baseline`, `candidate` and `slices`, using the same schema as
-`model_forensics.release_compare`. No model, training job or external service is
+`prediction_diff.release_compare`. No model, training job or external service is
 invoked. Redirect standard output to retain the assessment and every comparison.
 
 All inputs must share the exact case IDs, expected labels, baseline predictions,

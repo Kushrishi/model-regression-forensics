@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-import model_forensics.exp009_data as exp009_data
-from model_forensics.exp009_data import (
+import prediction_diff.exp009_data as exp009_data
+from prediction_diff.exp009_data import (
     BANKING77_SOURCE_REVISION,
     BANKING77_TRAIN_PATH,
     BANKING77_TRAIN_SHA256,

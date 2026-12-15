@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from model_forensics.release_compare import Comparison, compare_releases  # noqa: E402
-from model_forensics.specificity import assess_repairs  # noqa: E402
+from prediction_diff.release_compare import Comparison, compare_releases  # noqa: E402
+from prediction_diff.specificity import assess_repairs  # noqa: E402
 
 WEIGHTS = (2.0, -1.0, 0.5)
 CASES = (
