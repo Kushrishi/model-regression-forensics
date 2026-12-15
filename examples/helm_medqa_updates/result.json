@@ -1,0 +1,175 @@
+{
+ "protocol": "examples/helm_medqa_updates/PROTOCOL.md",
+ "pairs": [
+  {
+   "baseline": "gpt-4o-2024-05-13",
+   "candidate": "gpt-4o-2024-08-06",
+   "helm_releases": [
+    "v1.4.0",
+    "v1.10.0"
+   ],
+   "questions": 1000,
+   "baseline_accuracy": 0.861,
+   "candidate_accuracy": 0.869,
+   "accuracy_change": 0.008,
+   "accuracy_change_interval": [
+    -0.004907989718892279,
+    0.02148894993603121
+   ],
+   "largest_drop_not_excluded": 0.004907989718892279,
+   "evidence": "met",
+   "cases_to_decide": null,
+   "newly_wrong": 17,
+   "newly_right": 25,
+   "negative_flip_rate": 0.017,
+   "negative_flip_rate_interval": [
+    0.009933512592717353,
+    0.02707949686485174
+   ],
+   "answers_changed": 50,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "groups_searched": 3101,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0
+  },
+  {
+   "baseline": "gemini-1.5-pro-001",
+   "candidate": "gemini-1.5-pro-002",
+   "helm_releases": [
+    "v1.5.0",
+    "v1.10.0"
+   ],
+   "questions": 1000,
+   "baseline_accuracy": 0.691,
+   "candidate_accuracy": 0.77,
+   "accuracy_change": 0.079,
+   "accuracy_change_interval": [
+    0.052862600515208386,
+    0.10586757370955652
+   ],
+   "largest_drop_not_excluded": 0.0,
+   "evidence": "met",
+   "cases_to_decide": null,
+   "newly_wrong": 54,
+   "newly_right": 133,
+   "negative_flip_rate": 0.054,
+   "negative_flip_rate_interval": [
+    0.04082335112563129,
+    0.06987400557706647
+   ],
+   "answers_changed": 228,
+   "no_answer": {
+    "baseline": 3,
+    "candidate": 0
+   },
+   "groups_searched": 3101,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0
+  },
+  {
+   "baseline": "gemini-1.5-flash-001",
+   "candidate": "gemini-1.5-flash-002",
+   "helm_releases": [
+    "v1.5.0",
+    "v1.10.0"
+   ],
+   "questions": 1000,
+   "baseline_accuracy": 0.656,
+   "candidate_accuracy": 0.644,
+   "accuracy_change": -0.012,
+   "accuracy_change_interval": [
+    -0.037351797652080326,
+    0.013214696678717192
+   ],
+   "largest_drop_not_excluded": 0.037351797652080326,
+   "evidence": "inconclusive",
+   "cases_to_decide": 157813,
+   "newly_wrong": 88,
+   "newly_right": 76,
+   "negative_flip_rate": 0.088,
+   "negative_flip_rate_interval": [
+    0.07117513428528865,
+    0.10729476503500701
+   ],
+   "answers_changed": 226,
+   "no_answer": {
+    "baseline": 3,
+    "candidate": 0
+   },
+   "groups_searched": 3101,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0
+  },
+  {
+   "baseline": "claude-2.0",
+   "candidate": "claude-2.1",
+   "helm_releases": [
+    "v1.0.0",
+    "v1.0.0"
+   ],
+   "questions": 1000,
+   "baseline_accuracy": 0.628,
+   "candidate_accuracy": 0.636,
+   "accuracy_change": 0.008,
+   "accuracy_change_interval": [
+    -0.006344979441788618,
+    0.022804736512786777
+   ],
+   "largest_drop_not_excluded": 0.006344979441788618,
+   "evidence": "met",
+   "cases_to_decide": null,
+   "newly_wrong": 22,
+   "newly_right": 30,
+   "negative_flip_rate": 0.022,
+   "negative_flip_rate_interval": [
+    0.013837414172073625,
+    0.03311966451498721
+   ],
+   "answers_changed": 75,
+   "no_answer": {
+    "baseline": 0,
+    "candidate": 0
+   },
+   "groups_searched": 3101,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0
+  },
+  {
+   "baseline": "claude-instant-v1",
+   "candidate": "claude-instant-1.2",
+   "helm_releases": [
+    "v1.0.0",
+    "v1.0.0"
+   ],
+   "questions": 1000,
+   "baseline_accuracy": 0.547,
+   "candidate_accuracy": 0.547,
+   "accuracy_change": 0.0,
+   "accuracy_change_interval": [
+    -0.0038267584855551217,
+    0.0038267584855551217
+   ],
+   "largest_drop_not_excluded": 0.0038267584855551217,
+   "evidence": "met",
+   "cases_to_decide": null,
+   "newly_wrong": 0,
+   "newly_right": 0,
+   "negative_flip_rate": 0.0,
+   "negative_flip_rate_interval": [
+    0.0,
+    0.003682083896865671
+   ],
+   "answers_changed": 0,
+   "no_answer": {
+    "baseline": 1,
+    "candidate": 1
+   },
+   "groups_searched": 3101,
+   "groups_found_worse": 0,
+   "helm_exact_match_disagreements": 0
+  }
+ ]
+}

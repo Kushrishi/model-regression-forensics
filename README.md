@@ -42,6 +42,14 @@ Since then, the report also reviews the plan: it notes when no limit sets a mini
 
 Details: [docs/medical-device-update.md](docs/medical-device-update.md).
 
+## Outside example: five vendor model updates on medical exam questions
+
+Model vendors replace dated snapshots of their models. Using Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions, five such updates were compared under a plan fixed before any answer was downloaded ([protocol](examples/helm_medqa_updates/PROTOCOL.md)). Nothing was run here except the comparison.
+
+- **Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit.** Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
+- **Answers moved far more than accuracy.** The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
+- The other four 1-point limits were met, though claude-instant-v1 and claude-instant-1.2 gave the same letter on all 1,000 questions, so that pair likely compares one model with itself. Details: [docs/vendor-updates-medqa.md](docs/vendor-updates-medqa.md).
+
 ## Try it
 
 **In the browser, nothing to install.** [Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](web/).
