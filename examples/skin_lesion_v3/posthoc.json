@@ -1,0 +1,38 @@
+{
+ "note": "post hoc, not part of the plan",
+ "auc": {
+  "version 1": {
+   "value": 0.7124,
+   "bootstrap_95": [
+    0.6871,
+    0.738
+   ]
+  },
+  "version 3": {
+   "value": 0.6804,
+   "bootstrap_95": [
+    0.6552,
+    0.705
+   ]
+  }
+ },
+ "auc_difference_bootstrap_95": [
+  -0.0617,
+  -0.0022
+ ],
+ "version_3_at_tuning_cut": {
+  "cut": 0.484,
+  "melanoma_found": 261,
+  "melanoma_count": 476,
+  "melanoma_rate_95": [
+   0.5024,
+   0.5937
+  ],
+  "benign_not_called": 1449,
+  "benign_count": 2077,
+  "benign_rate_95": [
+   0.6774,
+   0.7173
+  ]
+ }
+}

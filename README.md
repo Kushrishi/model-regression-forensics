@@ -38,6 +38,8 @@ A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the
 
 - A second test on 966 melanomas from two other hospitals ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
 
+- **A version 3 trained on three hospitals failed its plan** ([protocol](examples/skin_lesion_v3/PROTOCOL.md)). On 476 melanomas from a source no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of benign lesions melanoma against 4.8%. A post hoc check showed it did not separate the two better (ROC area 0.680 against 0.712): it only said melanoma more often. The benign limit, set in advance, caught it.
+
 Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
 
 Details: [docs/medical-device-update.md](docs/medical-device-update.md).
