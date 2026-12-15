@@ -88,3 +88,21 @@ these models answered deterministically there, not that the MMLU runs were. Why
 Flash 002 lost so much on college biology is not known; the answers are what
 HELM recorded, and every answer was a valid letter. The update runs were months
 apart, so a vendor may have changed a model behind the same name in between.
+
+## Review note (15 December 2026)
+
+Added after an independent review; the result above is unchanged.
+
+- The six reruns in the control are GPT-4o 2024-05-13, GPT-4o mini and
+  Llama 3.3 70B. Every stored Gemini repeat was a copy, so no Gemini model was
+  rerun. The control includes the old GPT-4o snapshot itself (on other
+  questions, through another deployment); for the four Gemini updates it is
+  indirect evidence only, so "a changed answer is the update's doing" is a
+  reasonable reading, not a shown result, for those updates.
+- "An inconclusive check was hiding a real drop" should read: the same update,
+  checked on 1,089 different medical questions, lost 8.5 points. The MedQA
+  limit itself is still open (−3.7 to +1.3 points); MMLU does not settle it.
+- HELM's public leaderboard already listed these models' MMLU and MedQA scores
+  before either plan was fixed. The plans were fixed before the per-question
+  answers were downloaded, so they guard the per-question analysis, not
+  knowledge of the headline accuracies.

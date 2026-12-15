@@ -117,7 +117,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 3.7 points: largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002 |
 | Uncertainty | 95% interval: −3.7 to 1.3 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Settled on 1,089 other medical questions by a second plan: a drop, shown in vendor-update-flash-mmlu. |
+| Does not show | Exam-style questions, not patient data. Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flips"></a>
@@ -131,7 +131,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 8.8 %: share of the 1,000 questions that gemini-1.5-flash-001 got right and -002 got wrong (negative flip rate) |
 | Uncertainty | 95% interval: 7.1 to 10.7 % (Clopper-Pearson exact interval, questions treated as independent) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same HELM Lite MedQA answers. Plan fixed before the result was seen. |
-| Does not show | Reruns with no update changed none of 6,000 answers (no-update-control), so the changes are the update's, as far as those reruns show. |
+| Does not show | Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flash-mmlu"></a>
@@ -145,21 +145,21 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −8.5 points: accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions |
 | Uncertainty | 95% interval: −11.1 to −6.1 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. |
+| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public. |
 | Details | [docs/vendor-updates-medical.md](../docs/vendor-updates-medical.md) |
 
 <a id="no-update-control"></a>
 
 ## When a model was sent the same medical questions again with no update, did any answers change?
 
-**Shown.** No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. Changed answers in these updates are the update's doing.
+**Shown.** No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. None of the three was a Gemini model, so for the Gemini updates this is indirect evidence that the changed answers came from the update, not from run-to-run noise.
 
 | | |
 | --- | --- |
 | Number | 0.00 %: share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate) |
 | Uncertainty | 95% interval: 0.00 to 0.06 % (Clopper-Pearson exact interval, answers treated as independent) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded. Plan fixed before the result was seen. |
-| Does not show | The reruns used other questions and a different deployment from the updates. Three models, two question sets. |
+| Does not show | The reruns used other questions and a different deployment from the updates. Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun. |
 | Details | [docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update](../docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update) |
 
 <a id="false-alarms"></a>
