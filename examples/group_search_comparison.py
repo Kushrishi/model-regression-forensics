@@ -99,7 +99,13 @@ def sign_test(negative: int, positive: int) -> bool:
 
 
 def run_condition(job: tuple) -> dict:
-    (name, kind, rate), runs, base_seed = job
+    (name, kind, rate), runs, base_seed, cache = job
+    done: dict[int, dict] = {}
+    log = cache / f"{name}-{rate}.jsonl" if cache else None
+    if log and log.exists():  # each run is saved, so a stopped job resumes
+        for line in log.read_text().splitlines():
+            entry = json.loads(line)
+            done[entry["run"]] = entry["scores"]
     expected, baseline, texts = load()
     labels = sorted(set(expected.values()))
     keys = sorted(texts)
@@ -118,6 +124,11 @@ def run_condition(job: tuple) -> dict:
         else:
             planted = frozenset()
         negative, positive = simulate(expected, baseline, labels, planted, rate, rng)
+        if run in done:
+            for method, (false, hit) in done[run].items():
+                tallies[method]["false"] += false
+                tallies[method]["found"] += hit
+            continue
         first = dict(baseline)
         second = {}
         for key, truth in expected.items():
@@ -158,10 +169,15 @@ def run_condition(job: tuple) -> dict:
                     reported[f"{method}_tested"] = [
                         frozenset(k for k, m in zip(keys, member, strict=True) if m)
                     ]
+        scores = {}
         for method, groups in reported.items():
             false, hit = score(groups, planted, negative)
+            scores[method] = [bool(false), bool(hit)]
             tallies[method]["false"] += false
             tallies[method]["found"] += hit
+        if log:
+            with log.open("a") as handle:
+                handle.write(json.dumps({"run": run, "scores": scores}) + "\n")
         if run % 50 == 49:
             print(name, rate, run + 1, f"{time.time() - started:.0f}s", flush=True)
     row = {"condition": name, "rate": rate, "runs": runs}
@@ -180,11 +196,14 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=20261214)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--cache", type=Path, help="folder for per-run results, to resume")
     args = parser.parse_args()
     conditions = [("null", None, 0.0)] + [
         (kind, kind, rate) for kind in ("intent", "word") for rate in (0.4, 0.6)
     ]
-    jobs = [(c, args.runs, args.seed) for c in conditions]
+    if args.cache:
+        args.cache.mkdir(parents=True, exist_ok=True)
+    jobs = [(c, args.runs, args.seed, args.cache) for c in conditions]
     with ProcessPoolExecutor(args.jobs) as pool:
         results = list(pool.map(run_condition, jobs))
     if args.out:

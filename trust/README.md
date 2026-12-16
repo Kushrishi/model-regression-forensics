@@ -21,6 +21,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [When nothing got worse, how often does the group search raise a false alarm?](#false-alarms) | Shown | Level 1, simulated |
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
+| [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Shown | Level 1, simulated |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -147,7 +148,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 3.7 points: largest accuracy drop not ruled out, gemini-1.5-flash-001 to -002 |
 | Uncertainty | 95% interval: −3.7 to 1.3 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions from two vendor snapshots; nothing run or chosen here except the comparison. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu. |
+| Does not show | Exam-style questions, not patient data. Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flips"></a>
@@ -161,7 +162,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 8.8 %: share of the 1,000 questions that gemini-1.5-flash-001 got right and -002 got wrong (negative flip rate) |
 | Uncertainty | 95% interval: 7.1 to 10.7 % (Clopper-Pearson exact interval, questions treated as independent) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same HELM Lite MedQA answers. Plan fixed before the result was seen. |
-| Does not show | Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model. |
+| Does not show | Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medqa.md](../docs/vendor-updates-medqa.md) |
 
 <a id="vendor-update-flash-mmlu"></a>
@@ -175,7 +176,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −8.5 points: accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions |
 | Uncertainty | 95% interval: −11.1 to −6.1 points (Tango score interval for paired accuracy change) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects. Plan fixed before the result was seen. |
-| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public. |
+| Does not show | Exam-style questions, not patient data. Why college biology dropped so much is not known. HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medical.md](../docs/vendor-updates-medical.md) |
 
 <a id="no-update-control"></a>
@@ -189,7 +190,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.00 %: share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate) |
 | Uncertainty | 95% interval: 0.00 to 0.06 % (Clopper-Pearson exact interval, answers treated as independent) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded. Plan fixed before the result was seen. |
-| Does not show | The reruns used other questions and a different deployment from the updates. Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun. |
+| Does not show | The reruns used other questions and a different deployment from the updates. Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun. No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers. |
 | Details | [docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update](../docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update) |
 
 <a id="false-alarms"></a>
@@ -231,8 +232,22 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 74.2 %: share of 500 simulated runs in which the planted intent was found by prediction-diff discover |
 | Uncertainty | None given: the simulation error of 500 runs is not reported |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): 1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs. Plan not fixed in advance. |
-| Does not show | The candidate model is simulated. The built-in text embedding groups by shared words, not meaning. Found in 45.0% of runs at 40%. |
+| Does not show | The candidate model is simulated. The built-in text embedding groups by shared words, not meaning. Found in 45.0% of runs at 40%. Run with the default number of linear algebra threads; with one thread the same runs give slightly different rates. |
 | Details | [docs/find-groups-without-metadata.md](../docs/find-groups-without-metadata.md) |
+
+<a id="group-search-vs-domino"></a>
+
+## How does the similarity search rank against Domino, the best-known published slice finder, on the same data?
+
+**Shown.** First among methods that stay quiet when nothing got worse. With one intent at 60% broken, it found the group in 73.2% of runs, against 30.0% for k-means and 4.8% for Domino when each had to pass a held-out check. Without that check, Domino found it in 89.0% but named a group in every run where nothing changed.
+
+| | |
+| --- | --- |
+| Number | 73.2 %: share of 500 simulated runs in which the planted intent was found, one intent with 60% of correct answers broken |
+| Uncertainty | None given: the simulation error of 500 runs (up to about 2 points) is not computed per rate |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): the planted-group benchmark on 1,969 real Banking77 messages, simulated candidate; Domino's own mixture model on the same embedding. Plan fixed before the result was seen. |
+| Does not show | One text dataset and the tool's own TF-IDF embedding; Domino was built for images with cross-modal embeddings. Ranked without a stopping rule, it is last of three in three of four conditions. Results shift slightly with the number of linear algebra threads. |
+| Details | [docs/group-search-comparison.md](../docs/group-search-comparison.md) |
 
 ## Evidence levels
 
