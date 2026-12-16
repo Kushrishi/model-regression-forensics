@@ -296,6 +296,13 @@ assumed, so it had less power than planned.
 - Version 1 and 2 were built here, not taken from a real product. Some patients
   have several lesions, which the dataset does not identify, so test cases are not
   fully independent.
+- None of these models finds melanomas well on a hospital source it has not seen.
+  Two pre-set attempts to fix that failed in a row: version 3 (more hospitals) and
+  version 4 (a stronger frozen image model). This is now a stated limit, and no
+  third attempt is planned. It will be reopened only if both turn up: a model
+  pretrained on dermoscopy with clear licensing, and a labelled source that no
+  version has seen. The demonstration of how an update would be checked does not
+  depend on it.
 
 ## Reproduce
 
