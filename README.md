@@ -89,7 +89,7 @@ prediction-diff slices examples/slice_finder/policy.json examples/slice_finder/p
 
 ### No metadata? Search groups of similar inputs
 
-`prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)).
+`prediction-diff discover` groups the test inputs by similarity and runs the same test on every group. It works from the text, or from embeddings you supply for images, audio or anything else. In a test where one Banking77 intent got worse and the intent was not logged, it found that intent in 74% of runs. A search over the logged columns found it in 4%. When nothing had changed, it made a false report in 2% of runs. Each group comes with its distinctive words and example errors so you can name it ([method and benchmark](docs/find-groups-without-metadata.md)). Against Domino (ICLR 2022) and k-means on the same benchmark, it ranked first among methods that stay quiet when nothing got worse. Domino found more groups when allowed to name one in every run, including every run where nothing had changed ([head-to-head](docs/group-search-comparison.md)).
 
 ```bash
 pip install '.[discover]'

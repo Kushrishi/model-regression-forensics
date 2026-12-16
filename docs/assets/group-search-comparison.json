@@ -1,0 +1,130 @@
+{
+ "seed": 20261214,
+ "results": [
+  {
+   "condition": "null",
+   "rate": 0.0,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.02,
+    "found": null
+   },
+   "domino": {
+    "false_report_runs": 1.0,
+    "found": null
+   },
+   "kmeans": {
+    "false_report_runs": 1.0,
+    "found": null
+   },
+   "domino_tested": {
+    "false_report_runs": 0.0,
+    "found": null
+   },
+   "kmeans_tested": {
+    "false_report_runs": 0.004,
+    "found": null
+   }
+  },
+  {
+   "condition": "intent",
+   "rate": 0.4,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.008,
+    "found": 0.456
+   },
+   "domino": {
+    "false_report_runs": 0.206,
+    "found": 0.728
+   },
+   "kmeans": {
+    "false_report_runs": 0.118,
+    "found": 0.758
+   },
+   "domino_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.026
+   },
+   "kmeans_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.114
+   }
+  },
+  {
+   "condition": "intent",
+   "rate": 0.6,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.002,
+    "found": 0.732
+   },
+   "domino": {
+    "false_report_runs": 0.092,
+    "found": 0.89
+   },
+   "kmeans": {
+    "false_report_runs": 0.04,
+    "found": 0.908
+   },
+   "domino_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.048
+   },
+   "kmeans_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.3
+   }
+  },
+  {
+   "condition": "word",
+   "rate": 0.4,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.0,
+    "found": 0.642
+   },
+   "domino": {
+    "false_report_runs": 0.108,
+    "found": 0.828
+   },
+   "kmeans": {
+    "false_report_runs": 0.032,
+    "found": 0.678
+   },
+   "domino_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.068
+   },
+   "kmeans_tested": {
+    "false_report_runs": 0.002,
+    "found": 0.234
+   }
+  },
+  {
+   "condition": "word",
+   "rate": 0.6,
+   "runs": 500,
+   "discover": {
+    "false_report_runs": 0.0,
+    "found": 0.846
+   },
+   "domino": {
+    "false_report_runs": 0.032,
+    "found": 0.938
+   },
+   "kmeans": {
+    "false_report_runs": 0.026,
+    "found": 0.794
+   },
+   "domino_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.128
+   },
+   "kmeans_tested": {
+    "false_report_runs": 0.0,
+    "found": 0.318
+   }
+  }
+ ]
+}

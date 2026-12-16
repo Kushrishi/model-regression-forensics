@@ -37,6 +37,11 @@ an interactive tool for slicing and comparing many models.
   compressed model whose observed limits and McNemar test all pass.
 - Backward compatibility scores (BTC and BEC, Srivastava et al., KDD 2020) and a
   table of where new errors went sit beside the flip rates.
+- The group search can say "nothing got worse". In a head-to-head with Domino
+  (Eyuboglu et al., ICLR 2022) and error-cluster k-means on the same planted-group
+  benchmark, `discover` was first among methods that keep false reports within 5%
+  when nothing changed, in all four planted conditions
+  ([comparison](group-search-comparison.md)).
 
 ## Where other tools are stronger
 
@@ -53,3 +58,7 @@ an interactive tool for slicing and comparing many models.
   out of scope here and covered by the monitoring suites and LLM tools above.
 - BackwardCompatibilityML trains models to reduce flips. Prediction Diff only
   measures them.
+- Domino and plain k-means find a planted group more often when they are allowed
+  to name a group in every run (73% to 94% against 46% to 85%), so for exploring
+  a model already known to have a problem they are the better first look. They
+  have no stopping rule: each named a group in every run where nothing changed.
