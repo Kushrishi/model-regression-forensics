@@ -14,6 +14,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the skin-lesion classifier find melanomas from other hospitals as often as from its own?](#skin-lesion-other-hospitals) | Not shown | Level 4, independent data |
 | [Did a version 3 trained on three hospitals pass its change plan on a fourth source?](#skin-lesion-v3) | Not shown | Level 4, independent data |
 | [Does version 3 tell melanoma from benign lesions apart better than version 1?](#skin-lesion-v3-separation) | Not shown | Level 4, independent data |
+| [Does a stronger image model separate melanoma from benign lesions better on a source no version has seen?](#skin-lesion-v4-separation) | Not shown | Level 4, independent data |
 | [When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?](#vendor-update-flash) | Not shown | Level 4, independent data |
 | [In the same update, did answers change much more than accuracy did?](#vendor-update-flips) | Shown | Level 4, independent data |
 | [On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?](#vendor-update-flash-mmlu) | Shown | Level 4, independent data |
@@ -136,6 +137,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 476 melanomas and 2,077 benign lesions. Plan not fixed in advance. |
 | Does not show | Chosen after the plan's result was seen. |
 | Details | [docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals](../docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals) |
+
+<a id="skin-lesion-v4-separation"></a>
+
+## Does a stronger image model separate melanoma from benign lesions better on a source no version has seen?
+
+**Not shown.** No. On MILK10k (2025), version 4 (ConvNeXt-Small) had a lower ROC area than version 1, 0.727 against 0.758, so its plan did not pass. On the ISIC 2019 test set, which shares sources with the training data, it was higher, 0.815 against 0.741.
+
+| | |
+| --- | --- |
+| Number | −0.031: ROC area of the melanoma probability, version 4 minus version 1, on 356 melanomas and 1,055 benign lesions |
+| Uncertainty | 95% interval: −0.068 to 0.005 (percentile interval from 2,000 paired bootstrap draws, melanoma and benign lesions resampled separately) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MILK10k dermoscopic images (ISIC Archive, 2025), after a duplicate screen that dropped 427 of 1,839. Plan fixed before the result was seen. |
+| Does not show | Frozen ImageNet model with a linear head, not a fine-tuned one. 356 melanomas, fewer than the size estimate assumed. MILK10k's benign lesions were all biopsied. |
+| Details | [docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model](../docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model) |
 
 <a id="vendor-update-flash"></a>
 

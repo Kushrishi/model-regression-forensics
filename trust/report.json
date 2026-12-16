@@ -150,6 +150,25 @@
       "details": "docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
     },
     {
+      "id": "skin-lesion-v4-separation",
+      "question": "Does a stronger image model separate melanoma from benign lesions better on a source no version has seen?",
+      "status": "not shown",
+      "answer": "No. On MILK10k (2025), version 4 (ConvNeXt-Small) had a lower ROC area than version 1, 0.727 against 0.758, so its plan did not pass. On the ISIC 2019 test set, which shares sources with the training data, it was higher, 0.815 against 0.741.",
+      "measure": "ROC area of the melanoma probability, version 4 minus version 1, on 356 melanomas and 1,055 benign lesions",
+      "unit": "",
+      "value": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/difference", "shown": -0.031, "digits": 3, "scale": 1},
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/0", "shown": -0.068, "digits": 3, "scale": 1},
+        "high": {"from": "examples/skin_lesion_v4/result.json#/milk10k/separation_4_minus_1/bootstrap_95/1", "shown": 0.005, "digits": 3, "scale": 1},
+        "method": "percentile interval from 2,000 paired bootstrap draws, melanoma and benign lesions resampled separately"
+      },
+      "evidence": {"level": 4, "data": "MILK10k dermoscopic images (ISIC Archive, 2025), after a duplicate screen that dropped 427 of 1,839", "plan_fixed_first": true},
+      "limits": ["Frozen ImageNet model with a linear head, not a fine-tuned one", "356 melanomas, fewer than the size estimate assumed", "MILK10k's benign lesions were all biopsied"],
+      "details": "docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model"
+    },
+    {
       "id": "vendor-update-flash",
       "question": "When Google updated Gemini 1.5 Flash, could 1,000 medical exam questions rule out an accuracy drop of more than 1 point?",
       "status": "not shown",

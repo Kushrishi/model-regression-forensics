@@ -231,6 +231,61 @@ images may include repeat photos of one lesion that the hash missed. Version 3
 changed three things at once, so the study cannot say which caused what. The
 post hoc check was chosen after the result was seen.
 
+## Follow-up 3: a version 4 with a stronger image model
+
+Version 3 showed that the plan needed a model that separates melanoma from benign
+lesions better, not one that calls melanoma more often. Version 4 swapped the
+2018 MobileNetV2 for a frozen ConvNeXt-Small (2022, ImageNet weights from the
+ONNX Model Zoo) with a new linear head, trained on version 3's images. Its
+melanoma cut-off was set on the tuning set before the test so that it clears as
+many benign lesions as version 1 (96.3% there). The plan was fixed before any
+test image was scored ([protocol](../examples/skin_lesion_v4/PROTOCOL.md),
+merged in #152; [numbers](../examples/skin_lesion_v4/result.json)), with the ROC
+area against version 1 as the primary measure. The test source is MILK10k, an
+ISIC set released in 2025 that no version had seen, with mostly
+biopsy-confirmed diagnoses. The duplicate screen dropped 427 of its 1,839
+dermoscopic images as matches to images used before, leaving 356 melanomas and
+1,055 benign lesions.
+
+**Version 4 did not pass its plan, and it did not separate the classes better.**
+
+| Measure | Version 1 | Version 4 | Result |
+| --- | --- | --- | --- |
+| ROC area, melanoma against benign (primary) | 0.758 (0.728 to 0.787) | 0.727 (0.695 to 0.757) | Not shown: difference −0.031, 95% interval −0.068 to +0.005 |
+| Finds more melanomas | 32.9% (117 of 356) | 37.9% (135 of 356) | Not shown: +5.1 points, −1.5 to +11.6 |
+| At least 40% of melanomas found | | 37.9% (32.9 to 43.2) | Inconclusive, below 40% as observed |
+| Benign lesions not called melanoma, no more than 5 points lower | 93.6% | 89.5% (87.5 to 91.3) | Inconclusive: 1.3 to 7.0 points lower |
+
+Version 3 separated no better either (0.758), and its interval against version 4
+favours version 3 (−0.062 to −0.002). Version 2 had the highest area (0.776).
+The pre-set cut-off did its job: version 4 cleared 89.5% of benign lesions,
+against 81.0% for version 3, whose threshold was not fixed this way. Of the
+melanomas version 4 missed, it called 50 basal cell carcinoma, against 7 for
+version 1.
+
+**Secondary test**, which the plan reports but which does not decide it: the
+ISIC 2019 challenge test set. There the screen dropped 1,308 of 4,677 images,
+1,248 of them as matches to images used before, which shows how much that set
+shares with the training sources. On the 998 melanomas and 2,371 benign lesions
+left, version 4 did separate better (0.815 against 0.741, difference +0.052 to
++0.096) and found 48.6% of melanomas against 28.4%, while clearing 92.0% of
+benign lesions against 93.1%; every limit there was met. Version 3 was as good
+(0.825).
+
+Read together: training on more hospitals, with either backbone, helps on images
+like the training sources and does not carry over to a new 2025 source. A
+stronger frozen ImageNet model did not change that. The likely next lever is a
+model that learns dermoscopy features (fine-tuning, or a model pretrained on
+skin images), which this cloud setup cannot train.
+
+### Limits of this follow-up
+
+MILK10k's benign lesions were biopsied, so they are harder than a clinic's, and
+its screen dropped a quarter of the images as matches, so what is left may differ
+from the full set. The study changed the image model and dropped colour jitter at
+once. The test had 356 melanomas, fewer than the about 450 the size estimate
+assumed, so it had less power than planned.
+
 ## What this shows and does not show
 
 - It shows that a plan with per-group limits needs per-group sample sizes to

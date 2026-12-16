@@ -40,6 +40,8 @@ A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the
 
 - **A version 3 trained on three hospitals failed its plan** ([protocol](examples/skin_lesion_v3/PROTOCOL.md)). On 476 melanomas from a source no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of benign lesions melanoma against 4.8%. A post hoc check showed it did not separate the two better (ROC area 0.680 against 0.712): it only said melanoma more often. The benign limit, set in advance, caught it.
 
+- A version 4 with a stronger image model (ConvNeXt-Small) also failed its plan ([protocol](examples/skin_lesion_v4/PROTOCOL.md)). Its melanoma cut-off was fixed in advance, and it was tested on MILK10k, a 2025 source no version had seen (356 melanomas). It separated melanoma from benign lesions no better than version 1 (ROC area 0.727 against 0.758). On the ISIC 2019 test set, which shares sources with the training data, it did better (0.815 against 0.741), and so did version 3. More hospitals helped on familiar sources but not on a new one.
+
 Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
 
 Details: [docs/medical-device-update.md](docs/medical-device-update.md).

@@ -1,0 +1,790 @@
+{
+ "protocol": "examples/skin_lesion_v4/PROTOCOL.md",
+ "milk10k": {
+  "source": "milk10k",
+  "screen": {
+   "matches an image used before": 427,
+   "matches a kept test image": 1,
+   "images compared": 24211
+  },
+  "melanoma_lesions": 356,
+  "benign_lesions": 1055,
+  "separation": {
+   "version 1": {
+    "auc": 0.7576,
+    "bootstrap_95": [
+     0.7275,
+     0.7868
+    ]
+   },
+   "version 2": {
+    "auc": 0.7755,
+    "bootstrap_95": [
+     0.7451,
+     0.8035
+    ]
+   },
+   "version 3": {
+    "auc": 0.758,
+    "bootstrap_95": [
+     0.7268,
+     0.7868
+    ]
+   },
+   "version 4": {
+    "auc": 0.727,
+    "bootstrap_95": [
+     0.6948,
+     0.7565
+    ]
+   }
+  },
+  "separation_4_minus_1": {
+   "difference": -0.0306,
+   "bootstrap_95": [
+    -0.0684,
+    0.005
+   ],
+   "shown": false
+  },
+  "separation_4_minus_3_bootstrap_95": [
+   -0.062,
+   -0.002
+  ],
+  "superiority": {
+   "became_right": 79,
+   "became_wrong": 61,
+   "change": 0.0506,
+   "change_interval_95": [
+    -0.0147,
+    0.1155
+   ],
+   "shown": false
+  },
+  "melanoma_found": {
+   "version 1": {
+    "right": 117,
+    "count": 356,
+    "rate": 0.3287,
+    "interval_95": [
+     0.2801,
+     0.3801
+    ]
+   },
+   "version 2": {
+    "right": 116,
+    "count": 356,
+    "rate": 0.3258,
+    "interval_95": [
+     0.2774,
+     0.3772
+    ]
+   },
+   "version 3": {
+    "right": 175,
+    "count": 356,
+    "rate": 0.4916,
+    "interval_95": [
+     0.4385,
+     0.5448
+    ]
+   },
+   "version 4": {
+    "right": 135,
+    "count": 356,
+    "rate": 0.3792,
+    "interval_95": [
+     0.3286,
+     0.4319
+    ]
+   }
+  },
+  "benign_not_called_melanoma": {
+   "version 1": {
+    "right": 987,
+    "count": 1055,
+    "rate": 0.9355,
+    "interval_95": [
+     0.919,
+     0.9496
+    ]
+   },
+   "version 2": {
+    "right": 1001,
+    "count": 1055,
+    "rate": 0.9488,
+    "interval_95": [
+     0.9337,
+     0.9613
+    ]
+   },
+   "version 3": {
+    "right": 855,
+    "count": 1055,
+    "rate": 0.8104,
+    "interval_95": [
+     0.7854,
+     0.8337
+    ]
+   },
+   "version 4": {
+    "right": 944,
+    "count": 1055,
+    "rate": 0.8948,
+    "interval_95": [
+     0.8747,
+     0.9127
+    ]
+   }
+  },
+  "melanoma_groups": {
+   "melanoma, sex: female": {
+    "count": 124,
+    "baseline_rate": 0.3145,
+    "candidate_rate": 0.4032,
+    "became_wrong": 19,
+    "became_right": 30,
+    "change": 0.0887,
+    "change_interval_95": [
+     -0.0224,
+     0.1983
+    ]
+   },
+   "melanoma, sex: male": {
+    "count": 232,
+    "baseline_rate": 0.3362,
+    "candidate_rate": 0.3664,
+    "became_wrong": 42,
+    "became_right": 49,
+    "change": 0.0302,
+    "change_interval_95": [
+     -0.0508,
+     0.1109
+    ]
+   },
+   "melanoma, age: 50 to 69": {
+    "count": 132,
+    "baseline_rate": 0.2727,
+    "candidate_rate": 0.4242,
+    "became_wrong": 17,
+    "became_right": 37,
+    "change": 0.1515,
+    "change_interval_95": [
+     0.0436,
+     0.257
+    ]
+   },
+   "melanoma, age: 70 and over": {
+    "count": 163,
+    "baseline_rate": 0.4049,
+    "candidate_rate": 0.362,
+    "became_wrong": 37,
+    "became_right": 30,
+    "change": -0.0429,
+    "change_interval_95": [
+     -0.1413,
+     0.056
+    ]
+   },
+   "melanoma, age: under 50": {
+    "count": 61,
+    "baseline_rate": 0.2459,
+    "candidate_rate": 0.3279,
+    "became_wrong": 7,
+    "became_right": 12,
+    "change": 0.082,
+    "change_interval_95": [
+     -0.0613,
+     0.2246
+    ]
+   },
+   "melanoma, site: arms, legs, hands or feet": {
+    "count": 87,
+    "baseline_rate": 0.3218,
+    "candidate_rate": 0.4368,
+    "became_wrong": 14,
+    "became_right": 24,
+    "change": 0.1149,
+    "change_interval_95": [
+     -0.0245,
+     0.2506
+    ]
+   },
+   "melanoma, site: head, neck, oral or genital": {
+    "count": 100,
+    "baseline_rate": 0.27,
+    "candidate_rate": 0.36,
+    "became_wrong": 18,
+    "became_right": 27,
+    "change": 0.09,
+    "change_interval_95": [
+     -0.0422,
+     0.2193
+    ]
+   },
+   "melanoma, site: site unknown": {
+    "count": 5,
+    "baseline_rate": 0.0,
+    "candidate_rate": 0.2,
+    "became_wrong": 0,
+    "became_right": 1,
+    "change": 0.2,
+    "change_interval_95": [
+     -0.3214,
+     0.6245
+    ]
+   },
+   "melanoma, site: torso": {
+    "count": 164,
+    "baseline_rate": 0.378,
+    "candidate_rate": 0.3659,
+    "became_wrong": 29,
+    "became_right": 27,
+    "change": -0.0122,
+    "change_interval_95": [
+     -0.1025,
+     0.0781
+    ]
+   },
+   "melanoma, skin tone class: 1": {
+    "count": 13,
+    "baseline_rate": 0.4615,
+    "candidate_rate": 0.4615,
+    "became_wrong": 2,
+    "became_right": 2,
+    "change": 0.0,
+    "change_interval_95": [
+     -0.3259,
+     0.3259
+    ]
+   },
+   "melanoma, skin tone class: 2": {
+    "count": 86,
+    "baseline_rate": 0.3488,
+    "candidate_rate": 0.3837,
+    "became_wrong": 18,
+    "became_right": 21,
+    "change": 0.0349,
+    "change_interval_95": [
+     -0.1084,
+     0.1768
+    ]
+   },
+   "melanoma, skin tone class: 3": {
+    "count": 162,
+    "baseline_rate": 0.3333,
+    "candidate_rate": 0.3889,
+    "became_wrong": 26,
+    "became_right": 35,
+    "change": 0.0556,
+    "change_interval_95": [
+     -0.0395,
+     0.1501
+    ]
+   },
+   "melanoma, skin tone class: 4": {
+    "count": 79,
+    "baseline_rate": 0.2785,
+    "candidate_rate": 0.3291,
+    "became_wrong": 14,
+    "became_right": 18,
+    "change": 0.0506,
+    "change_interval_95": [
+     -0.0914,
+     0.1911
+    ]
+   },
+   "melanoma, skin tone class: 5": {
+    "count": 16,
+    "baseline_rate": 0.3125,
+    "candidate_rate": 0.4375,
+    "became_wrong": 1,
+    "became_right": 3,
+    "change": 0.125,
+    "change_interval_95": [
+     -0.1497,
+     0.3904
+    ]
+   }
+  },
+  "melanoma_calls": {
+   "version 1": {
+    "akiec": 12,
+    "bcc": 7,
+    "bkl": 58,
+    "df": 0,
+    "mel": 117,
+    "nv": 161,
+    "vasc": 1
+   },
+   "version 2": {
+    "akiec": 14,
+    "bcc": 6,
+    "bkl": 60,
+    "df": 0,
+    "mel": 116,
+    "nv": 159,
+    "vasc": 1
+   },
+   "version 3": {
+    "akiec": 19,
+    "bcc": 12,
+    "bkl": 34,
+    "df": 2,
+    "mel": 175,
+    "nv": 112,
+    "vasc": 2
+   },
+   "version 4": {
+    "akiec": 23,
+    "bcc": 50,
+    "bkl": 36,
+    "df": 1,
+    "mel": 135,
+    "nv": 109,
+    "vasc": 2
+   }
+  },
+  "version4": {
+   "protocol": "examples/skin_lesion_v4/PROTOCOL.md",
+   "backbone_sha256": "52226d1565130bd2f3a0189f8c481387af5538e0e74cd814b1de1b5c12f32c4f",
+   "training_images": 16596,
+   "training_by_class": {
+    "akiec": 1133,
+    "bcc": 2546,
+    "bkl": 1557,
+    "df": 162,
+    "mel": 3502,
+    "nv": 7519,
+    "vasc": 177
+   },
+   "tune_images": 2211,
+   "C": 0.03,
+   "tune_balanced_accuracy": 0.4675,
+   "tune_benign_lesions": 1603,
+   "tune_melanoma_lesions": 228,
+   "version1_tune_benign_cleared": 0.9632,
+   "melanoma_cut": 0.54127,
+   "version4_tune_benign_cleared": 0.9632,
+   "version4_tune_melanoma_found": 0.2807,
+   "version1_tune_melanoma_found": 0.2675,
+   "onnx_sha256": "be6756e455231d77e625458c9f1661f460ffacb6294be1d6ab3221d66d04b2cd"
+  },
+  "images_sha256": "c8900c3fdd64a500da80345102dc0b2d507a5c143c75a23d8749fdb067e57da2",
+  "planned_limits": [
+   {
+    "name": "benign lesions: not called melanoma",
+    "count": 1055,
+    "baseline_accuracy": 0.9355450236966825,
+    "candidate_accuracy": 0.8947867298578199,
+    "accuracy_change_interval": [
+     -0.06959874427455107,
+     -0.012726497165549053
+    ],
+    "evidence": "inconclusive",
+    "cases_to_decide": 9865,
+    "maximum_accuracy_drop_evidence": "inconclusive",
+    "minimum_accuracy_evidence": null,
+    "minimum_accuracy_interval": null
+   },
+   {
+    "name": "melanoma lesions: called melanoma",
+    "count": 356,
+    "baseline_accuracy": 0.32865168539325845,
+    "candidate_accuracy": 0.3792134831460674,
+    "accuracy_change_interval": [
+     -0.02927853052033201,
+     0.12999504124516081
+    ],
+    "evidence": "inconclusive",
+    "cases_to_decide": 3213,
+    "maximum_accuracy_drop_evidence": "met",
+    "minimum_accuracy_evidence": "inconclusive",
+    "minimum_accuracy_interval": null
+   }
+  ],
+  "plan": "not passed"
+ },
+ "isic2019-test": {
+  "source": "isic2019-test",
+  "screen": {
+   "matches an image used before": 1248,
+   "matches a kept test image": 60,
+   "images compared": 24211
+  },
+  "melanoma_lesions": 998,
+  "benign_lesions": 2371,
+  "separation": {
+   "version 1": {
+    "auc": 0.7412,
+    "bootstrap_95": [
+     0.7239,
+     0.7595
+    ]
+   },
+   "version 2": {
+    "auc": 0.7601,
+    "bootstrap_95": [
+     0.7427,
+     0.7784
+    ]
+   },
+   "version 3": {
+    "auc": 0.8254,
+    "bootstrap_95": [
+     0.8102,
+     0.8401
+    ]
+   },
+   "version 4": {
+    "auc": 0.815,
+    "bootstrap_95": [
+     0.7987,
+     0.8314
+    ]
+   }
+  },
+  "separation_4_minus_1": {
+   "difference": 0.0738,
+   "bootstrap_95": [
+    0.0518,
+    0.0956
+   ],
+   "shown": true
+  },
+  "separation_4_minus_3_bootstrap_95": [
+   -0.0263,
+   0.0064
+  ],
+  "superiority": {
+   "became_right": 306,
+   "became_wrong": 104,
+   "change": 0.2024,
+   "change_interval_95": [
+    0.1645,
+    0.24
+   ],
+   "shown": true
+  },
+  "melanoma_found": {
+   "version 1": {
+    "right": 283,
+    "count": 998,
+    "rate": 0.2836,
+    "interval_95": [
+     0.2558,
+     0.3126
+    ]
+   },
+   "version 2": {
+    "right": 263,
+    "count": 998,
+    "rate": 0.2635,
+    "interval_95": [
+     0.2364,
+     0.292
+    ]
+   },
+   "version 3": {
+    "right": 609,
+    "count": 998,
+    "rate": 0.6102,
+    "interval_95": [
+     0.5792,
+     0.6406
+    ]
+   },
+   "version 4": {
+    "right": 485,
+    "count": 998,
+    "rate": 0.486,
+    "interval_95": [
+     0.4545,
+     0.5175
+    ]
+   }
+  },
+  "benign_not_called_melanoma": {
+   "version 1": {
+    "right": 2207,
+    "count": 2371,
+    "rate": 0.9308,
+    "interval_95": [
+     0.9199,
+     0.9407
+    ]
+   },
+   "version 2": {
+    "right": 2249,
+    "count": 2371,
+    "rate": 0.9485,
+    "interval_95": [
+     0.9389,
+     0.9571
+    ]
+   },
+   "version 3": {
+    "right": 2039,
+    "count": 2371,
+    "rate": 0.86,
+    "interval_95": [
+     0.8454,
+     0.8737
+    ]
+   },
+   "version 4": {
+    "right": 2181,
+    "count": 2371,
+    "rate": 0.9199,
+    "interval_95": [
+     0.9082,
+     0.9305
+    ]
+   }
+  },
+  "melanoma_groups": {
+   "melanoma, sex: female": {
+    "count": 474,
+    "baseline_rate": 0.2869,
+    "candidate_rate": 0.4325,
+    "became_wrong": 53,
+    "became_right": 122,
+    "change": 0.1456,
+    "change_interval_95": [
+     0.0922,
+     0.1987
+    ]
+   },
+   "melanoma, sex: male": {
+    "count": 493,
+    "baseline_rate": 0.284,
+    "candidate_rate": 0.5477,
+    "became_wrong": 49,
+    "became_right": 179,
+    "change": 0.2637,
+    "change_interval_95": [
+     0.2076,
+     0.3184
+    ]
+   },
+   "melanoma, sex: sex unknown": {
+    "count": 31,
+    "baseline_rate": 0.2258,
+    "candidate_rate": 0.3226,
+    "became_wrong": 2,
+    "became_right": 5,
+    "change": 0.0968,
+    "change_interval_95": [
+     -0.083,
+     0.2799
+    ]
+   },
+   "melanoma, age: 50 to 69": {
+    "count": 307,
+    "baseline_rate": 0.241,
+    "candidate_rate": 0.4495,
+    "became_wrong": 31,
+    "became_right": 95,
+    "change": 0.2085,
+    "change_interval_95": [
+     0.1399,
+     0.2759
+    ]
+   },
+   "melanoma, age: 70 and over": {
+    "count": 424,
+    "baseline_rate": 0.3538,
+    "candidate_rate": 0.5495,
+    "became_wrong": 48,
+    "became_right": 131,
+    "change": 0.1958,
+    "change_interval_95": [
+     0.1362,
+     0.2544
+    ]
+   },
+   "melanoma, age: age unknown": {
+    "count": 29,
+    "baseline_rate": 0.2069,
+    "candidate_rate": 0.2759,
+    "became_wrong": 2,
+    "became_right": 4,
+    "change": 0.069,
+    "change_interval_95": [
+     -0.1146,
+     0.2557
+    ]
+   },
+   "melanoma, age: under 50": {
+    "count": 238,
+    "baseline_rate": 0.2227,
+    "candidate_rate": 0.4454,
+    "became_wrong": 23,
+    "became_right": 76,
+    "change": 0.2227,
+    "change_interval_95": [
+     0.1447,
+     0.299
+    ]
+   },
+   "melanoma, site: arms, legs, hands or feet": {
+    "count": 449,
+    "baseline_rate": 0.2717,
+    "candidate_rate": 0.5412,
+    "became_wrong": 34,
+    "became_right": 155,
+    "change": 0.2695,
+    "change_interval_95": [
+     0.2144,
+     0.3238
+    ]
+   },
+   "melanoma, site: head, neck, oral or genital": {
+    "count": 192,
+    "baseline_rate": 0.3125,
+    "candidate_rate": 0.4583,
+    "became_wrong": 23,
+    "became_right": 51,
+    "change": 0.1458,
+    "change_interval_95": [
+     0.0594,
+     0.2311
+    ]
+   },
+   "melanoma, site: site unknown": {
+    "count": 40,
+    "baseline_rate": 0.275,
+    "candidate_rate": 0.675,
+    "became_wrong": 2,
+    "became_right": 18,
+    "change": 0.4,
+    "change_interval_95": [
+     0.2031,
+     0.5692
+    ]
+   },
+   "melanoma, site: torso": {
+    "count": 317,
+    "baseline_rate": 0.2839,
+    "candidate_rate": 0.4006,
+    "became_wrong": 45,
+    "became_right": 82,
+    "change": 0.1167,
+    "change_interval_95": [
+     0.0477,
+     0.1851
+    ]
+   },
+   "melanoma, skin tone class: not recorded": {
+    "count": 998,
+    "baseline_rate": 0.2836,
+    "candidate_rate": 0.486,
+    "became_wrong": 104,
+    "became_right": 306,
+    "change": 0.2024,
+    "change_interval_95": [
+     0.1645,
+     0.24
+    ]
+   }
+  },
+  "melanoma_calls": {
+   "version 1": {
+    "akiec": 17,
+    "bcc": 18,
+    "bkl": 163,
+    "df": 3,
+    "mel": 283,
+    "nv": 509,
+    "vasc": 5
+   },
+   "version 2": {
+    "akiec": 26,
+    "bcc": 18,
+    "bkl": 188,
+    "df": 2,
+    "mel": 263,
+    "nv": 493,
+    "vasc": 8
+   },
+   "version 3": {
+    "akiec": 46,
+    "bcc": 73,
+    "bkl": 54,
+    "df": 1,
+    "mel": 609,
+    "nv": 208,
+    "vasc": 7
+   },
+   "version 4": {
+    "akiec": 55,
+    "bcc": 123,
+    "bkl": 70,
+    "df": 0,
+    "mel": 485,
+    "nv": 263,
+    "vasc": 2
+   }
+  },
+  "version4": {
+   "protocol": "examples/skin_lesion_v4/PROTOCOL.md",
+   "backbone_sha256": "52226d1565130bd2f3a0189f8c481387af5538e0e74cd814b1de1b5c12f32c4f",
+   "training_images": 16596,
+   "training_by_class": {
+    "akiec": 1133,
+    "bcc": 2546,
+    "bkl": 1557,
+    "df": 162,
+    "mel": 3502,
+    "nv": 7519,
+    "vasc": 177
+   },
+   "tune_images": 2211,
+   "C": 0.03,
+   "tune_balanced_accuracy": 0.4675,
+   "tune_benign_lesions": 1603,
+   "tune_melanoma_lesions": 228,
+   "version1_tune_benign_cleared": 0.9632,
+   "melanoma_cut": 0.54127,
+   "version4_tune_benign_cleared": 0.9632,
+   "version4_tune_melanoma_found": 0.2807,
+   "version1_tune_melanoma_found": 0.2675,
+   "onnx_sha256": "be6756e455231d77e625458c9f1661f460ffacb6294be1d6ab3221d66d04b2cd"
+  },
+  "images_sha256": "a66373708dca5e2ff805d563a548a1444c9ace38ae1c0a6e3faf6106d91d2fa5",
+  "planned_limits": [
+   {
+    "name": "benign lesions: not called melanoma",
+    "count": 2371,
+    "baseline_accuracy": 0.9308308730493463,
+    "candidate_accuracy": 0.9198650358498524,
+    "accuracy_change_interval": [
+     -0.027696371375732387,
+     0.005614189413144208
+    ],
+    "evidence": "met",
+    "cases_to_decide": null,
+    "maximum_accuracy_drop_evidence": "met",
+    "minimum_accuracy_evidence": null,
+    "minimum_accuracy_interval": null
+   },
+   {
+    "name": "melanoma lesions: called melanoma",
+    "count": 998,
+    "baseline_accuracy": 0.2835671342685371,
+    "candidate_accuracy": 0.48597194388777554,
+    "accuracy_change_interval": [
+     0.15600637008329032,
+     0.24830754228372115
+    ],
+    "evidence": "met",
+    "cases_to_decide": null,
+    "maximum_accuracy_drop_evidence": "met",
+    "minimum_accuracy_evidence": "met",
+    "minimum_accuracy_interval": null
+   }
+  ],
+  "plan": "passed"
+ },
+ "plan": "not passed"
+}
