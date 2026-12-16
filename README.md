@@ -121,7 +121,7 @@ The repository is also an action. It writes the result to the job summary, keeps
 
 Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
-![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/release-investigation-real.png)
+![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/report-banking77.png)
 
 ## How it works
 
