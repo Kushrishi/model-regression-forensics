@@ -24,7 +24,7 @@ A Banking77 intent classifier (77 customer-support intents) was quantized from 3
 - The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
 - None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
 
-That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)).
+That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](docs/update-gate-comparison.md)).
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
 
