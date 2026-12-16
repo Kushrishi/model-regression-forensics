@@ -6,13 +6,13 @@
 
 **When a model update leaves accuracy unchanged, which answers changed anyway?**
 
-When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
+A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Limits for a medical update](docs/medical-change-plans.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [How far to trust this](trust/README.md)
 
 ![A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right, and 47 are pale because both gave the same wrong answer. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.](docs/assets/overview.png)
 
-*Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.*
+*One square per test melanoma (HAM10000); ringed squares changed between versions. Accuracy was 48.8% in both.*
 
 ## Example result
 
