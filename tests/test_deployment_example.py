@@ -46,7 +46,7 @@ def test_saved_deployment_case_counts_and_policy(tmp_path):
     assert "3 corrections" in page
     assert "2 changes between incorrect labels" in page
     assert "1961 predictions unchanged" in page
-    assert "78 of 78 declared slices passed" in page
+    assert "78 of 78 declared groups passed" in page
     assert report["candidate"]["paired_outcomes"] == {
         "case_count": 1969,
         "negative_flips": 3,

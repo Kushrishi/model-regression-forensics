@@ -25,13 +25,21 @@ button.secondary,a.button.secondary{background:transparent;color:var(--accent)}
 button:disabled{opacity:.5;cursor:default}
 #status{color:var(--muted);font-size:.92rem}
 #status.error{color:#9b2c1f;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .card b{display:block;font-size:1.35rem;font-weight:700}
 .card span{color:var(--muted);font-size:.85rem}
-.verdict{font-weight:700;padding:2px 10px;border-radius:99px;display:inline-block}
+.verdict{font:700 .95rem/1.4 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:99px;display:inline-block;vertical-align:middle;margin-left:6px}
 .verdict.ok{background:#dcebe5;color:var(--accent)}
-.verdict.bad{background:#f4e0d0;color:#8a4a17}
+.verdict.warn{background:#f4ead0;color:#6b4a0c}
+.verdict.bad{background:#f6dcd6;color:#8f2a1a}
+#verdict-reason{color:var(--muted)}
+#verdict-reason code{white-space:nowrap}
+#groups{overflow-x:auto}
+.loading{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0}
+.loading progress{width:140px;height:8px;accent-color:var(--accent)}
+#mode-note{margin:12px 0 0;font-size:.9rem;color:#6b4a0c}
 table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff;border:1px solid var(--line)}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--panel);font-weight:600}
@@ -63,8 +71,9 @@ a{color:var(--accent)}
 <button id="run" type="button" disabled>Compare</button>
 <button id="example" type="button" class="secondary" disabled>Try an example</button>
 <button id="search-example" type="button" class="secondary" disabled>Try a search example</button>
-<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 15 MB the first time)...</span>
+<span class="loading"><progress id="load-progress" max="100" value="0" aria-label="Loading Python"></progress><span id="status" role="status" aria-live="polite">Loading Python in the browser (about 15 MB the first time)...</span></span>
 </div>
+<p id="mode-note" hidden></p>
 <details>
 <summary>File formats</summary>
 <p>The policy lists every test case with its correct label and the accuracy limits you want checked:</p>
@@ -86,11 +95,12 @@ q2,pass,fail</pre>
 
 <section id="results" hidden aria-labelledby="results-title">
 <h2 id="results-title">Result <span id="verdict" class="verdict"></span></h2>
+<p id="verdict-reason"></p>
 <div class="cards" id="cards"></div>
 <div id="groups-block">
 <h2>Groups that got worse</h2>
 <p id="groups-note"></p>
-<div id="groups"></div>
+<div id="groups" tabindex="0" role="region" aria-label="Groups that got worse"></div>
 </div>
 <h2>Full report</h2>
 <div class="actions"><a id="download" class="button secondary" download="prediction-diff-report.html" href="#">Download report</a></div>
@@ -99,7 +109,6 @@ q2,pass,fail</pre>
 
 <footer>Statistics: exact McNemar and Clopper-Pearson tests, Tango score intervals, and a group search with familywise error held at 5% (Tarone's method). Intervals assume independent cases. <a href="https://github.com/Kushrishi/prediction-diff">Source and method</a> · MIT License.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script>
 "use strict";
 const WHEEL = "prediction_diff-0.0.1-py3-none-any.whl";
@@ -112,107 +121,65 @@ const status = (text, error = false) => { $("status").textContent = text; $("sta
 const pct = (x) => (x * 100).toFixed(1) + "%";
 const pts = (x) => (x >= 0 ? "+" : "") + (x * 100).toFixed(2);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const buttons = ["run", "example", "search-example"];
+const setBusy = (busy) => buttons.forEach((id) => { $(id).disabled = busy; });
 
-const GLUE = `
-import json, shutil
-from pathlib import Path
-from prediction_diff.import_predictions import import_predictions, gate_failed
-from prediction_diff.slice_finder import find_regressed_slices, parse_metadata_csv
-from prediction_diff.outcomes import parse_outcomes_csv, to_inputs
-
-def convert_outcomes():
-    work = Path("/work")
-    policy, predictions = to_inputs(parse_outcomes_csv((work / "outcomes.csv").read_bytes()))
-    (work / "policy.json").write_text(json.dumps(policy))
-    (work / "predictions.csv").write_text(predictions)
-
-def run(has_metadata):
-    work = Path("/work")
-    out = work / "report"
-    shutil.rmtree(out, ignore_errors=True)
-    report = import_predictions(work / "policy.json", work / "predictions.csv", out)
-    candidate = report.get("candidate", report.get("regressed"))
-    result = {
-        "paired": candidate["paired_outcomes"],
-        "limits": candidate["limit_evidence"],
-        "passed": candidate["passed"],
-        "violated": gate_failed(candidate, "violation"),
-        "html": (out / "index.html").read_text(encoding="utf-8"),
-        "groups": None,
-    }
-    if has_metadata:
-        policy = json.loads((work / "policy.json").read_bytes())
-        expected = {c["case_id"]: c["expected"] for c in policy["cases"]}
-        records = {}
-        for index in (0, 1):
-            data = json.loads((out / f"execution-{index:03d}.json").read_text())
-            records[data["release"]["release_id"]] = {
-                p["case_id"]: p["observed"] for p in data["release"]["predictions"]
-            }
-        metadata = parse_metadata_csv((work / "metadata.csv").read_bytes())
-        found = find_regressed_slices(expected, records["baseline"], records["candidate"], metadata)
-        for item in found["regressed_slices"]:
-            item.pop("case_ids")
-        result["groups"] = found
-    return json.dumps(result)
-`;
-
-let pyodide = null;
-async function boot() {
-  try {
-    pyodide = await loadPyodide();
-    await pyodide.loadPackage(["micropip", "pydantic"]);
-    const micropip = pyodide.pyimport("micropip");
-    await micropip.install.callKwargs(new URL(WHEEL, HERE).href, {deps: false});
-    pyodide.runPython(GLUE);
-    pyodide.FS.mkdirTree("/work");
-    $("run").disabled = false;
-    $("example").disabled = false;
-    $("search-example").disabled = false;
-    status("Ready. Choose your files or try the example.");
-  } catch (error) {
-    status("Python could not load in this browser: " + error.message, true);
+// Python runs in a worker so the page stays responsive while it loads and computes.
+const worker = new Worker(new URL("worker.js", HERE), { type: "module" });
+const pending = new Map();
+let nextId = 0;
+worker.onmessage = ({ data }) => {
+  if (data.type === "progress") {
+    $("load-progress").value = data.value;
+    status(data.text);
+  } else if (data.type === "ready") {
+    $("load-progress").hidden = true;
+    setBusy(false);
+    status("Ready. Choose your files or try an example.");
+  } else if (data.type === "boot-error") {
+    $("load-progress").hidden = true;
+    status("Python could not load in this browser: " + data.message, true);
+  } else if (data.type === "result") {
+    pending.get(data.id)(data.result);
+    pending.delete(data.id);
   }
+};
+worker.onerror = (event) => status("Python could not load in this browser: " + event.message, true);
+worker.postMessage({ type: "boot", wheel: new URL(WHEEL, HERE).href });
+
+function runInWorker(message) {
+  const id = nextId++;
+  return new Promise((resolve) => { pending.set(id, resolve); worker.postMessage({ ...message, type: "compare", id }); });
 }
 
 async function bytesOf(file) { return new Uint8Array(await file.arrayBuffer()); }
 
-async function compareOutcomes(outcomes, metadata) {
-  try {
-    pyodide.FS.writeFile("/work/outcomes.csv", outcomes);
-    pyodide.globals.get("convert_outcomes")();
-  } catch (error) {
-    const lines = String(error.message || error).trim().split("\n");
-    status("Could not read the outcomes: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
-    return;
-  }
-  await compare(pyodide.FS.readFile("/work/policy.json"), pyodide.FS.readFile("/work/predictions.csv"), metadata);
-}
-
-async function compare(policy, predictions, metadata) {
-  $("run").disabled = $("example").disabled = $("search-example").disabled = true;
+async function compare(files, names) {
+  setBusy(true);
   $("results").hidden = true;
   status("Comparing...");
   try {
-    pyodide.FS.writeFile("/work/policy.json", policy);
-    pyodide.FS.writeFile("/work/predictions.csv", predictions);
-    if (metadata) pyodide.FS.writeFile("/work/metadata.csv", metadata);
-    const result = JSON.parse(pyodide.globals.get("run")(Boolean(metadata)));
+    const result = await runInWorker({ ...files, names });
+    if (result.error) { status("Could not compare: " + result.error, true); return; }
     show(result);
     status("Done. Nothing left this browser.");
-  } catch (error) {
-    const lines = String(error.message || error).trim().split("\n");
-    status("Could not compare: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
   } finally {
-    $("run").disabled = $("example").disabled = $("search-example").disabled = false;
+    setBusy(false);
   }
 }
 
+const VERDICTS = {
+  blocked: ["Blocked", "bad", "A declared limit is shown violated by its confidence interval, so the CI gate (<code>--fail-on-regression</code>) blocks this update."],
+  passed: ["Passed", "ok", "Every declared limit passes on observed accuracy, and none is shown violated."],
+  "not blocked": ["Not blocked", "warn", "A limit fails on observed accuracy, but there are too few cases to show it violated, so the default gate does not block."],
+};
+
 function show(r) {
   const p = r.paired, l = r.limits;
-  const verdict = $("verdict");
-  verdict.textContent = r.violated ? "a limit is shown violated" : r.passed ? "all limits pass" : "a limit fails on observed accuracy";
-  verdict.className = "verdict " + (r.passed ? "ok" : "bad");
+  const [word, tone, reason] = VERDICTS[r.verdict];
+  $("verdict").textContent = word;
+  $("verdict").className = "verdict " + tone;
+  $("verdict-reason").innerHTML = reason;  // fixed text from VERDICTS above
   const [lo, hi] = p.accuracy_change_interval;
   const cards = [
     [p.case_count.toLocaleString(), "test cases"],
@@ -241,24 +208,44 @@ function show(r) {
   $("results").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
+const chosen = () => Object.fromEntries(["policy", "predictions", "outcomes", "metadata"].map((id) => [id, $(id).files[0]]));
+
+function updateModeNote() {
+  const f = chosen();
+  const ignored = [f.policy && "policy", f.predictions && "predictions"].filter(Boolean);
+  $("mode-note").hidden = !(f.outcomes && ignored.length);
+  $("mode-note").textContent = f.outcomes && ignored.length
+    ? `An outcomes file is chosen, so the ${ignored.join(" and ")} file${ignored.length > 1 ? "s are" : " is"} ignored. Clear the outcomes file to use ${ignored.length > 1 ? "them" : "it"}.`
+    : "";
+}
+["policy", "predictions", "outcomes"].forEach((id) => $(id).addEventListener("change", updateModeNote));
+
 $("run").addEventListener("click", async () => {
-  const [pf, cf, of, mf] = ["policy", "predictions", "outcomes", "metadata"].map((id) => $(id).files[0]);
-  if (of) { await compareOutcomes(await bytesOf(of), mf ? await bytesOf(mf) : null); return; }
-  if (!pf || !cf) { status("Choose a policy and a predictions file, or one outcomes file.", true); return; }
-  await compare(await bytesOf(pf), await bytesOf(cf), mf ? await bytesOf(mf) : null);
+  const f = chosen();
+  const metadata = f.metadata ? await bytesOf(f.metadata) : null;
+  const names = f.metadata ? { "metadata.csv": f.metadata.name } : {};
+  if (f.outcomes) {
+    const converted = f.outcomes.name + " (converted)";
+    Object.assign(names, { "outcomes.csv": f.outcomes.name, "policy.json": converted, "predictions.csv": converted });
+    await compare({ outcomes: await bytesOf(f.outcomes), metadata }, names);
+    return;
+  }
+  if (!f.policy || !f.predictions) { status("Choose a policy and a predictions file, or one outcomes file.", true); return; }
+  Object.assign(names, { "policy.json": f.policy.name, "predictions.csv": f.predictions.name });
+  await compare({ policy: await bytesOf(f.policy), predictions: await bytesOf(f.predictions), metadata }, names);
 });
 
+const fetchBytes = async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer());
+
 $("example").addEventListener("click", async () => {
-  const files = await Promise.all(EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer())));
-  await compare(...files);
+  const [policy, predictions, metadata] = await Promise.all(EXAMPLE.map(fetchBytes));
+  await compare({ policy, predictions, metadata }, { "policy.json": "policy.json", "predictions.csv": "predictions.csv", "metadata.csv": "metadata.csv" });
 });
 
 $("search-example").addEventListener("click", async () => {
-  const [outcomes, metadata] = await Promise.all(SEARCH_EXAMPLE.map(async (path) => new Uint8Array(await (await fetch(new URL(path, HERE))).arrayBuffer())));
-  await compareOutcomes(outcomes, metadata);
+  const [outcomes, metadata] = await Promise.all(SEARCH_EXAMPLE.map(fetchBytes));
+  await compare({ outcomes, metadata }, { "outcomes.csv": "search-outcomes.csv", "metadata.csv": "search-metadata.csv" });
 });
-
-boot();
 </script>
 </body>
 </html>

@@ -34,9 +34,11 @@ import csv
 import io
 import json
 import math
-import sys
 from collections.abc import Sequence
 from pathlib import Path
+
+from prediction_diff.input_errors import InputError, read_bytes, within
+from prediction_diff.input_errors import report as report_error
 
 PASS_WORDS = {"pass", "passed", "1", "true", "yes", "correct", "hit", "y", "t"}
 FAIL_WORDS = {"fail", "failed", "0", "false", "no", "incorrect", "miss", "n", "f"}
@@ -147,17 +149,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--reference", help="Extra column that is a rerun of the baseline")
     parser.add_argument("--describe", help="One line describing the change, kept in the policy")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Write into the output folder even if it exists, replacing the two files",
+    )
     args = parser.parse_args(argv)
     try:
-        outcomes = parse_outcomes_csv(args.outcomes.read_bytes(), args.pass_at)
+        content = read_bytes(args.outcomes)
+        outcomes = within(args.outcomes, parse_outcomes_csv, content, args.pass_at)
         kwargs = {"max_drop": args.max_drop, "reference": args.reference}
         if args.describe:
             kwargs["description"] = args.describe
         policy, predictions = to_inputs(outcomes, **kwargs)
-        args.output.mkdir(parents=True)
+        if args.output.exists() and not args.force:
+            raise InputError(args.output, "already exists; add --force to write into it")
+        args.output.mkdir(parents=True, exist_ok=args.force)
     except (OSError, ValueError) as error:
-        print(f"prediction-diff outcomes: {error}", file=sys.stderr)
-        return 2
+        return report_error("outcomes", error)
     (args.output / "policy.json").write_text(json.dumps(policy, indent=1) + "\n")
     (args.output / "predictions.csv").write_text(predictions)
     print(summary(outcomes), end="")

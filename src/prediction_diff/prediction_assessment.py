@@ -31,9 +31,10 @@ def check_policy_fields(policy: object, release_ids: set[str]) -> str | None:
     if not isinstance(policy, dict) or not (
         POLICY_FIELDS <= set(policy) <= POLICY_FIELDS | OPTIONAL_POLICY_FIELDS
     ):
+        found = ", ".join(sorted(map(str, policy))) if isinstance(policy, dict) else "not an object"
         raise ValueError(
             "policy requires exactly cases, slices and declared_changes, "
-            "and optionally reference_release"
+            f"and optionally reference_release; found {found or 'no fields'}"
         )
     if not isinstance(policy["declared_changes"], dict):
         raise ValueError("declared_changes must be an object")

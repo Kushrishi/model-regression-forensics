@@ -8,6 +8,8 @@ on:
       - 'examples/deployment_comparison/**'
       - 'examples/banking_investigation.py'
       - 'tests/browser/**'
+      - 'web/**'
+      - 'pyproject.toml'
       - '.github/workflows/inspection.yml'
   workflow_dispatch:
 permissions:

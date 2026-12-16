@@ -96,8 +96,8 @@ def test_overview_counts_all_cases_once_even_with_overlapping_partial_policy(tmp
     assert "3 changed predictions" in page
     assert "3 new errors" in page
     assert "Policy covers 1 of 3 cases" in page
-    assert "0 of 2 declared slices passed" in page
-    assert "Failed slices: slice-a, slice-b" in page
+    assert "0 of 2 declared groups passed" in page
+    assert "Failed groups: slice-a, slice-b" in page
     assert "ineffective: Fail; restore: Pass" in page
     assert "Historical cause: not identified" in page
 
@@ -111,7 +111,7 @@ def test_case_inspection_precedes_expandable_interpretation(tmp_path):
     assert page.index('id="case-inspection"') < page.index(details)
     assert page.index(details) < page.index("Repair success does not identify a unique")
     assert page.index(details) < page.index("Repair assessment")
-    assert page.index(details) < page.index("slice results")
+    assert page.index(details) < page.index("group results")
     assert "simultaneous confidence intervals" in page
 
 
@@ -168,4 +168,4 @@ def test_case_values_preserve_exact_strings_without_literal_html_controls(tmp_pa
     assert "\r" not in page and "\0" not in page
     assert "<script>alert(1)</script>" not in page
     assert "<th>restore_exact</th>" in page
-    assert "restore_exact: slice results" in page
+    assert "restore_exact: group results" in page

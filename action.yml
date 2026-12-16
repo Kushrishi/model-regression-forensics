@@ -19,7 +19,9 @@ inputs:
     required: false
     default: ""
   fail-on:
-    description: never, policy, violation or unproven (see the README).
+    description: >-
+      Gate for the exit status, passed to --fail-on-regression: never, policy, violation
+      or unproven (see the README).
     required: false
     default: violation
   fail-on-regressed-group:
@@ -34,6 +36,14 @@ inputs:
     description: Python version to run the tool with (3.12 or newer).
     required: false
     default: "3.12"
+  upload-report:
+    description: Upload the report folder as a workflow artifact ("true" or "false").
+    required: false
+    default: "true"
+  artifact-name:
+    description: Name of the uploaded report artifact.
+    required: false
+    default: prediction-diff-report
 
 outputs:
   gate:
@@ -45,13 +55,24 @@ outputs:
   report:
     description: Path to the HTML report.
     value: ${{ inputs.output }}/index.html
+  artifact-url:
+    description: URL of the uploaded report artifact (empty when upload-report is false).
+    value: ${{ steps.upload.outputs.artifact-url }}
 
 runs:
   using: composite
   steps:
+    # The pip cache is keyed on this action's own pyproject.toml, by its resolved path.
+    - name: Locate the action
+      id: paths
+      shell: bash
+      run: echo "pyproject=$(realpath "$GITHUB_ACTION_PATH/pyproject.toml")" >> "$GITHUB_OUTPUT"
+
     - uses: actions/setup-python@v7.1.0
       with:
         python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: ${{ steps.paths.outputs.pyproject }}
 
     - name: Install Prediction Diff
       shell: bash
@@ -67,8 +88,8 @@ runs:
         FAIL_ON: ${{ inputs.fail-on }}
       run: |
         set +e
-        prediction-diff import "$POLICY" "$PREDICTIONS" "$OUTPUT" --fail-on "$FAIL_ON" \
-          --markdown "$RUNNER_TEMP/prediction-diff.md" > "$RUNNER_TEMP/prediction-diff.json"
+        prediction-diff import "$POLICY" "$PREDICTIONS" "$OUTPUT" --fail-on-regression "$FAIL_ON" \
+          --json --markdown "$RUNNER_TEMP/prediction-diff.md" > "$RUNNER_TEMP/prediction-diff.json"
         status=$?
         set -e
         if [ "$status" -gt 1 ] || [ ! -f "$RUNNER_TEMP/prediction-diff.md" ]; then
@@ -99,6 +120,15 @@ runs:
         { echo; cat "$RUNNER_TEMP/prediction-diff-groups.md"; } >> "$GITHUB_STEP_SUMMARY"
         count=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["regressed_slices"]))' "$OUTPUT/regressed-groups.json")
         echo "count=$count" >> "$GITHUB_OUTPUT"
+
+    - name: Upload the report
+      id: upload
+      if: ${{ always() && inputs.upload-report == 'true' && steps.compare.outputs.gate != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output }}
+        if-no-files-found: warn
 
     - name: Apply the gate
       shell: bash

@@ -43,7 +43,7 @@ const {chromium} = require('playwright');
         assert(overview.includes('3 new errors'));
         assert(overview.includes('3 corrections'));
         assert(overview.includes('2 changes between incorrect labels'));
-        assert(overview.includes('78 of 78 declared slices passed'));
+        assert(overview.includes('78 of 78 declared groups passed'));
         assert(overview.includes('baseline 1734/1969'));
         assert(overview.includes('candidate 1734/1969'));
         assert(overview.includes('Historical cause: not identified'));

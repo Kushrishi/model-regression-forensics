@@ -70,6 +70,7 @@ def test_ordinary_diff_rejects_duplicate_prediction():
         )
 
 
+@pytest.mark.slow
 def test_exhaustive_three_case_policies_against_ordinary_diff():
     """Exercise every pair of three-label prediction vectors, keyed in reverse order."""
     from itertools import product

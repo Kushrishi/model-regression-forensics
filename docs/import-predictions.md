@@ -27,11 +27,16 @@ on, a status (`shown`, `not shown` or `unclear`) and its limits. For example,
 each declared limit is `shown` when its simultaneous interval shows it met,
 `not shown` when shown violated and `unclear` when the test set cannot tell.
 
-To gate a CI job on the candidate, add `--fail-on policy` (any limit fails on
-observed accuracy), `--fail-on violation` (any limit is shown violated by its
-simultaneous confidence interval) or `--fail-on unproven` (any limit is not shown
-met). The report is written first, and the command then exits 1 if the gate fails.
-Repairs do not change the gate.
+To gate a CI job on the candidate, add `--fail-on-regression policy` (any limit
+fails on observed accuracy), `--fail-on-regression violation` (any limit is shown
+violated by its simultaneous confidence interval; a bare `--fail-on-regression`
+means this) or `--fail-on-regression unproven` (any limit is not shown met). The
+older `--fail-on` spelling still works. The report is written first, and the
+command then exits 1 if the gate fails. Repairs do not change the gate.
+
+The command prints a short summary; `--json` prints the full result as JSON
+instead. Input errors name the file and exit with status 2. An existing output
+folder is replaced only with `--force`, and only if it holds an earlier report.
 
 ## Supply the evaluation policy
 

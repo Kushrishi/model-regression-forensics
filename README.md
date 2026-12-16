@@ -28,34 +28,17 @@ That last point is why the tool exists. Common validation tools pass a slice whe
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
 
-## Medical example: a skin-lesion classifier update
-
-A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the data, the kind of planned update the US FDA's change control plan guidance covers. Every rule was fixed before testing ([protocol](examples/skin_lesion_update/PROTOCOL.md)). On 1,493 test lesions:
-
-- Version 2 was more accurate: 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
-- It would still fail the plan. Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
-- Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed. Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
-
-- A second test on 966 melanomas from two other hospitals ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
-
-- **A version 3 trained on three hospitals failed its plan** ([protocol](examples/skin_lesion_v3/PROTOCOL.md)). On 476 melanomas from a source no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of benign lesions melanoma against 4.8%. A post hoc check showed it did not separate the two better (ROC area 0.680 against 0.712): it only said melanoma more often. The benign limit, set in advance, caught it.
-
-- A version 4 with a stronger image model (ConvNeXt-Small) also failed its plan ([protocol](examples/skin_lesion_v4/PROTOCOL.md)). Its melanoma cut-off was fixed in advance, and it was tested on MILK10k, a 2025 source no version had seen (356 melanomas). It separated melanoma from benign lesions no better than version 1 (ROC area 0.727 against 0.758). On the ISIC 2019 test set, which shares sources with the training data, it did better (0.815 against 0.741), and so did version 3. More hospitals helped on familiar sources but not on a new one. After two failed attempts in a row, poor melanoma detection on new sources is now a stated limit; it will be revisited only if a dermoscopy-pretrained model with clear licensing and an unseen labelled source both become available.
-
-Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
-
-Details: [docs/medical-device-update.md](docs/medical-device-update.md).
-
-## Outside example: five vendor model updates on medical exam questions
-
-Model vendors replace dated snapshots of their models. Using Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions, five such updates were compared under a plan fixed before any answer was downloaded ([protocol](examples/helm_medqa_updates/PROTOCOL.md)). Nothing was run here except the comparison.
-
-- Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit. Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
-- Answers moved far more than accuracy. The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
-- The other four 1-point limits were met, though claude-instant-v1 and claude-instant-1.2 gave the same letter on all 1,000 questions, so that pair likely compares one model with itself. Details: [docs/vendor-updates-medqa.md](docs/vendor-updates-medqa.md).
-- A second plan checked the same Flash update on 1,089 different medical questions from MMLU, fixed in advance ([protocol](examples/helm_medical_updates/PROTOCOL.md)). There it lost 8.5 points (95% interval −11.1 to −6.1), mostly in college biology and professional medicine; on MedQA the 1-point limit stays open. As a control, six MedHELM reruns of GPT-4o, GPT-4o mini and Llama 3.3 with no update changed none of 6,000 answers. No Gemini model was rerun, so for the Gemini updates this is indirect evidence that the changed answers came from the update. HELM's leaderboard already showed these headline accuracies; what is new here is the per-question comparison under a fixed limit. Details: [docs/vendor-updates-medical.md](docs/vendor-updates-medical.md).
-
 ## Try it
+
+Quick start, from a checkout with Python 3.12 or later:
+
+```bash
+git clone https://github.com/Kushrishi/prediction-diff && cd prediction-diff
+python -m pip install .
+prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report
+# prints "Prediction Diff: not blocked", the counts and the path to report/index.html
+prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report --force --fail-on-regression
+```
 
 ### In the browser, nothing to install
 
@@ -70,15 +53,15 @@ python -m pip install .
 prediction-diff import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation
 ```
 
-Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` subcommand: `import`, `slices`, `discover` and `outcomes`. The older `mrf-*` command names and the `model_forensics` import name still work for now. No training, model download or server is needed. The command also prints the counts, rates and limit results as JSON.
+Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` subcommand: `import`, `slices`, `discover` and `outcomes`; `prediction-diff --version` prints the version. The older `mrf-*` command names and the `model_forensics` import name still work for now. No training, model download or server is needed. The command prints a short summary; add `--json` for the counts, rates and limit results as JSON. It will not overwrite an existing folder unless you add `--force`. Input errors name the file and exit with status 2.
 
-**Use it as a CI gate** by adding `--fail-on`. The report is still written; the exit status is 1 when the gate fails:
+**Use it as a CI gate** by adding `--fail-on-regression` (the older `--fail-on` still works). The report is still written; the exit status is 1 when the gate fails:
 
-| `--fail-on` | Exit 1 when |
+| `--fail-on-regression` | Exit 1 when |
 | --- | --- |
-| `never` (default) | never |
+| not given, or `never` | never |
 | `policy` | any limit fails on observed accuracy |
-| `violation` | any limit is shown violated by its confidence interval |
+| `violation` (the default for a bare `--fail-on-regression`) | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
 
 ### Find which groups got worse
@@ -108,7 +91,7 @@ prediction-diff outcomes outcomes.csv inputs && prediction-diff import inputs/po
 
 ### Run it in GitHub Actions
 
-The repository is also an action. It writes the result to the job summary, keeps the HTML report, and fails the job when the gate fails:
+The repository is also an action. It writes the result to the job summary, uploads the HTML report as a workflow artifact (`upload-report: false` turns this off), and fails the job when the gate fails:
 
 ```yaml
 - uses: Kushrishi/prediction-diff@main
@@ -124,6 +107,33 @@ The repository is also an action. It writes the result to the job summary, keeps
 Retraining the same model with a different random seed already changes some predictions. Add such a rerun as `"reference_release"` and the report tests whether the new model's errors exceed the rerun's. In the [example](examples/seed_reference.py), a compressed network made 1.11 points more new errors than a seed rerun (95% interval 0.27 to 2.16).
 
 ![Banking77 report with the policy decision, unchanged overall accuracy and eight changed predictions](docs/assets/report-banking77.png)
+
+## Medical example: a skin-lesion classifier update
+
+A skin-lesion classifier (HAM10000 dermoscopy images) was retrained on twice the data, the kind of planned update the US FDA's change control plan guidance covers. Every rule was fixed before testing ([protocol](examples/skin_lesion_update/PROTOCOL.md)). On 1,493 test lesions:
+
+- Version 2 was more accurate: 80.8% to 82.3% (+1.5 points, 95% interval +0.1 to +2.9), and no group was shown to be worse.
+- It would still fail the plan. Of 21 group limits, 12 were shown met and 9 could not be settled with this test set.
+- Melanoma accuracy did not move (48.8%), yet 27 of 123 melanoma answers changed. Ruling out a 5-point drop would take about 693 test melanomas; the whole dataset has 614.
+
+- A second test on 966 melanomas from two other hospitals ([protocol](examples/skin_lesion_external/PROTOCOL.md)) ruled out a 5-point drop, so version 2 passes that plan. It also showed that both versions find only about 1 in 8 of those melanomas (13.3% and 12.5%), against 48.8% on HAM10000. The plan limited only the change between versions, so it passed an update to a model that misses most melanomas from other hospitals.
+
+- **A version 3 trained on three hospitals failed its plan** ([protocol](examples/skin_lesion_v3/PROTOCOL.md)). On 476 melanomas from a source no version had seen, it found 58.0% against version 1's 18.5%, but it called 32.7% of benign lesions melanoma against 4.8%. A post hoc check showed it did not separate the two better (ROC area 0.680 against 0.712): it only said melanoma more often. The benign limit, set in advance, caught it.
+
+- A version 4 with a stronger image model (ConvNeXt-Small) also failed its plan ([protocol](examples/skin_lesion_v4/PROTOCOL.md)). Its melanoma cut-off was fixed in advance, and it was tested on MILK10k, a 2025 source no version had seen (356 melanomas). It separated melanoma from benign lesions no better than version 1 (ROC area 0.727 against 0.758). On the ISIC 2019 test set, which shares sources with the training data, it did better (0.815 against 0.741), and so did version 3. More hospitals helped on familiar sources but not on a new one. After two failed attempts in a row, poor melanoma detection on new sources is now a stated limit; it will be revisited only if a dermoscopy-pretrained model with clear licensing and an unseen labelled source both become available.
+
+Since then, the report also reviews the plan: it notes when no limit sets a minimum accuracy and names weak groups without one ([how to set limits](docs/medical-change-plans.md)).
+
+Details: [docs/medical-device-update.md](docs/medical-device-update.md).
+
+## Outside example: five vendor model updates on medical exam questions
+
+Model vendors replace dated snapshots of their models. Using Stanford CRFM's public HELM Lite answers to 1,000 MedQA questions, five such updates were compared under a plan fixed before any answer was downloaded ([protocol](examples/helm_medqa_updates/PROTOCOL.md)). Nothing was run here except the comparison.
+
+- Gemini 1.5 Flash (001 to 002) could not be checked against a 1-point limit. Accuracy went from 65.6% to 64.4%, and a drop of up to 3.7 points is left open. Settling it would take about 157,813 questions; MedQA has about 12,700.
+- Answers moved far more than accuracy. The same update changed 226 answers and turned 88 right answers wrong. GPT-4o (2024-05-13 to 2024-08-06) gained 0.8 points but got 17 questions wrong that it had answered correctly.
+- The other four 1-point limits were met, though claude-instant-v1 and claude-instant-1.2 gave the same letter on all 1,000 questions, so that pair likely compares one model with itself. Details: [docs/vendor-updates-medqa.md](docs/vendor-updates-medqa.md).
+- A second plan checked the same Flash update on 1,089 different medical questions from MMLU, fixed in advance ([protocol](examples/helm_medical_updates/PROTOCOL.md)). There it lost 8.5 points (95% interval −11.1 to −6.1), mostly in college biology and professional medicine; on MedQA the 1-point limit stays open. As a control, six MedHELM reruns of GPT-4o, GPT-4o mini and Llama 3.3 with no update changed none of 6,000 answers. No Gemini model was rerun, so for the Gemini updates this is indirect evidence that the changed answers came from the update. HELM's leaderboard already showed these headline accuracies; what is new here is the per-question comparison under a fixed limit. Details: [docs/vendor-updates-medical.md](docs/vendor-updates-medical.md).
 
 ## How it works
 

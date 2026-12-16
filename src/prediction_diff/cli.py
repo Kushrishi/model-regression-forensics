@@ -19,7 +19,14 @@ COMMANDS = {
 def usage() -> str:
     lines = ["usage: prediction-diff COMMAND [ARGS...]", "", "commands:"]
     lines += [f"  {name:<9} {about}" for name, (_, about) in COMMANDS.items()]
-    lines += ["", "Run prediction-diff COMMAND --help for each command's options."]
+    lines += [
+        "",
+        "options:",
+        "  -h, --help     show this message",
+        "  -V, --version  show the version",
+        "",
+        "Run prediction-diff COMMAND --help for each command's options.",
+    ]
     return "\n".join(lines)
 
 
@@ -35,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args or args[0] in ("-h", "--help"):
         print(usage())
         return 0 if args else 2
+    if args[0] in ("-V", "--version"):
+        from prediction_diff import __version__
+
+        print(f"prediction-diff {__version__}")
+        return 0
     if args[0] not in COMMANDS:
         print(f"prediction-diff: unknown command {args[0]!r}\n\n{usage()}", file=sys.stderr)
         return 2

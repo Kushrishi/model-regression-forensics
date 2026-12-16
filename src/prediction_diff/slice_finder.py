@@ -32,7 +32,7 @@ import io
 import json
 import math
 from bisect import bisect_right
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
@@ -287,37 +287,72 @@ def markdown_summary(result: dict, limit: int = 15) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
-    from prediction_diff.prediction_sources import parse_prediction_csv
+def main(argv: Sequence[str] | None = None) -> int:
+    from prediction_diff.input_errors import (
+        InputError,
+        load_labels,
+        read_bytes,
+        sample,
+        within,
+    )
+    from prediction_diff.input_errors import report as report_error
 
     parser = argparse.ArgumentParser(
-        description="Find groups of cases where the candidate release lost accuracy."
+        description="Find groups of cases, named by metadata, where the candidate release "
+        "lost accuracy.",
+        epilog="Exit status: 0 on success, 1 with --fail-on-regression when a group is "
+        "found, 2 for input errors.",
     )
     parser.add_argument("policy", type=Path, help="Policy JSON with the expected labels")
     parser.add_argument("predictions", type=Path, help="Long-form prediction CSV")
     parser.add_argument("metadata", type=Path, help="CSV with case_id and metadata columns")
-    parser.add_argument("--candidate", default="candidate", help="Release to compare")
-    parser.add_argument("--alpha", type=float, default=DEFAULT_ALPHA)
-    parser.add_argument("--min-support", type=int, default=DEFAULT_MIN_SUPPORT)
-    parser.add_argument("--max-depth", type=int, choices=(1, 2), default=2)
-    parser.add_argument("--numeric-bins", type=int, default=DEFAULT_NUMERIC_BINS)
-    parser.add_argument("--json", type=Path, help="Write the full result as JSON")
-    parser.add_argument("--markdown", type=Path, help="Write a Markdown summary")
+    parser.add_argument(
+        "--candidate", default="candidate", help="Release to compare (default: candidate)"
+    )
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=DEFAULT_ALPHA,
+        help=f"Familywise error rate for the whole search (default: {DEFAULT_ALPHA})",
+    )
+    parser.add_argument(
+        "--min-support",
+        type=int,
+        default=DEFAULT_MIN_SUPPORT,
+        help=f"Smallest group size to test, in cases (default: {DEFAULT_MIN_SUPPORT})",
+    )
+    parser.add_argument(
+        "--max-depth",
+        type=int,
+        choices=(1, 2),
+        default=2,
+        help="Combine up to this many metadata conditions per group (default: 2)",
+    )
+    parser.add_argument(
+        "--numeric-bins",
+        type=int,
+        default=DEFAULT_NUMERIC_BINS,
+        help=f"Bins for each numeric column (default: {DEFAULT_NUMERIC_BINS})",
+    )
+    parser.add_argument(
+        "--json", type=Path, metavar="FILE", help="Write the full result as JSON to this file"
+    )
+    parser.add_argument(
+        "--markdown", type=Path, metavar="FILE", help="Write the Markdown summary to this file"
+    )
     parser.add_argument(
         "--fail-on-regression",
         action="store_true",
         help="Exit 1 when any group is shown to have lost accuracy",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
-        policy = json.loads(args.policy.read_bytes())
-        releases = parse_prediction_csv(args.predictions.read_bytes())
-        if args.candidate not in releases:
-            raise ValueError(f"no release named {args.candidate!r}")
-        expected = {case["case_id"]: case["expected"] for case in policy["cases"]}
-        base = {p.case_id: p.observed for p in releases["baseline"].predictions}
-        cand = {p.case_id: p.observed for p in releases[args.candidate].predictions}
-        metadata = parse_metadata_csv(args.metadata.read_bytes())
+        expected, base, cand = load_labels(args.policy, args.predictions, args.candidate)
+        metadata = within(args.metadata, parse_metadata_csv, read_bytes(args.metadata))
+        if missing := set(expected) - set(metadata):
+            raise InputError(
+                args.metadata, f"no row for {len(missing)} policy case(s): {sample(missing)}"
+            )
         result = find_regressed_slices(
             expected,
             base,
@@ -329,7 +364,7 @@ def main() -> int:
             numeric_bins=args.numeric_bins,
         )
     except (OSError, KeyError, ValueError) as error:
-        parser.error(str(error))
+        return report_error("slices", error)
     summary = markdown_summary(result)
     if args.json:
         args.json.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
