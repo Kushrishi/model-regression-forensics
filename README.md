@@ -6,13 +6,13 @@
 
 **When a model update leaves accuracy unchanged, which answers changed anyway?**
 
-When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
+A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Limits for a medical update](docs/medical-change-plans.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [How far to trust this](trust/README.md)
 
 ![A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.](docs/assets/overview.png)
 
-*Every MedQA question in Stanford's HELM Lite, one square each, before and after Google's update of Gemini 1.5 Flash (001 to 002). Accuracy moved by 1.2 points, but 226 answers changed.*
+*Gemini 1.5 Flash update on 1,000 MedQA questions (HELM Lite): accuracy moved 1.2 points; 226 answers changed.*
 
 ## Main result
 
