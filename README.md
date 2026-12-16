@@ -12,7 +12,7 @@ A new model version can keep the same accuracy while individual answers change. 
 
 ![A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.](docs/assets/overview.png)
 
-*Gemini 1.5 Flash update on 1,000 MedQA questions (HELM Lite): accuracy moved 1.2 points; 226 answers changed.*
+*Gemini 1.5 Flash update on 1,000 MedQA questions: accuracy moved 1.2 points; 226 answers changed.*
 
 ## Main result
 
