@@ -16,9 +16,40 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
+        python-version: ["3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
 
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install development dependencies
+        run: uv sync --extra dev --python ${{ matrix.python-version }}
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format
+        run: uv run ruff format --check .
+
+      - name: Unit tests
+        run: uv run pytest
+
+      - name: Whitespace
+        run: git diff --check
+
+  # The exhaustive policy check takes several minutes, so it runs beside the main job.
+  slow-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -33,17 +64,8 @@ jobs:
       - name: Install development dependencies
         run: uv sync --extra dev
 
-      - name: Lint
-        run: uv run ruff check .
-
-      - name: Format
-        run: uv run ruff format --check .
-
-      - name: Unit tests
-        run: uv run pytest
-
-      - name: Whitespace
-        run: git diff --check
+      - name: Slow tests
+        run: uv run pytest -m slow
 
   action:
     runs-on: ubuntu-latest
@@ -58,6 +80,7 @@ jobs:
           policy: examples/deployment_comparison/policy.json
           predictions: examples/deployment_comparison/predictions.csv
           output: pass-report
+          artifact-name: pass-report
 
       - name: Failing comparison with a group search
         id: fail
@@ -68,6 +91,7 @@ jobs:
           predictions: examples/slice_finder/predictions.csv
           metadata: examples/slice_finder/metadata.csv
           output: fail-report
+          artifact-name: fail-report
 
       - name: Check action outputs
         env:
@@ -75,7 +99,11 @@ jobs:
           FAIL_GATE: ${{ steps.fail.outputs.gate }}
           FAIL_OUTCOME: ${{ steps.fail.outcome }}
           GROUPS: ${{ steps.fail.outputs.regressed-groups }}
+          PASS_ARTIFACT: ${{ steps.pass.outputs.artifact-url }}
+          FAIL_ARTIFACT: ${{ steps.fail.outputs.artifact-url }}
         run: |
+          test -n "$PASS_ARTIFACT"
+          test -n "$FAIL_ARTIFACT"
           test "$PASS_GATE" = passed
           test "$FAIL_GATE" = failed
           test "$FAIL_OUTCOME" = failure

@@ -61,7 +61,9 @@ def test_cli_prints_paired_outcomes_for_repair_investigation(tmp_path, monkeypat
     policy, predictions = inputs(tmp_path)
     output = tmp_path / "output"
     monkeypatch.setattr(
-        sys, "argv", ["prediction-diff import", str(policy), str(predictions), str(output)]
+        sys,
+        "argv",
+        ["prediction-diff import", str(policy), str(predictions), str(output), "--json"],
     )
     assert main() == 0
     printed = json.loads(capsys.readouterr().out)
@@ -96,7 +98,10 @@ def test_fail_on_gate_sets_exit_status_after_writing_report(
 ):
     policy, predictions = inputs(tmp_path)
     output = tmp_path / "output"
-    argv = ["prediction-diff import", str(policy), str(predictions), str(output), "--fail-on", gate]
+    argv = [
+        "prediction-diff import",
+        *(str(policy), str(predictions), str(output), "--fail-on", gate, "--json"),
+    ]
     monkeypatch.setattr(sys, "argv", argv)
     # The candidate fails its observed limit, but two cases cannot show a violation.
     assert main() == status

@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 
 const dist = path.resolve(process.env.WEB_DIST || "web/dist");
-const types = { ".html": "text/html", ".json": "application/json", ".csv": "text/csv", ".whl": "application/zip" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".csv": "text/csv", ".whl": "application/zip" };
 const server = http.createServer((req, res) => {
   const file = path.join(dist, decodeURIComponent(new URL(req.url, "http://x").pathname));
   const target = file.endsWith(path.sep) ? path.join(file, "index.html") : file;
@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
   const cards = await page.textContent("#cards");
   const groups = await page.textContent("#groups");
   const check = (ok, message) => { if (!ok) failures.push(message); };
-  check(verdict.includes("violated"), `verdict: ${verdict}`);
+  check(verdict === "Blocked" && (await page.textContent("#verdict-reason")).includes("violated"), `verdict: ${verdict}`);
   check(cards.includes("899") && cards.includes("48") && cards.includes("-4.23 pts"), `cards: ${cards}`);
   check(groups.includes('digit = "1"'), `groups: ${groups}`);
   const frame = page.frameLocator("#report");
@@ -56,18 +56,22 @@ const server = http.createServer((req, res) => {
   check(searchCards.includes("136") && searchCards.includes("-10.64 pts"), `search cards: ${searchCards}`);
   check(searchGroups.includes('cited_abstracts = "1"'), `search groups: ${searchGroups}`);
 
+  await page.setInputFiles("#policy", { name: "p.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await page.setInputFiles("#outcomes", { name: "o.csv", mimeType: "text/csv", buffer: Buffer.from("case_id,baseline,candidate\nq1,pass,maybe\n") });
+  check((await page.textContent("#mode-note")).includes("policy file is ignored"), "no note that the policy file is ignored");
   await page.click("#run");
   await page.waitForSelector("#status.error", { timeout: 30000 });
-  check((await page.textContent("#status")).includes("not a pass or fail value"), `bad outcomes: ${await page.textContent("#status")}`);
+  check((await page.textContent("#status")).includes("o.csv: line 2") && (await page.textContent("#status")).includes("not a pass or fail value"), `bad outcomes: ${await page.textContent("#status")}`);
   await page.setInputFiles("#outcomes", []);
 
   await page.setInputFiles("#policy", { name: "p.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await page.setInputFiles("#predictions", { name: "c.csv", mimeType: "text/csv", buffer: Buffer.from("a,b\n1,2\n") });
   await page.setInputFiles("#metadata", []);
   await page.click("#run");
-  await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Could not compare"), null, { timeout: 30000 }).catch(() => {});
-  check((await page.textContent("#status")).startsWith("Could not compare"), "bad input not reported");
+  // Errors name the file that has the problem and what was found in it.
+  await page.waitForFunction(() => document.getElementById("status").textContent.includes("c.csv"), null, { timeout: 30000 }).catch(() => {});
+  const badStatus = await page.textContent("#status");
+  check(badStatus.startsWith("Could not compare: c.csv:") && badStatus.includes("found a,b"), `bad input not reported: ${badStatus}`);
   check(outside.length === 0, `non-GET requests left the page: ${outside}`);
   await page.screenshot({ path: path.join(dist, "..", "web-app.png"), fullPage: false });
   await browser.close();

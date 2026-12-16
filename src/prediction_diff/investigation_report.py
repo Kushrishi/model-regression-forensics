@@ -168,7 +168,7 @@ def _evidence_overview(candidate: dict, esc) -> str:
             f"Shown violated: {esc(', '.join(evidence['not_met']) or 'None')}. "
             "Inconclusive means the interval for that limit includes both compliance and "
             "violation, so the cases cannot decide it; the policy result above uses the "
-            "observed values. For each inconclusive limit the slice table estimates how "
+            "observed values. For each inconclusive limit the group table estimates how "
             "many cases would settle it if the observed rates held.</p>"
         )
     review = candidate.get("plan_review")
@@ -276,9 +276,9 @@ def render(directory: Path, output: Path) -> None:
             for row in comparison["slices"]
         )
         sections.append(
-            f"<details><summary>{esc(name)}: slice results</summary>"
+            f"<details><summary>{esc(name)}: group results</summary>"
             "<table><thead><tr>"
-            "<th>Slice</th><th>Cases</th><th>Baseline accuracy</th>"
+            "<th>Group</th><th>Cases</th><th>Baseline accuracy</th>"
             "<th>Release accuracy</th><th>Observed drop</th><th>Maximum drop</th>"
             + ("<th>Minimum accuracy</th><th>Minimum met</th>" if has_floors else "")
             + "<th>Policy result</th><th>Accuracy change, simultaneous CI</th>"
@@ -331,7 +331,7 @@ def render(directory: Path, output: Path) -> None:
     ]
     page = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Model release investigation</title>
+<title>Prediction Diff report</title>
 <meta name="description"
  content="Case-by-case comparison of two model releases, recomputed from saved predictions.">
 <style>body{font:16px system-ui;max-width:1400px;margin:40px auto;padding:0 24px;
@@ -363,9 +363,9 @@ summary{cursor:pointer;font-weight:600}
 h1,h2{line-height:1.2}
 </style>
 <main>
-<h1>Model release investigation</h1>
+<h1>Prediction Diff report</h1>
 <p>Recomputed from saved predictions. Repair success does not identify a unique
-historical cause. Slices may overlap. Policy results compare observed values with the
+historical cause. Groups may overlap. Policy results compare observed values with the
 declared limits; the statistical evidence column uses simultaneous confidence intervals
 that treat cases as independent.</p>
 """
@@ -403,8 +403,8 @@ that treat cases as independent.</p>
         f"<p>{_release_names(candidate, esc)}"
         f"Candidate policy result: {'Pass' if candidate['passed'] else 'Fail'}.</p>"
         f"<p>{len(candidate['slices']) - len(failed)} of {len(candidate['slices'])} "
-        "declared slices passed their accuracy-drop limits and any accuracy floors. "
-        f"Failed slices: {esc(', '.join(failed) or 'None')}. "
+        "declared groups passed their accuracy-drop limits and any accuracy floors. "
+        f"Failed groups: {esc(', '.join(failed) or 'None')}. "
         f"Policy covers {len(covered)} of {len(expected)} cases; "
         "uncovered cases do not affect the policy decision.</p>"
         f"<p><strong>{changed} changed predictions</strong>: "
@@ -419,7 +419,7 @@ that treat cases as independent.</p>
         "Exact McNemar test on the "
         f"{discordant} discordant case{'' if discordant == 1 else 's'}: "
         f"two-sided p = {p_value}. Changes between incorrect labels are not "
-        "discordant cases. The test covers all cases together, not each slice.</p>"
+        "discordant cases. The test covers all cases together, not each group.</p>"
         f"<p>All-input exact-label accuracy: baseline {correct[0]}/{len(expected)} "
         f"({correct[0] / len(expected):.2%}); candidate {correct[1]}/{len(expected)} "
         f"({correct[1] / len(expected):.2%}). These counts include every case once. "
@@ -454,7 +454,7 @@ that treat cases as independent.</p>
     overview += "</section>"
     # Put conclusions before the full table and optional evidence details.
     page = page.replace(
-        "<h1>Model release investigation</h1>", "<h1>Model release investigation</h1>" + overview
+        "<h1>Prediction Diff report</h1>", "<h1>Prediction Diff report</h1>" + overview
     )
     page += (
         '<section id="case-inspection"><h2>Inspect cases</h2>'

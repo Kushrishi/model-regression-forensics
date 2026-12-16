@@ -17,7 +17,8 @@ def parse_prediction_csv(content: bytes) -> dict[str, Release]:
         "observed",
         "release_id",
     ]:
-        raise ValueError("CSV requires exactly release_id,case_id,observed columns")
+        found = ",".join(reader.fieldnames or []) or "no header"
+        raise ValueError(f"CSV requires exactly release_id,case_id,observed columns; found {found}")
     grouped: dict[str, list[dict]] = {}
     for row in reader:
         if None in row or any(value is None or not value.strip() for value in row.values()):
@@ -26,7 +27,10 @@ def parse_prediction_csv(content: bytes) -> dict[str, Release]:
             {"case_id": row["case_id"], "observed": row["observed"]}
         )
     if not {"baseline", "candidate"} <= grouped.keys():
-        raise ValueError("CSV requires baseline and candidate")
+        found = ", ".join(sorted(grouped)) or "none"
+        raise ValueError(
+            f"CSV requires baseline and candidate release_id values; found releases: {found}"
+        )
     return {
         name: Release.model_validate_json(json.dumps({"release_id": name, "predictions": rows}))
         for name, rows in grouped.items()

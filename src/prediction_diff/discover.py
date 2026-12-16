@@ -45,7 +45,6 @@ import io
 import json
 import math
 import re
-import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -404,41 +403,80 @@ def markdown_summary(result: dict, limit: int = 10) -> str:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    from prediction_diff.prediction_sources import parse_prediction_csv
+    from prediction_diff.input_errors import load_labels, read_bytes, within
+    from prediction_diff.input_errors import report as report_error
 
     parser = argparse.ArgumentParser(
-        description="Find groups of similar inputs where the candidate release lost accuracy."
+        description="Find groups of similar inputs where the candidate release lost accuracy.",
+        epilog="Exit status: 0 on success, 1 with --fail-on-regression when a group is "
+        "found, 2 for input errors.",
     )
     parser.add_argument("policy", type=Path, help="Policy JSON with the expected labels")
     parser.add_argument("predictions", type=Path, help="Long-form prediction CSV")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--texts", type=Path, help="CSV (case_id,text) or JSON of input texts")
-    source.add_argument("--embeddings", type=Path, help="CSV of case_id plus embedding columns")
-    parser.add_argument("--describe-texts", type=Path, help="Texts for describing groups")
-    parser.add_argument("--candidate", default="candidate")
-    parser.add_argument("--alpha", type=float, default=DEFAULT_ALPHA)
-    parser.add_argument("--min-size", type=int, default=DEFAULT_MIN_SIZE)
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--json", type=Path)
-    parser.add_argument("--markdown", type=Path)
-    parser.add_argument("--fail-on-regression", action="store_true")
+    source.add_argument(
+        "--texts", type=Path, metavar="FILE", help="CSV (case_id,text) or JSON of input texts"
+    )
+    source.add_argument(
+        "--embeddings", type=Path, metavar="FILE", help="CSV of case_id plus embedding columns"
+    )
+    parser.add_argument(
+        "--describe-texts",
+        type=Path,
+        metavar="FILE",
+        help="Texts for describing groups found from embeddings",
+    )
+    parser.add_argument(
+        "--candidate", default="candidate", help="Release to compare (default: candidate)"
+    )
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=DEFAULT_ALPHA,
+        help=f"Familywise error rate for the whole search (default: {DEFAULT_ALPHA})",
+    )
+    parser.add_argument(
+        "--min-size",
+        type=int,
+        default=DEFAULT_MIN_SIZE,
+        help=f"Smallest group size to test, in cases (default: {DEFAULT_MIN_SIZE})",
+    )
+    parser.add_argument(
+        "--seed", type=int, default=0, help="Random seed for the clustering (default: 0)"
+    )
+    parser.add_argument(
+        "--json", type=Path, metavar="FILE", help="Write the full result as JSON to this file"
+    )
+    parser.add_argument(
+        "--markdown", type=Path, metavar="FILE", help="Write the Markdown summary to this file"
+    )
+    parser.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="Exit 1 when any group is shown to have lost accuracy",
+    )
     args = parser.parse_args(argv)
     try:
-        policy = json.loads(args.policy.read_bytes())
-        releases = parse_prediction_csv(args.predictions.read_bytes())
-        if args.candidate not in releases:
-            raise ValueError(f"no release named {args.candidate!r}")
-        expected = {case["case_id"]: case["expected"] for case in policy["cases"]}
-        base = {p.case_id: p.observed for p in releases["baseline"].predictions}
-        cand = {p.case_id: p.observed for p in releases[args.candidate].predictions}
-        texts = parse_texts(args.texts.read_bytes(), args.texts.name) if args.texts else None
+        expected, base, cand = load_labels(args.policy, args.predictions, args.candidate)
+        texts = (
+            within(args.texts, parse_texts, read_bytes(args.texts), args.texts.name)
+            if args.texts
+            else None
+        )
         if args.describe_texts:
-            texts_for_words = parse_texts(
-                args.describe_texts.read_bytes(), args.describe_texts.name
+            texts_for_words = within(
+                args.describe_texts,
+                parse_texts,
+                read_bytes(args.describe_texts),
+                args.describe_texts.name,
             )
         else:
             texts_for_words = texts
-        embeddings = parse_embeddings(args.embeddings.read_bytes()) if args.embeddings else None
+        embeddings = (
+            within(args.embeddings, parse_embeddings, read_bytes(args.embeddings))
+            if args.embeddings
+            else None
+        )
         result = discover_regressed_groups(
             expected,
             base,
@@ -463,8 +501,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 group.update(described)
     except (OSError, ValueError, KeyError) as error:
-        print(f"prediction-diff discover: {error}", file=sys.stderr)
-        return 2
+        return report_error("discover", error)
     summary = markdown_summary(result)
     if args.json:
         args.json.write_text(json.dumps(result, indent=1) + "\n")

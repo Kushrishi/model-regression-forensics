@@ -28,7 +28,7 @@ rubric grade with `--pass-at 4`, or a reciprocal rank with `--pass-at 0.1` for
 
 ```bash
 prediction-diff outcomes outcomes.csv inputs                 # writes inputs/policy.json and inputs/predictions.csv
-prediction-diff import inputs/policy.json inputs/predictions.csv report --fail-on violation
+prediction-diff import inputs/policy.json inputs/predictions.csv report --fail-on-regression violation
 prediction-diff slices inputs/policy.json inputs/predictions.csv metadata.csv
 prediction-diff discover inputs/policy.json inputs/predictions.csv --texts queries.csv
 ```

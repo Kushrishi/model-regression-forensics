@@ -1,15 +1,39 @@
 [project]
 name = "prediction-diff"
 version = "0.0.1"
-description = "Saved-prediction classification-release comparison with portable evidence and explicit repair ambiguity."
+description = "Compare two releases of a classifier case by case from saved predictions, and gate CI on declared accuracy limits."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
+authors = [{ name = "Kush Rishi" }]
+keywords = ["machine learning", "model evaluation", "regression testing", "classification", "ci"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
 dependencies = [
     "pydantic>=2.9",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Kushrishi/prediction-diff"
+Documentation = "https://github.com/Kushrishi/prediction-diff/tree/main/docs"
+Source = "https://github.com/Kushrishi/prediction-diff"
+Issues = "https://github.com/Kushrishi/prediction-diff/issues"
+"Try in browser" = "https://kushrishi.com/examples/prediction-diff/"
 
 [project.scripts]
 prediction-diff = "prediction_diff.cli:main"
@@ -45,6 +69,9 @@ packages = ["src/prediction_diff", "src/model_forensics"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The slow exhaustive check runs in its own CI job; run it locally with: pytest -m slow
+addopts = "-m 'not slow'"
+markers = ["slow: takes minutes; run with -m slow (a separate CI job runs it)"]
 
 [tool.ruff]
 line-length = 100
