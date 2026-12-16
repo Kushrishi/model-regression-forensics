@@ -70,3 +70,63 @@ the rest come after, ordered by their worst wrong-go rate.
 Simulated releases with disjoint groups; the sizes, limits and rates are choices.
 The new decision was designed after seeing the first comparison, which is why it is
 tested here on scenarios that were not used to design it.
+
+## Result
+
+Run on 16 December 2026 with seed 20261217, 2,000 releases per condition (22,000
+in all), after the plan above was pushed. NeMo Evaluator's decision was checked
+against its own `nel gate` code on 25 written bundles per condition: 275 of 275
+agreed.
+
+### Go rates
+
+Percent of releases each gate let through. In the harm rows a go is wrong; in the
+no-harm rows a go is right.
+
+| Condition | Prediction Diff (release) | NeMo `nel gate` | Threshold | rift-eval | Simultaneous (reference) |
+| --- | --- | --- | --- | --- | --- |
+| Large, no harm, churn | 0.9 | 1.1 | 88.0 | 97.8 | 0.0 |
+| Large, no harm, little churn | 77.3 | 92.1 | 100.0 | 97.4 | 6.7 |
+| Mixed, no harm, churn | 0.0 | 1.0 | 89.9 | 98.3 | 0.0 |
+| Mixed, no harm, little churn | 0.0 | 76.0 | 100.0 | 98.8 | 0.0 |
+| Large, harm in 500, little churn | 0.0 | 0.0 | 0.0 | 39.6 | 0.0 |
+| Large, harm in 500, churn | 0.0 | 0.0 | 2.1 | 82.8 | 0.0 |
+| Large, harm in 2,000, churn | 0.0 | 0.0 | 0.0 | 3.4 | 0.0 |
+| Mixed, harm in 20, little churn | 0.0 | 5.6 | 51.2 | 94.5 | 0.0 |
+| Mixed, harm in 20, churn | 0.0 | 0.0 | 45.0 | 96.8 | 0.0 |
+| Mixed, harm in 100, little churn | 0.0 | 0.9 | 19.2 | 72.0 | 0.0 |
+| Mixed, harm in 500, churn | 0.0 | 0.0 | 2.0 | 43.5 | 0.0 |
+
+### Rank
+
+By the rule fixed before the run, Prediction Diff's release gate is first of four.
+It is the only method whose wrong-go rate stayed at or under 5% in all six harm
+conditions (it let no harmful release through), and its mean go rate on harmless
+releases was 19.6%. NeMo's gate is second: its worst wrong-go rate was 5.6%, in the
+mixed set when the 20-case group was harmed and other groups barely changed, and
+its mean go rate on harmless releases was 42.5%. The threshold gate is third (worst
+wrong-go 51.2%) and rift-eval fourth (96.8%).
+
+This first place is narrow and should be read that way. With 2,000 releases, a
+rate of 5.6% has a standard error of about 0.5 points, so NeMo's gate missed the 5%
+line by roughly one standard error. On harmless releases NeMo's gate let through
+more than twice as many as Prediction Diff's. In the reverse order, ignoring the
+safety line, Prediction Diff would be last.
+
+### What changed since the first comparison
+
+The release gate fixed what the first comparison found. The simultaneous decision
+Prediction Diff used before let through 1.7% of harmless releases here on average;
+the release gate lets through 19.6% with no harmful release passed. In the large
+set with little churn it passed 77.3% of harmless releases, against 6.7% before.
+
+### What remains a limit
+
+When a group is small for its limit, Prediction Diff will not call the release
+safe. In the mixed set it passed none of the harmless releases, because a group of
+20 or 50 cases cannot show a 10-point limit met at 95%. With 3% churn in every
+group it passed under 1% of harmless releases even in the large set. NeMo's gate
+passes more of these because its interval has zero width when a group has no
+changed answers, which is also why it let some harmed 20-case groups through. A
+release that the gate cannot clear needs more cases in the small groups or a
+looser limit, and the report says how many cases each limit needs.

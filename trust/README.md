@@ -24,6 +24,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
 | [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Shown | Level 1, simulated |
 | [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Shown | Level 1, simulated |
+| [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Shown | Level 1, simulated |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -278,6 +279,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): simulated releases of 3,700 cases in ten groups of 50 to 1,000 with a 2-point limit; NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code. Plan fixed before the result was seen. |
 | Does not show | Simulated, disjoint groups; the 2-point limit was too strict for any interval-based gate to pass groups of 50 to 200 cases. Each tool used as documented for this task; other settings are possible. The threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation. |
 | Details | [docs/update-gate-comparison.md](../docs/update-gate-comparison.md) |
+
+<a id="update-gate-rematch"></a>
+
+## On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?
+
+**Shown.** First of four, narrowly. It let no harmful release through in six harm conditions and passed 19.6% of harmless releases on average. NeMo Evaluator's gate passed 42.5% of harmless releases but let 5.6% of harmful ones through in one condition, just over the 5% line. With groups too small for their limit, the release gate passed no harmless release.
+
+| | |
+| --- | --- |
+| Number | 19.6 %: share of harmless simulated releases let through, mean of four no-harm conditions (2,000 releases each); no harmful release let through in six harm conditions |
+| Uncertainty | None given: the simulation error of 2,000 releases (at most about 1.1 points) is not computed per rate |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code. Plan fixed before the result was seen. |
+| Does not show | Simulated, disjoint groups; sizes, limits and rates are choices. First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases. Groups too small for their limit (20 or 50 cases at 10 points) are never cleared. Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation. |
+| Details | [docs/update-gate-rematch.md](../docs/update-gate-rematch.md) |
 
 ## Evidence levels
 
