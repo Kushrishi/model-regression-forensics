@@ -9,9 +9,11 @@ Before submitting:
   was created on 29 August 2026, so it becomes eligible around 1 March 2027.
 - Fill in the `TODO(Kush)` items: affiliation, the AI usage disclosure, funding and
   competing interests.
-- Add DOIs for `Tango1998` and `Fagerland2014` (the publisher's DOI service was not
-  reachable when they were added), check every reference against its DOI or publisher page, and check that the numbers in
-  the paper still match the current README and example output.
+- References: every journal and conference DOI was checked against Crossref and every
+  arXiv DOI was resolved on 16 December 2026; the two missing
+  DOIs (`Tango1998`, `Fagerland2014`) were added, and `Yan2021` now cites the IEEE
+  version's DOI and pages. Before submitting, check that the numbers in the paper
+  still match the README and the trust report (`python trust/check.py`).
 - Preview the PDF with the JOSS
   [draft action](https://github.com/openjournals/openjournals-draft-action) or the
   submission page's preview, then submit at https://joss.theoj.org/papers/new.

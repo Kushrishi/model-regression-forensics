@@ -14,7 +14,7 @@ affiliations:
   # TODO(Kush): replace with your affiliation, or "Independent Researcher, <Country>".
   - name: Independent Researcher
     index: 1
-date: 13 December 2026
+date: 16 December 2026
 bibliography: paper.bib
 ---
 
@@ -31,7 +31,9 @@ error or a change between two wrong labels. It checks each declared limit on the
 accuracy and again with a simultaneous confidence interval, which says whether the test
 cases suffice to show the limit was met, show it was violated, or cannot decide. It reports
 the negative flip rate with an exact confidence interval, an exact McNemar test and backward
-compatibility scores, and it can serve as a continuous-integration gate. It runs offline,
+compatibility scores, and it can serve as a continuous-integration gate. It can also search
+for groups that got worse that nobody declared, among logged metadata columns or among
+groups of similar inputs, with the chance of any false report held at 5%. It runs offline,
 never loads or executes a model, and needs only two small runtime dependencies.
 
 # Statement of need
@@ -57,6 +59,11 @@ to 37 cases per intent, none of the 77 per-intent limits can be confirmed. A sec
 example compresses a scikit-learn digits classifier: every limit passes and the McNemar
 test finds no difference (p = 0.17), but the candidate's 17 new errors exceed the 7 made by
 the baseline retrained with another seed (excess 1.11 points, 95% CI 0.27 to 2.16).
+The same comparison applies to medical classifiers, where a planned update must be checked
+against limits fixed in advance [@FDA2024]: on a public skin-lesion dataset
+[@Tschandl2018], a retrained version gained 1.5 points of accuracy, but 27 of 123 melanoma
+answers changed, and ruling out a 5-point melanoma drop would take more test melanomas than
+the dataset holds.
 
 # State of the field
 
@@ -71,7 +78,12 @@ BackwardCompatibilityML library implements the compatibility scores and training
 @Srivastava2020. Recent tools for large language models, including NVIDIA NeMo Evaluator's
 run comparison and the rift-eval and FlipCheck packages, list per-sample flips and apply
 McNemar or per-item tests, and some sample each item repeatedly to separate run-to-run
-randomness from real change. They run the models themselves.
+randomness from real change. They run the models themselves. Slice discovery methods such
+as Domino [@Eyuboglu2022] cluster an embedding to find where one model fails, but have no
+stopping rule. On a planted-group benchmark, Prediction Diff's search ranked first among
+methods that keep false reports within 5% when nothing got worse; Domino, allowed to name a
+group in every run, found the planted group more often but also named one in every run
+without a change.
 
 Prediction Diff deliberately does less than these systems in scope and more in one
 place. It compares exactly two saved prediction sets case by case and writes a portable
@@ -123,19 +135,30 @@ definitions of @Srivastava2020. When candidate repairs are supplied, the tool re
 restores the declared behaviour rather than choosing one, because two different repairs
 can restore identical predictions without identifying a unique historical cause.
 
-The runtime depends only on pydantic and PyYAML. The test suite covers the importer,
-metrics, report rendering, browser interaction and the full bundled example, and runs in
-continuous integration on Linux and macOS.
+The group search tests each candidate group with an exact one-sided McNemar test and
+corrects for the search with Tarone's method for discrete tests [@Tarone1990], which
+discounts groups too small ever to reach significance. Without metadata, the candidate
+groups are k-means cells and nearest-neighbour sets in an embedding (TF-IDF by default, or
+one the user supplies), listed before any prediction is read so the correction still
+holds.
+
+The runtime depends only on pydantic and PyYAML; the similarity search adds NumPy. The test
+suite covers the importer, metrics, report rendering, browser interaction and the full
+bundled example, and runs in continuous integration on Linux, and weekly on macOS.
 
 # Research impact statement
 
-The repository also contains a completed research study that used the same comparison
-records: two constructed Banking77 benchmarks with five candidate training changes each,
-in which simple target-label and lexical baselines matched or outperformed gradient-based
-attribution (Grad-Dot and TracIn) at locating the responsible change. All results,
-protocols and failed gates are retained so they can be replayed without retraining. The
-tool's case-level records made it possible to separate ranking a change from repairing
-the behaviour, and to report competing repairs explicitly.
+The tool has been applied, under plans fixed before each test, to public data it was not
+built on. On Stanford CRFM's released HELM answers [@Liang2023], it compared five vendor
+updates of large language models on medical exam questions: one update (Gemini 1.5 Flash,
+001 to 002) changed 226 of 1,000 MedQA answers while its accuracy moved by 1.2 points, and
+lost 8.5 points (95% interval 6.1 to 11.1) on 1,089 medical MMLU questions, while six
+reruns of models that were not updated changed none of 6,000 answers. On skin-lesion
+images from hospitals other than the training one, it passed an update whose plan limited
+only the change between versions although both versions found about 1 in 8 melanomas,
+which led to the report's check for plans without a minimum accuracy. The repository keeps
+every protocol, result and failed plan, with a machine-checked report of how far each
+result can be trusted.
 
 # AI usage disclosure
 
