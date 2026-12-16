@@ -88,7 +88,9 @@ change).
 | One word, 40% | 64.2% | 82.8% | 67.8% | 6.8% | 23.4% |
 | One word, 60% | 84.6% | 93.8% | 79.4% | 12.8% | 31.8% |
 
-**Rank.** Among the methods that keep false reports within 5% when nothing got
+### Rank
+
+Among the methods that keep false reports within 5% when nothing got
 worse, `discover` ranks first in all four planted conditions, finding the group
 2 to 18 times as often as Domino or k-means with a held-out check. Ranked without
 that requirement, it is last of three in three conditions and second in one: Domino and k-means, which always name a group, name the planted
@@ -112,7 +114,9 @@ from one k-means cell to another, so `discover`'s findings are repeatable on one
 machine and setting but can differ slightly between them. That is a limit of the
 tool, now stated here and in the trust report.
 
-**Limits.** One text dataset, a simulated candidate and the tool's own TF-IDF
+### Limits
+
+One text dataset, a simulated candidate and the tool's own TF-IDF
 embedding, which suits `discover`'s neighbourhood groups. Domino was built for
 image models with cross-modal embeddings, and the held-out check halves the data
 each method can use, which is one way to give Domino a stopping rule but not the
