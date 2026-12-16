@@ -171,6 +171,7 @@ GATES = {
     "policy": "exit 1 if the candidate fails any declared limit on observed values",
     "violation": "exit 1 if any declared limit is shown violated by its simultaneous CI",
     "unproven": "exit 1 unless every declared limit is shown met by its simultaneous CI",
+    "release": "exit 1 unless the release is shown to meet every limit (each limit's own 95% CI)",
 }
 
 
@@ -185,6 +186,8 @@ def gate_failed(candidate: dict, gate: str) -> bool:
         return bool(evidence["not_met"])
     if gate == "unproven":
         return bool(evidence["not_met"] or evidence["inconclusive"])
+    if gate == "release":
+        return not evidence["release_decision"]["shown_met"]
     raise ValueError(f"unknown gate: {gate}")
 
 
@@ -341,7 +344,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         default="never",
         metavar="GATE",
         help="Exit 1 when the gate fails: violation (the default when no GATE is given), "
-        "policy, unproven or never",
+        "policy, unproven, release or never",
     )
     # The old name, kept so existing scripts and workflows keep working.
     parser.add_argument("--fail-on", dest="fail_on", choices=list(GATES), help=argparse.SUPPRESS)

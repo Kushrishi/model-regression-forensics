@@ -132,6 +132,36 @@ def cases_to_decide(row: dict, level: float, cap: int = PLANNING_CAP) -> int | N
     return high
 
 
+def _release_decision(rows: list[dict], confidence: float = CONFIDENCE_LEVEL) -> dict:
+    """Whether the release as a whole is shown to meet every declared limit.
+
+    "Ship only if every limit is met" is an intersection-union test: the release is
+    shown acceptable when each limit's own interval at ``confidence`` shows it met,
+    and the chance of shipping a release that violates any limit stays at most
+    1 - confidence without a correction for the number of limits (Berger,
+    Technometrics 24:295-300, 1982). The simultaneous intervals are still the ones
+    to use for statements about individual limits.
+    """
+    not_shown = []
+    for row in rows:
+        count = row["count"]
+        negative, positive = len(row["regressed_case_ids"]), len(row["improved_case_ids"])
+        low, high = paired_difference_interval(negative, positive, count, confidence)
+        states = {_limit_evidence(low, high, -row["maximum_accuracy_drop"])}
+        if "minimum_accuracy" in row:
+            correct = round(row["candidate_accuracy"] * count)
+            floor_low, floor_high = clopper_pearson(correct, count, confidence)
+            states.add(_limit_evidence(floor_low, floor_high, row["minimum_accuracy"]))
+        if _overall(states) != "met":
+            not_shown.append(row["name"])
+    return {
+        "method": "intersection-union test: every limit shown met by its own interval",
+        "confidence": confidence,
+        "shown_met": not not_shown,
+        "not_shown_met": not_shown,
+    }
+
+
 def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -> dict:
     """Attach simultaneous interval evidence for every declared slice limit.
 
@@ -170,7 +200,9 @@ def add_limit_evidence(rows: list[dict], familywise: float = CONFIDENCE_LEVEL) -
             cases_to_decide(row, level) if evidence["evidence"] == "inconclusive" else None
         )
         row.update(evidence)
+    release = _release_decision(rows, familywise)
     return {
+        "release_decision": release,
         "method": "Tango score (drop) and Clopper-Pearson (floor), Bonferroni-simultaneous",
         "familywise_confidence": familywise,
         "per_limit_confidence": level,
