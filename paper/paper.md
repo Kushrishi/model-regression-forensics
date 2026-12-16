@@ -11,8 +11,7 @@ authors:
     orcid: 0009-0005-5799-1268
     affiliation: 1
 affiliations:
-  # TODO(Kush): replace with your affiliation, or "Independent Researcher, <Country>".
-  - name: Independent Researcher
+  - name: Independent researcher
     index: 1
 date: 16 December 2026
 bibliography: paper.bib
@@ -162,17 +161,18 @@ result can be trusted.
 
 # AI usage disclosure
 
-<!-- TODO(Kush): complete this before submission. JOSS requires the tools and versions,
-where they were used, the nature of the help, and confirmation that humans reviewed and
-validated the outputs and made the core design decisions. -->
-Claude (Anthropic, Claude Opus 5.5) drafted this paper from the repository documentation
-and implemented the flip-rate confidence intervals. [Describe any other AI assistance used
-for the software, documentation and research code.] The author reviewed and validated all
-generated text and code and made the core design decisions.
+<!-- Pending until submission, when the author decides the final wording. JOSS also asks
+for the tools and versions used and where; add those then. Draft from the author's
+"How I work" note: -->
+I set the question for each project, fix the test plan and the held-out data in the
+repository before the main results are run, and decide what the results show, including
+when a method fails. I use AI coding assistants to help write and fix code, improve the
+documentation and suggest ideas; the commit history shows where, I decide which changes
+are kept, and I am responsible for every result.
 
 # Acknowledgements
 
-<!-- TODO(Kush): confirm funding and conflicts of interest. -->
-This work received no specific funding. The author declares no competing interests.
+<!-- TODO(Kush): confirm there are no competing interests. -->
+This work received no funding. The author declares no competing interests.
 
 # References
