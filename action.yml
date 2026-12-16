@@ -62,11 +62,17 @@ outputs:
 runs:
   using: composite
   steps:
+    # The pip cache is keyed on this action's own pyproject.toml, by its resolved path.
+    - name: Locate the action
+      id: paths
+      shell: bash
+      run: echo "pyproject=$(realpath "$GITHUB_ACTION_PATH/pyproject.toml")" >> "$GITHUB_OUTPUT"
+
     - uses: actions/setup-python@v7.1.0
       with:
         python-version: ${{ inputs.python-version }}
         cache: pip
-        cache-dependency-path: ${{ github.action_path }}/pyproject.toml
+        cache-dependency-path: ${{ steps.paths.outputs.pyproject }}
 
     - name: Install Prediction Diff
       shell: bash
