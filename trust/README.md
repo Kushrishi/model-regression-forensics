@@ -23,6 +23,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [When one intent really got worse, how often does the search find it?](#detection) | Shown | Level 1, simulated |
 | [When the group that got worse is not a column anyone logged, does the similarity search find it?](#discover-hidden-group) | Shown | Level 1, simulated |
 | [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Shown | Level 1, simulated |
+| [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Shown | Level 1, simulated |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -263,6 +264,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): the planted-group benchmark on 1,969 real Banking77 messages, simulated candidate; Domino's own mixture model on the same embedding. Plan fixed before the result was seen. |
 | Does not show | One text dataset and the tool's own TF-IDF embedding; Domino was built for images with cross-modal embeddings. Ranked without a stopping rule, it is last of three in three of four conditions. Results shift slightly with the number of linear algebra threads. |
 | Details | [docs/group-search-comparison.md](../docs/group-search-comparison.md) |
+
+<a id="update-gate-comparison"></a>
+
+## How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?
+
+**Shown.** Second of four. It let none of 8,000 harmful releases through, but at these group sizes it also let no harmless release through. NeMo Evaluator's gate let at most 0.75% of harmful releases through and 4.5% of harmless ones, so it ranks first. The threshold gate and rift-eval let 27.3% and 96.6% of harmful releases through in their worst condition.
+
+| | |
+| --- | --- |
+| Number | 0.0 %: share of harmful simulated releases let through, worst of four harm conditions (2,000 releases each) |
+| Uncertainty | None given: the simulation error of 2,000 releases (at most about 1.1 points) is not computed per rate |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): simulated releases of 3,700 cases in ten groups of 50 to 1,000 with a 2-point limit; NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code. Plan fixed before the result was seen. |
+| Does not show | Simulated, disjoint groups; the 2-point limit was too strict for any interval-based gate to pass groups of 50 to 200 cases. Each tool used as documented for this task; other settings are possible. The threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation. |
+| Details | [docs/update-gate-comparison.md](../docs/update-gate-comparison.md) |
 
 ## Evidence levels
 

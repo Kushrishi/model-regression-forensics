@@ -89,3 +89,73 @@ rift's per-group table by eye). Two of the tools were built mainly for large
 language model evaluation, where each item can be run several times; here each
 case has one outcome per release. 2,000 releases give each rate a simulation
 error of at most about 1.1 points.
+
+## Result
+
+Run on 16 December 2026 after the plan was merged, with the plan's script and
+seed. Prediction Diff's decision here, go only when every limit is shown met, is
+`--fail-on-regression unproven`; the command's default blocks only limits shown
+violated, and was not part of the plan.
+
+Share of releases each gate lets through, out of 2,000 per condition:
+
+| Gate | No harm, churn | No harm, little churn | Harm in 50, little churn | Harm in 200, little churn | Harm in 1,000, churn | Harm in 50, churn |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prediction Diff | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| NeMo Evaluator gate | 0.0% | 9.0% | 0.75% | 0.05% | 0.0% | 0.0% |
+| rift-eval | 97.9% | 98.7% | 95.6% | 72.55% | 54.75% | 96.6% |
+| Point-estimate threshold | 36.15% | 94.9% | 27.3% | 2.15% | 6.2% | 14.85% |
+| NeMo at Prediction Diff's level (variant) | 0.0% | 3.8% | 0.35% | 0.05% | 0.0% | 0.0% |
+| rift per-group tests (variant) | 99.25% | 99.75% | 99.55% | 31.75% | 37.95% | 98.4% |
+
+In the first 25 releases of every condition, the real `nel gate` (`gate_runs` on
+written result files) gave the same decision as the script's call to NeMo's
+functions in all 150 cases. Data:
+[`docs/assets/update-gate-comparison.json`](assets/update-gate-comparison.json).
+
+### Rank
+
+By the plan's rule, Prediction Diff is second of four. Two gates keep harmful
+updates to at most 5% of releases: the NeMo Evaluator gate (worst case 0.75%) and
+Prediction Diff (0.0% in all 8,000 harmful releases). Among those two, NeMo
+lets more harmless updates through (4.5% on average against 0.0%), so it ranks
+first. The point-estimate threshold (worst case 27.3% of harmful releases let
+through) and rift-eval (96.6%) come after. Ranked by go rate alone, ignoring
+safety, the order is reversed: rift-eval, the threshold, NeMo, Prediction Diff.
+
+### What this means
+
+At these sizes, neither interval-based gate can say "ship" in practice. A
+2-point limit on a group of 50 cases cannot be shown met: with no changed answer
+at all, Prediction Diff's interval for such a group at its per-limit level still
+runs from −13.9 to +13.9 points. By the same calculation (not a new run), a group
+needs about 400 cases with no changed answers, about 490 with 0.5% churn each way,
+or about 1,310 with 3% churn each way, before the limit can be shown met. Prediction Diff reports this for each
+inconclusive group as the number of cases that would settle it.
+
+NeMo's 9.0% in the little-churn condition comes from groups in which no answer
+changed. Its paired t interval then has zero width, so such a group passes at any
+size from 10 cases up. That is the same mechanism that lets a 50-case group
+lose 5 points and still pass when, by chance, none of its changes show up (0.75%
+here). The variant at Prediction Diff's Bonferroni level still lets 3.8% through,
+so the difference is mostly the interval, not the correction for 11 limits.
+
+rift-eval and the threshold gate ship most harmful updates because they answer a
+different question. rift tests whether the whole set got significantly worse, so a
+group can lose 5 points without moving the total enough. The threshold gate
+trusts observed drops, so a small group with few changes passes by chance.
+
+So the trade is between saying "go" sooner and being able to rely on it. On this
+benchmark Prediction Diff is the only gate that never let a harmful update through,
+but it also never let a harmless one through, and NeMo's gate did slightly better
+on that while staying under the 5% line. For a team with small groups, the
+practical message is the same for both: declare limits that the test set can
+actually settle, or add cases.
+
+### Limits
+
+Simulated releases with disjoint groups and the sizes, rates and 2-point limit
+fixed in the plan, which turned out to be too strict for any interval-based gate
+to pass at 50 to 200 cases. A design with larger groups or a looser limit would
+separate the two interval-based gates more, and was not run. Each tool was used as
+documented for this task; other settings are possible.

@@ -80,16 +80,20 @@ McNemar or per-item tests, and some sample each item repeatedly to separate run-
 randomness from real change. They run the models themselves. Slice discovery methods such
 as Domino [@Eyuboglu2022] cluster an embedding to find where one model fails, but have no
 stopping rule. On a planted-group benchmark, Prediction Diff's search ranked first among
-methods that keep false reports within 5% when nothing got worse; Domino, allowed to name a
-group in every run, found the planted group more often but also named one in every run
-without a change.
+methods that stay quiet when nothing got worse; Domino found the planted group more often
+but named a group in every run, including those with no change. On 12,000 simulated
+releases, Prediction Diff's decision never passed a harmful update, while rift-eval and a
+point-estimate threshold passed up to 96.6% and 27.3%. NeMo Evaluator's gate ranked first:
+it passed at most 0.75% of harmful and 4.5% of harmless releases, against none for
+Prediction Diff at those group sizes.
 
 Prediction Diff deliberately does less than these systems in scope and more in one
 place. It compares exactly two saved prediction sets case by case and writes a portable
 report with no server, database or tracking backend. Unlike the tools above, as far as
 their documentation describes, it attaches a simultaneous confidence interval to every
-declared slice limit and reports a limit the data cannot decide as inconclusive instead of
-passing it. Contributing this to an existing platform was considered, but each platform
+declared slice limit and reports a limit the data cannot decide as inconclusive. NeMo
+Evaluator's gate does the latter too, but per benchmark and without a correction across
+limits. Contributing this to an existing platform was considered, but each platform
 above assumes a running service, a model object or a reference-data workflow, whereas the
 intended use here is an offline, dependency-light audit record that can be attached to a
 release ticket or a paper. The tool does not measure drift, calibration, probabilistic
