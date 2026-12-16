@@ -190,7 +190,7 @@ HAM10000 nor BCN20000 (Memorial Sloan Kettering and the older ISIC Archive).
 After a duplicate screen that dropped 332 images, it held 476 melanomas and 2,077
 benign lesions.
 
-**Version 3 did not pass its plan.** Of the three conditions, it met two:
+Version 3 did not pass its plan. Of the three conditions, it met two:
 
 | Condition | Version 1 | Version 3 | Result |
 | --- | --- | --- | --- |
@@ -247,7 +247,7 @@ biopsy-confirmed diagnoses. The duplicate screen dropped 427 of its 1,839
 dermoscopic images as matches to images used before, leaving 356 melanomas and
 1,055 benign lesions.
 
-**Version 4 did not pass its plan, and it did not separate the classes better.**
+Version 4 did not pass its plan, and it did not separate the classes better.
 
 | Measure | Version 1 | Version 4 | Result |
 | --- | --- | --- | --- |
