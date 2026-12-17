@@ -30,7 +30,10 @@ each declared limit is `shown` when its simultaneous interval shows it met,
 To gate a CI job on the candidate, add `--fail-on-regression policy` (any limit
 fails on observed accuracy), `--fail-on-regression violation` (any limit is shown
 violated by its simultaneous confidence interval; a bare `--fail-on-regression`
-means this) or `--fail-on-regression unproven` (any limit is not shown met). The
+means this), `--fail-on-regression unproven` (any limit is not shown met by its
+simultaneous interval) or `--fail-on-regression release` (the release is not shown
+to meet every limit, each judged by its own 95% interval; shipping only when every
+limit is met keeps the chance of shipping a release that breaks one at 5%). The
 older `--fail-on` spelling still works. The report is written first, and the
 command then exits 1 if the gate fails. Repairs do not change the gate.
 

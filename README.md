@@ -6,15 +6,24 @@
 
 **When a model update leaves accuracy unchanged, which answers changed anyway?**
 
-When you replace a classifier with a new version, overall accuracy can stay the same while individual answers change. Prediction Diff lists every test case whose prediction changed and says whether each change fixed or introduced an error. It also checks whether you have enough test cases to know that each group still meets its accuracy limit. It works from saved predictions, runs offline and writes a single HTML report.
+A new model version can keep the same accuracy while individual answers change. Prediction Diff lists every changed answer, says whether it fixed or caused an error, and finds groups that got worse, from saved predictions, offline.
 
-[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [How far to trust this](trust/README.md) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [Input format](docs/import-predictions.md) · [Metrics](docs/metrics.md) · [Find groups that got worse](docs/find-regressed-groups.md) · [Without metadata](docs/find-groups-without-metadata.md) · [Pass or fail outcomes](docs/pass-fail-outcomes.md) · [Medical example](docs/medical-device-update.md) · [Limits for a medical update](docs/medical-change-plans.md) · [Comparison with other tools](docs/comparison.md)
+[Try it in the browser](https://kushrishi.com/examples/prediction-diff/) · [Example report](https://kushrishi.com/examples/mrf/report.html) · [Walkthrough](docs/deployment-comparison.md) · [How far to trust this](trust/README.md)
 
-![A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right, and 47 are pale because both gave the same wrong answer. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.](docs/assets/overview.png)
+![A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.](docs/assets/overview.png)
 
-*Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.*
+*Gemini 1.5 Flash update on 1,000 MedQA questions: accuracy moved 1.2 points; 226 answers changed.*
 
-## Example result
+## Main result
+
+Model vendors replace dated snapshots of their language models. Under plans fixed before any answer was downloaded, Prediction Diff compared five such updates on HELM's public answers to medical exam questions ([MedQA result](docs/vendor-updates-medqa.md), [medical MMLU result](docs/vendor-updates-medical.md)).
+
+- Gemini 1.5 Flash 001 to 002 moved MedQA accuracy from 65.6% to 64.4%, yet 226 of 1,000 answers changed and 88 right answers became wrong. A drop of up to 3.7 points could not be ruled out.
+- On 1,089 medical MMLU questions the same update lost 8.5 points (95% interval 6.1 to 11.1), against a 1-point limit.
+- Six stored reruns with no update (GPT-4o, GPT-4o mini and Llama 3.3, on other medical questions) changed none of 6,000 answers. No Gemini model was rerun, so for the Gemini updates this is indirect evidence that the changes came from the update.
+- HELM's overall scores were public before the plans; the answer-by-answer comparison was not.
+
+## A smaller example
 
 A Banking77 intent classifier (77 customer-support intents) was quantized from 32-bit floats to 8-bit integers. On 1,969 test cases:
 
@@ -24,7 +33,7 @@ A Banking77 intent classifier (77 customer-support intents) was quantized from 3
 - The overall limit is shown met: a drop of more than 1 point is ruled out (simultaneous interval −0.72 to +0.72 points).
 - None of the 77 per-intent limits can be confirmed. With 7 to 37 cases per intent, every per-intent interval still allows a drop of 23 points or more. A point-estimate check would have passed all of them.
 
-That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](docs/update-gate-comparison.md)).
+That last point is why the tool exists. Common validation tools pass a slice when its observed accuracy meets the limit, even when the slice is too small to tell ([comparison](docs/comparison.md)). In a head-to-head on 12,000 simulated releases, its decision never let an update that broke a group through, while rift-eval and a point-estimate threshold let up to 97% and 27% through. NeMo Evaluator's gate, which also uses intervals, ranked first, because it let slightly more harmless updates through ([head-to-head](docs/update-gate-comparison.md)). A new `release` gate then ranked first, narrowly, in a rematch on fresh scenarios fixed before the run ([rematch](docs/update-gate-rematch.md)).
 
 Banking77 text: PolyAI, Casanueva et al. (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Screenshot provenance](docs/deployment-comparison.md#published-report-capture).
 
@@ -63,6 +72,7 @@ Open `deployment-investigation/index.html`. Every tool is a `prediction-diff` su
 | `policy` | any limit fails on observed accuracy |
 | `violation` (the default for a bare `--fail-on-regression`) | any limit is shown violated by its confidence interval |
 | `unproven` | any limit is not shown met (violated or inconclusive) |
+| `release` | the release is not shown to meet every limit, with each limit judged by its own 95% interval (the chance of shipping a release that breaks a limit stays at 5%) |
 
 ### Find which groups got worse
 
