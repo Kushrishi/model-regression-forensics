@@ -49,6 +49,8 @@ prediction-diff import examples/slice_finder/policy.json examples/slice_finder/p
 prediction-diff import examples/slice_finder/policy.json examples/slice_finder/predictions.csv report --force --fail-on-regression
 ```
 
+To install without cloning: `python -m pip install "prediction-diff @ git+https://github.com/Kushrishi/prediction-diff"`. It is not on PyPI yet.
+
 ### In the browser, nothing to install
 
 [Open Prediction Diff](https://kushrishi.com/examples/prediction-diff/), choose your policy and predictions files (and optionally per-case metadata), or press **Try an example**. Python runs inside the page; files are not uploaded. Source: [web/](web/).
@@ -181,6 +183,6 @@ uv run ruff check .
 uv run pytest
 ```
 
-Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). Cite with [CITATION.cff](CITATION.cff). The Python package is named `prediction-diff`; its import name is `prediction_diff`. Code and documentation are under the [MIT License](LICENSE); datasets, model weights and other third-party materials keep their own licences.
 
 Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/prediction-diff/issues/new/choose).
