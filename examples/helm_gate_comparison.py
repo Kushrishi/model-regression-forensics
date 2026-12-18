@@ -34,9 +34,7 @@ RANKED = ["prediction_diff", "nemo_gate", "rift", "threshold"]
 
 def load(folder: Path, subjects: bool) -> tuple[np.ndarray, np.ndarray, list]:
     """Correct (1) or not (0) per question for baseline and candidate, and the limits."""
-    pol = json.loads(
-        (folder / ("policy_subjects.json" if subjects else "policy.json")).read_text()
-    )
+    pol = json.loads((folder / ("policy_subjects.json" if subjects else "policy.json")).read_text())
     expected = {c["case_id"]: c["expected"] for c in pol["cases"]}
     ids = sorted(expected)
     pos = {k: i for i, k in enumerate(ids)}
@@ -49,8 +47,7 @@ def load(folder: Path, subjects: bool) -> tuple[np.ndarray, np.ndarray, list]:
     named = [("all", list(range(len(ids))), OVERALL_DROP)]
     if subjects:
         named += [
-            (s["name"], sorted(pos[k] for k in s["case_ids"]), SUBJECT_DROP)
-            for s in pol["slices"]
+            (s["name"], sorted(pos[k] for k in s["case_ids"]), SUBJECT_DROP) for s in pol["slices"]
         ]
     return base, cand, named
 
@@ -82,9 +79,7 @@ def subsample(rng: np.random.Generator, named: list) -> tuple[np.ndarray, list]:
     rows = np.concatenate(keep)
     where = {q: i for i, q in enumerate(rows)}
     out.append(("all", list(range(len(rows))), OVERALL_DROP))
-    for (n, _, d), chosen in zip(
-        [x for x in named if x[0] != "all"], keep, strict=True
-    ):
+    for (n, _, d), chosen in zip([x for x in named if x[0] != "all"], keep, strict=True):
         out.append((n, [where[q] for q in chosen], d))
     return rows, out
 
@@ -139,14 +134,10 @@ def main() -> None:
     null = [k for k, v in result["part_b"].items() if not v["population_harmful"]]
     cond = result["part_b"]
     worst = {m: max((cond[c]["go_rate"][m] for c in harm), default=0.0) for m in RANKED}
-    null_go = {
-        m: sum(cond[c]["go_rate"][m] for c in null) / max(len(null), 1) for m in RANKED
-    }
+    null_go = {m: sum(cond[c]["go_rate"][m] for c in null) / max(len(null), 1) for m in RANKED}
     safe = [m for m in RANKED if worst[m] <= WRONG_GO_LIMIT]
     eligible = sorted(safe, key=lambda m: -null_go[m])
-    rest = sorted(
-        (m for m in RANKED if worst[m] > WRONG_GO_LIMIT), key=lambda m: worst[m]
-    )
+    rest = sorted((m for m in RANKED if worst[m] > WRONG_GO_LIMIT), key=lambda m: worst[m])
     result["rank"] = {
         "harmful_populations": harm,
         "harmless_populations": null,
