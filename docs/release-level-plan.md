@@ -66,3 +66,33 @@ A held-out subject whose prompts or answer keys differ between the two runs of a
 update, or that HELM's loader cannot read (for example a question with two keyed
 answers), is left out for that update and listed. Rule 1's interval pools the
 harmless checks of all five updates (10,000 bootstrap resamples, seed 20261219).
+
+## Result
+
+Run on 18 December 2026 (`docs/assets/release-level-test.json`). The same four
+subjects were unreadable for every update (a question with two keyed answers):
+elementary mathematics, high school macroeconomics, international law and
+sociology, so 47 held-out subjects were used. Of 1,000 release checks, 269 were
+harmful on their full population and 731 harmless.
+
+**The change passes all three rules.**
+
+| Gate | Go rate, harmless checks | Go rate, harmful checks | Rank |
+| --- | --- | --- | --- |
+| NeMo Evaluator 0.3.0 gate | 13.7% | 0% | 1 |
+| Prediction Diff `release`, 90% (the change) | 10.6% | 0% | 2 |
+| Prediction Diff `release`, 95% (current) | 3.0% | 0% | 3 |
+| Threshold | 89.0% | 11.5% | 4 |
+| rift-eval 1.0.0 | 99.7% | 58.4% | 5 |
+
+1. More harmless updates ship: +7.6 points (95% interval 6.5 to 8.7).
+2. Safe on held-out data: 0 of 269 harmful checks shipped, in any half-sample.
+3. Safe in simulation: on the rematch's 7 harmful conditions, the 90% decision
+   shipped none of 2,000 releases in each.
+
+Among the four gates, the changed decision ranks **second**, behind NeMo
+Evaluator's gate. Unlike the medical half-samples, these held-out checks include
+harm near the limits, and the threshold and rift-eval shipped 11.5% and 58.4% of
+it. Over-blocking remains: about nine in ten harmless checks still do not ship,
+because half of six subjects (about 400 to 700 questions) rarely shows a 1-point
+limit met.
