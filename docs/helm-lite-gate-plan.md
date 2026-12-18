@@ -83,3 +83,15 @@ Three updates from two vendors; LegalBench subsets and MATH subjects are small
 gate with a real interval. Groups inside one scenario share a prompt format.
 HELM's metric definitions differ by scenario, which is acceptable here because
 every gate sees the same 0/1 answers.
+
+### Code and dry run (added 18 December 2026, before any test data was fetched)
+
+Code: [`examples/helm_lite_gate_test.py`](../examples/helm_lite_gate_test.py),
+tests in `tests/test_helm_lite_gate.py`. GSM8K runs are stored with and without a
+`,stop=none` suffix; a pair whose run names differ in anything but the model is
+dropped, as the plan says. The loader was dry-run on an update that is not in this
+test, Claude 3.5 Sonnet 20240620 to 20241022: 13 of its 14 groups had changed
+prompts (an instruction line repeated in the older release) and were dropped;
+GSM8K (1,000 questions) loaded. So some test groups may also drop; the plan's
+rule stands, and an update with fewer than 4 eligible groups gets no checks and is
+reported as such.
