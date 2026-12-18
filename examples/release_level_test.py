@@ -88,18 +88,12 @@ def decide(base, cand, named) -> dict:
             {
                 "name": name,
                 "count": len(idx),
-                "regressed_case_ids": [
-                    str(i) for i in np.flatnonzero((b == 1) & (c == 0))
-                ],
-                "improved_case_ids": [
-                    str(i) for i in np.flatnonzero((b == 0) & (c == 1))
-                ],
+                "regressed_case_ids": [str(i) for i in np.flatnonzero((b == 1) & (c == 0))],
+                "improved_case_ids": [str(i) for i in np.flatnonzero((b == 0) & (c == 1))],
                 "maximum_accuracy_drop": drop,
             }
         )
-    out = {
-        m: bool(_release_decision(rows, lvl)["shown_met"]) for m, lvl in LEVELS.items()
-    }
+    out = {m: bool(_release_decision(rows, lvl)["shown_met"]) for m, lvl in LEVELS.items()}
     out["nemo_gate"] = bool(gates.nemo_go(base, cand, named))
     out["rift"] = bool(gates.rift_go(base, cand))
     out["threshold"] = bool(gates.threshold_go(base, cand, named))
@@ -109,9 +103,7 @@ def decide(base, cand, named) -> dict:
 def check(subjects: list, data: dict, rng) -> tuple[bool, dict]:
     """One release check: population = all questions of the drawn subjects."""
     pop = [(np.array(data[s]["base"]), np.array(data[s]["cand"])) for s in subjects]
-    b_all, c_all = np.concatenate([p[0] for p in pop]), np.concatenate(
-        [p[1] for p in pop]
-    )
+    b_all, c_all = np.concatenate([p[0] for p in pop]), np.concatenate([p[1] for p in pop])
     harmful = b_all.mean() - c_all.mean() > OVERALL_DROP + 1e-12 or any(
         b.mean() - c.mean() > SUBJECT_DROP + 1e-12 for b, c in pop
     )
@@ -151,12 +143,8 @@ def simulation_safety() -> dict:
                     {
                         "name": name,
                         "count": len(idx),
-                        "regressed_case_ids": [
-                            str(i) for i in np.flatnonzero((b == 1) & (c == 0))
-                        ],
-                        "improved_case_ids": [
-                            str(i) for i in np.flatnonzero((b == 0) & (c == 1))
-                        ],
+                        "regressed_case_ids": [str(i) for i in np.flatnonzero((b == 1) & (c == 0))],
+                        "improved_case_ids": [str(i) for i in np.flatnonzero((b == 0) & (c == 1))],
                         "maximum_accuracy_drop": drop,
                     }
                 )
@@ -174,9 +162,7 @@ def run(cache: Path, out_path: Path) -> None:
     harmless_go = {m: [] for m in METHODS}
     for u in helm.UPDATES:
         name = f"{helm.short(u[1])}__{helm.short(u[3])}"
-        data = {
-            s: json.loads((cache / name / f"{s}.json").read_text()) for s in HELD_OUT
-        }
+        data = {s: json.loads((cache / name / f"{s}.json").read_text()) for s in HELD_OUT}
         usable = [s for s in HELD_OUT if data[s]["same_prompts"]]
         rows = []
         for _ in range(SUBJECT_DRAWS):
@@ -191,24 +177,18 @@ def run(cache: Path, out_path: Path) -> None:
         for r in n:
             for m in METHODS:
                 harmless_go[m].append(r["go"][m])
-            harmless_diff.append(
-                r["go"]["prediction_diff_90"] - r["go"]["prediction_diff_95"]
-            )
+            harmless_diff.append(r["go"]["prediction_diff_90"] - r["go"]["prediction_diff_95"])
         result["updates"][name] = {
             "subjects_dropped": {
-                s: data[s].get("error", "prompts differ")
-                for s in HELD_OUT
-                if s not in usable
+                s: data[s].get("error", "prompts differ") for s in HELD_OUT if s not in usable
             },
             "harmful_checks": len(h),
             "harmless_checks": len(n),
             "harmless_go": {
-                m: float(np.mean([r["go"][m] for r in n])) if n else None
-                for m in METHODS
+                m: float(np.mean([r["go"][m] for r in n])) if n else None for m in METHODS
             },
             "harmful_go": {
-                m: float(np.mean([r["go"][m] for r in h])) if h else None
-                for m in METHODS
+                m: float(np.mean([r["go"][m] for r in h])) if h else None for m in METHODS
             },
         }
         print(name, len(h), len(n), result["updates"][name]["harmless_go"], flush=True)
@@ -271,9 +251,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("fetch", "run"))
     p.add_argument("cache", type=Path)
-    p.add_argument(
-        "--out", type=Path, default=Path("docs/assets/release-level-test.json")
-    )
+    p.add_argument("--out", type=Path, default=Path("docs/assets/release-level-test.json"))
     a = p.parse_args()
     fetch(a.cache) if a.action == "fetch" else run(a.cache, a.out)
 
