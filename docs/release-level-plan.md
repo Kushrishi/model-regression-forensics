@@ -94,5 +94,5 @@ Among the four gates, the changed decision ranks **second**, behind NeMo
 Evaluator's gate. Unlike the medical half-samples, these held-out checks include
 harm near the limits, and the threshold and rift-eval shipped 11.5% and 58.4% of
 it. Over-blocking remains: about nine in ten harmless checks still do not ship,
-because half of six subjects (about 400 to 700 questions) rarely shows a 1-point
+because half of six subjects (a few hundred questions) rarely shows a 1-point
 limit met.
