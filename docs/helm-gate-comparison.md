@@ -57,3 +57,55 @@ very few populations. Half-samples of one question set are not new questions. Th
 answers come from vendors' models through HELM, at temperature 0; whether other
 runs would match is shown only for the reruns in the control. Exam questions say
 nothing about clinical use.
+
+## Result
+
+Run on 18 December 2026 (`docs/assets/helm-gate-comparison.json`). A 3-draw run
+to check the code was looked at before the full run; nothing was changed after it.
+
+### Part A: real pairs
+
+All four gates shipped all 6 no-update reruns (no answer changed in any of them)
+and blocked Gemini 1.5 Flash 001 to 002, alone and pooled with MedQA. All four
+shipped GPT-4o 2024-05-13 to 2024-08-06 and Gemini 1.5 Pro 001 to 002, alone and
+pooled. They split on the two preview-to-release updates: Prediction Diff and
+NeMo's gate blocked both, because neither could show every limit met on 1,089
+questions; rift-eval and the threshold shipped both. On the full question set
+neither preview update breaks a limit (the largest drops are 0.6 points overall
+and 3.5 points in one subject), so shipping them was right.
+
+### Part B: half-samples (ranked)
+
+One of the five updates is harmful on the full set (Gemini 1.5 Flash 001 to 002:
+8.5 points overall, college biology 30.6 and professional medicine 16.5). Every
+gate blocked it in all 1,000 draws.
+
+| Gate | Go rate on the harmful update | Mean go rate on the 4 harmless updates | Rank |
+| --- | --- | --- | --- |
+| rift-eval 1.0.0 | 0% | 99.2% | 1 |
+| Threshold | 0% | 87.6% | 2 |
+| NeMo Evaluator 0.3.0 gate | 0% | 21.5% | 3 |
+| Prediction Diff `release` | 0% | 0.5% | 4 |
+
+Prediction Diff ranks **last of four** here. On half the questions (about 545),
+a 1-point limit on the whole set can rarely be shown met, so it almost never
+ships, even when nothing is wrong.
+
+## What it shows
+
+- On real updates the gates agree whenever the answer is clear: reruns ship, the
+  Flash update is blocked.
+- The only harmful update here is far past its limits, so this test rewards
+  shipping and cannot reward caution. In the simulated [rematch](update-gate-rematch.md),
+  which had harm just past a limit, rift-eval shipped up to 96.8% of harmful
+  releases in one condition, the threshold up to 51.2% and NeMo's gate up to 5.6%;
+  Prediction Diff shipped none and ranked first, narrowly. Neither test alone ranks the gates: one has the subtle harm, the other
+  the real questions.
+- With 1,089 questions and a 1-point limit, Prediction Diff's decision needs more
+  questions than these benchmarks hold. The HELM study already said two of the
+  five checks needed 2,038 and 3,376.
+
+## What it cannot show
+
+Five real updates, one harmful, so Part B rests on very few populations.
+Half-samples of one question set are not new questions.
