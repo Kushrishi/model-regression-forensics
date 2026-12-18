@@ -56,9 +56,16 @@ def fetch(cache: Path) -> None:
         out = cache / name / f"{subject}.json"
         if out.exists():
             return
-        a, b = helm.load_subject((r_old, old, subject)), helm.load_subject(
-            (r_new, new, subject)
-        )
+        try:
+            a = helm.load_subject((r_old, old, subject))
+            b = helm.load_subject((r_new, new, subject))
+        except (
+            ValueError,
+            SystemExit,
+        ) as exc:  # e.g. a question with two keyed answers
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({"same_prompts": False, "error": str(exc)[:200]}))
+            return
         same = a["prompt"] == b["prompt"] and a["expected"] == b["expected"]
         ids = sorted(a["expected"])
         rec = {
@@ -188,7 +195,11 @@ def run(cache: Path, out_path: Path) -> None:
                 r["go"]["prediction_diff_90"] - r["go"]["prediction_diff_95"]
             )
         result["updates"][name] = {
-            "subjects_dropped_prompt_differs": [s for s in HELD_OUT if s not in usable],
+            "subjects_dropped": {
+                s: data[s].get("error", "prompts differ")
+                for s in HELD_OUT
+                if s not in usable
+            },
             "harmful_checks": len(h),
             "harmless_checks": len(n),
             "harmless_go": {
