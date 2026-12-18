@@ -86,6 +86,9 @@ UPDATES = (
         "medical training of a general model",
     ),
 )
+# The older-layout run whose gold answers fill in later runs that leave them empty.
+GOLD_SOURCE = ("mistralai/Mistral-7B-Instruct-v0.1", "2023-10-10T06-38-48.353025")
+GOLD: dict[str, str] = {}
 # No-update control: the same model run again by the leaderboard.
 CONTROL = (
     ("meta-llama/Meta-Llama-3-8B", "2024-04-19T01-26-07.544774", "2024-04-19T01-30-21.111444"),
@@ -133,15 +136,29 @@ def load_subject(job: tuple[str, str, str, list[dict]]) -> dict:
         digest = hashlib.sha256(row["full_prompt"].encode()).hexdigest()[:16]
         seen[digest] = seen.get(digest, 0) + 1
         case = f"{subject}/{digest}" + (f"-{seen[digest]}" if seen[digest] > 1 else "")
-        scores = list(row["predictions"])
+        # Two layouts: older runs store "gold" and "acc"; later ones "gold_index",
+        # "metrics" and log-likelihoods that may be [value, is_greedy] pairs.
+        scores = [p[0] if isinstance(p, (list, tuple)) else p for p in row["predictions"]]
         observed = LETTERS[max(range(len(scores)), key=scores.__getitem__)]
-        expected = LETTERS[int(row["gold"])]
-        out["prompt"][case] = hashlib.sha256(row["full_prompt"].encode()).hexdigest()
+        prompt = hashlib.sha256(row["full_prompt"].encode()).hexdigest()
+        gold = row["gold_index"] if "gold_index" in row else row["gold"]
+        if isinstance(gold, list):
+            gold = gold[0] if gold else None
+        if gold is None:
+            # Later runs leave the gold index empty. Take it from the older-layout run
+            # with the same prompt; the "acc" check below still tests it per run.
+            if prompt not in GOLD:
+                raise SystemExit(f"{model} {run} {subject}: no gold answer for a prompt")
+            expected = GOLD[prompt]
+        else:
+            expected = LETTERS[int(gold)]
+        acc = row["metrics"]["acc"] if "metrics" in row else row["acc"]
+        out["prompt"][case] = prompt
         out["expected"][case] = expected
         out["text"][case] = row["example"]
         out["observed"][case] = observed
         out["runtime"][case] = None
-        out["mismatches"] += int(row["acc"]) != int(observed == expected)
+        out["mismatches"] += int(acc) != int(observed == expected)
     return out
 
 
@@ -157,6 +174,8 @@ def load_run(pool: ThreadPoolExecutor, model: str, run: str) -> tuple[dict, list
 
 def fetch(args: argparse.Namespace) -> None:
     with ThreadPoolExecutor(6) as pool:
+        gold_run, _, _ = load_run(pool, *GOLD_SOURCE)
+        GOLD.update({gold_run["prompt"][k]: v for k, v in gold_run["expected"].items()})
         for old, old_run, new, new_run, _kind in UPDATES:
             a, (subjects,), _ = load_run(pool, old, old_run)
             b, _, _ = load_run(pool, new, new_run)
