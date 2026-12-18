@@ -58,3 +58,10 @@ draws share questions, so the bootstrap is over draws within each update and the
 five updates are reported one by one as well. If no held-out population is
 harmful, rule 2 cannot be checked on real data and rests on rule 3 alone, which
 is reported as such.
+
+### Implementation (fixed with the plan)
+
+Script: [`examples/release_level_test.py`](../examples/release_level_test.py).
+A held-out subject whose prompts or answer keys differ between the two runs of an
+update is left out for that update and listed. Rule 1's interval pools the
+harmless checks of all five updates (10,000 bootstrap resamples, seed 20261219).
