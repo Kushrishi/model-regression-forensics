@@ -63,5 +63,6 @@ is reported as such.
 
 Script: [`examples/release_level_test.py`](../examples/release_level_test.py).
 A held-out subject whose prompts or answer keys differ between the two runs of an
-update is left out for that update and listed. Rule 1's interval pools the
+update, or that HELM's loader cannot read (for example a question with two keyed
+answers), is left out for that update and listed. Rule 1's interval pools the
 harmless checks of all five updates (10,000 bootstrap resamples, seed 20261219).
