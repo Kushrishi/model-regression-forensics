@@ -95,3 +95,52 @@ prompts (an instruction line repeated in the older release) and were dropped;
 GSM8K (1,000 questions) loaded. So some test groups may also drop; the plan's
 rule stands, and an update with fewer than 4 eligible groups gets no checks and is
 reported as such.
+
+## Result
+
+Run on 19 December 2026, after the code above was pushed and the comparison it
+builds on was merged. Data: [`docs/assets/helm-lite-gate-test.json`](assets/helm-lite-gate-test.json).
+
+### What loaded
+
+All five LegalBench subsets were dropped in every update: the stored prompts
+changed between releases. GSM8K was dropped for both Gemini updates (the old run
+is stored with `,stop=none`, the new one without). That leaves 9 groups for
+GPT-4o (OpenBookQA, GSM8K, 7 MATH subjects) and 8 for each Gemini update.
+
+### Checks
+
+| Update | Harmful checks | Harmless checks |
+| --- | ---: | ---: |
+| GPT-4o 2024-05-13 to 2024-08-06 | 2 | 198 |
+| Gemini 1.5 Pro 001 to 002 | 0 | 200 |
+| Gemini 1.5 Flash 001 to 002 | 0 | 200 |
+
+Only 2 of 600 populations were harmful, both from GPT-4o. The harmful side of
+the rank therefore rests on two populations.
+
+### Go rates
+
+| Gate | Harmless go, pooled [95% interval] | Harmful go (2 populations) | Rank |
+| --- | --- | ---: | ---: |
+| Prediction Diff, 90% (shipped) | **22.1% [19.8, 24.5]** | 0 of 2 | 1 |
+| NeMo Evaluator gate | 18.8% [16.7, 21.0] | 0 of 2 | 2 |
+| Threshold | 91.0% [89.5, 92.4] | 30% | 3 |
+| rift-eval | 100% | 100% | 4 |
+| Prediction Diff, 95% (not ranked) | 9.4% [7.9, 11.0] | 0 of 2 | - |
+
+Per update, harmless go for Prediction Diff (90%) and NeMo: GPT-4o 0.6% and 2.5%;
+Gemini Pro 21.4% and 19.2%; Gemini Flash 44.2% and 34.5%.
+
+### Reading
+
+Prediction Diff's release decision ranks **first of four, narrowly**: its
+interval overlaps NeMo's, and NeMo ships more on GPT-4o. The stated expectation
+was second; the difference comes from the two Gemini updates. With only two
+harmful populations, this test says little about harmful releases; it is mainly
+a test of how many harmless updates each gate lets through.
+
+The four results together: first of four, narrowly, in the simulated rematch
+(old level); last of four on medical half-samples (old level); second of four on
+held-out MMLU subjects (shipped level); first of four, narrowly, on HELM Lite
+(shipped level, harmless updates only in practice).

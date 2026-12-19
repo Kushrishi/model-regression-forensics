@@ -157,7 +157,8 @@ def fetch(cache: Path, updates) -> None:
                     record = {"same_prompts": False, "error": str(exc)}
                 record["runs"] = [f"{old_rel}/{a}", f"{new_rel}/{b}"]
             out.write_text(json.dumps(record) + "\n")
-            print(folder.name, group, record.get("error", f"{len(record['ids'])} questions"))
+            note = record["error"] if "error" in record else f"{len(record['ids'])} questions"
+            print(folder.name, group, note)
 
 
 def run(cache: Path, out_path: Path, updates) -> dict:
