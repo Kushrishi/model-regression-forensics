@@ -25,6 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How does the similarity search rank against Domino, the best-known published slice finder, on the same data?](#group-search-vs-domino) | Shown | Level 1, simulated |
 | [How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?](#update-gate-comparison) | Shown | Level 1, simulated |
 | [On fresh scenarios fixed before the run, does the release gate (every limit met at 95%, no correction) rank first against NeMo Evaluator's gate, rift-eval and a threshold gate?](#update-gate-rematch) | Shown | Level 1, simulated |
+| [When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?](#open-medical-model-updates) | Shown | Level 4, independent data |
 
 **Next check:** Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.
 
@@ -293,6 +294,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): simulated releases in eleven conditions (groups of 20 to 2,000, limits of 2 to 10 points); NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code. Plan fixed before the result was seen. |
 | Does not show | Simulated, disjoint groups; sizes, limits and rates are choices. First by a narrow margin: NeMo's worst wrong-go rate (5.6%) is about one simulation standard error over the 5% line, and it passed more harmless releases. Groups too small for their limit (20 or 50 cases at 10 points) are never cleared. Each tool used as documented for this task; the threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation. |
 | Details | [docs/update-gate-rematch.md](../docs/update-gate-rematch.md) |
+
+<a id="open-medical-model-updates"></a>
+
+## When an open medical model replaces a general one, or a later release replaces it, how many right answers on 1,089 medical MMLU questions become wrong?
+
+**Shown.** Between 27 and 127 in five updates (negative flip rate 2.5% to 11.7%), while average accuracy rose by 1.5 to 5.0 points. The planned no-update control changed 1.7% of answers, over the plan's 1% ceiling, because each repeat switched number format, so whether these rates exceed rerun noise is not settled by the plan.
+
+| | |
+| --- | --- |
+| Number | 11.7 %: negative flip rate of BioMistral-7B against Mistral-7B-Instruct-v0.1, the largest of five updates |
+| Uncertainty | 95% interval: 9.8 to 13.7 % (exact (Clopper-Pearson) interval) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Open LLM Leaderboard (v1) per-question records for 8 models on 6 medical MMLU subjects; 5 updates and 3 repeats. Plan fixed before the result was seen. |
+| Does not show | Exam questions answered by the most likely letter, not patient data. The control repeats changed number format, so plain rerun noise is not measured. Old and new runs of some pairs differ in number format too. |
+| Details | [docs/open-medical-models.md](../docs/open-medical-models.md) |
 
 ## Evidence levels
 
